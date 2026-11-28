@@ -999,6 +999,12 @@ img,video,svg{max-width:100%}
 .journey .jmarks span:nth-child(2),.journey .jmarks span:nth-child(3){margin-top:6px}
 }
 @media(min-width:901px){.hero h1{font-size:clamp(32px,3.1vw,42px);max-width:860px}}
+.bonushero{display:flex;justify-content:center;gap:clamp(8px,3vw,40px);max-width:900px;margin:0 auto 26px;align-items:flex-end}
+.bonushero figure{margin:0;flex:1;max-width:420px;text-align:center}
+.bonushero img{width:100%;height:auto;display:block;filter:drop-shadow(0 22px 30px rgba(150,60,25,.28))}
+.bonushero figcaption{margin-top:8px}
+.bonushero figcaption b{display:block;font-size:17px}
+.bonushero figcaption span{font-size:14px;color:var(--muted,#6f625a)}
 </style>
 </head>
 <body>
@@ -1017,13 +1023,9 @@ img,video,svg{max-width:100%}
   <span class="eyebrow center">Desparasitação Descomplicada</span>
   <h1>Comece hoje: <b>receba o guia, o checklist e o mapa de sinais</b> na hora da inscrição.</h1>
   <p class="lead">Entre na imersão Desparasitação Descomplicada e saia do achismo com um passo a passo claro.</p>
-  <div class="vslrow">
-  <div class="vsl has-poster" id="vsl" aria-label="Vídeo de apresentação do Luís Manoel">
-    <button class="play" type="button" id="play" aria-label="Assistir ao vídeo de apresentação" style="background-image:url(../../../videos-site/vsl/poster.jpg)">
-      <span class="pbtn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-      <span class="vlabel">Assista: o que muda quando o cuidado tem ordem (Luís Manoel)</span>
-    </button>
-  </div>
+  <div class="bonushero">
+    <figure><img src="img/mock-guia.webp" alt="E-book Limpeza Intestinal em 3 dias" width="380" height="380"><figcaption><b>Guia preparatório</b><span>Limpeza Intestinal em 3 dias</span></figcaption></figure>
+    <figure><img src="img/mock-chas.webp" alt="E-book Chás do Método" width="380" height="380"><figcaption><b>Material de apoio</b><span>Chás do Método</span></figcaption></figure>
   </div>
   <div class="cta-row">
     <a class="btn" data-cta href="#oferta">Quero conhecer o método</a>
