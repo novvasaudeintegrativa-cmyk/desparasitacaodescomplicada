@@ -9,7 +9,7 @@ Documento de escopo da escada de valor aplicada nesta frente. Complementa o pain
 | Degrau | Produto | Valor | Como se vende |
 | :--- | :--- | :--- | :--- |
 | 1. Atração | Conteúdo no Instagram @terapeutaluismanoel | grátis | Pautas quentes, carrosséis, cortes e low-fi |
-| 2. Entrada | **Imersão Desparasitação Descomplicada** | **R$ 37** | Página explosion + checkout da Kiwify. Ao vivo no Zoom, **10 de dezembro, às 20h** (horário de Brasília). Bônus de ação imediata na inscrição |
+| 2. Entrada | **Imersão Desparasitação** | **R$ 37** | Página explosion + checkout da Kiwify. Ao vivo no Zoom, **10 de dezembro, às 20h** (horário de Brasília). Bônus de ação imediata na inscrição |
 | 3. Order bump | **Método Desparasitação Descomplicada** (curso completo, já existente na Kiwify) | a definir (R$ XX) | Oferecido no checkout da imersão |
 | 4. Relacionamento | WhatsApp privado | grátis | Página de obrigado com mensagem pré-digitada e áudio de boas-vindas |
 | 5. **High ticket** | **Ressurgir: Os 12 Pilares do Terreno Biológico** (mentoria) | **R$ 4.997** | Por aplicação e conversa individual, depois da imersão. Nunca no anúncio nem na página de entrada |

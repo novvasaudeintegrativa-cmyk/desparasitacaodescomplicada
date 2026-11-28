@@ -189,7 +189,7 @@ td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
     <div class="copy"><button class="btn sm" data-c>Copiar</button><h4>Opção A · Dor do cotidiano</h4><strong>Cansaço, inchaço e rotina que não colabora? Comece a entender o seu intestino antes de tentar mais uma receita.</strong>
 Sub: um método simples, em linguagem acessível, para você saber por onde começar com segurança.</div>
     <div class="copy"><button class="btn sm" data-c>Copiar</button><h4>Opção B · Resposta imediata <span class="tag ok" style="margin-left:6px">Recomendada · no ar na página</span></h4><strong>Comece hoje: receba o guia, o checklist e o mapa de sinais na hora da inscrição.</strong>
-Sub: entre na imersão Desparasitação Descomplicada e saia do achismo com um passo a passo claro.</div>
+Sub: entre na imersão Desparasitação e saia do achismo com um passo a passo claro.</div>
     <div class="copy"><button class="btn sm" data-c>Copiar</button><h4>Opção C · Fim da confusão</h4><strong>Chega de seguir receita solta da internet. Conheça um caminho organizado para cuidar da sua saúde intestinal.</strong>
 Sub: educação em saúde integrativa com o terapeuta Luís Manoel, no seu ritmo.</div>
   </div>
@@ -237,7 +237,7 @@ Falta só um passo: entrar no WhatsApp privado do Luís Manoel para liberar seus
 [Botão grande: Falar no WhatsApp agora]
 
 Seus materiais também chegam no e-mail que você usou na compra. Se não encontrar, olhe a caixa de spam.</div>
-    <div class="copy" id="waMsgBox"><button class="btn sm" data-c>Copiar</button><h4>Mensagem pré-digitada</h4>Olá, Luís! Acabei de garantir minha vaga na imersão Desparasitação Descomplicada. Meu nome é [NOME]. Pode liberar meus bônus?</div>
+    <div class="copy" id="waMsgBox"><button class="btn sm" data-c>Copiar</button><h4>Mensagem pré-digitada</h4>Olá, Luís! Acabei de garantir minha vaga na imersão Desparasitação. Meu nome é [NOME]. Pode liberar meus bônus?</div>
   </div>
   <div class="card" style="margin-top:16px">
     <h3>Teste o link do botão</h3>
@@ -325,7 +325,7 @@ Dia D: Começamos hoje às [horário]. Entre por aqui: [link]. Te espero!</div>
 var KEY='explosion.v1', st;
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
 st.c=st.c||{}; st.f=st.f||{};
-if(!st.f.data)st.f.data='10 de dezembro, às 20h (Brasília)';if(!st.f.formato)st.f.formato='Ao vivo pelo Zoom (link fictício: https://zoom.us/j/00000000000)';if(!st.f.preco)st.f.preco='37';if(!st.f.nome)st.f.nome='Imersão Desparasitação Descomplicada';if(!st.f.bumpNome)st.f.bumpNome='Método Desparasitação Descomplicada (curso completo)';if(!st.f.ressurgir)st.f.ressurgir='https://ressurgir-one.vercel.app/';if(!st.f.ressurgirPreco)st.f.ressurgirPreco='4997';
+if(!st.f.data)st.f.data='10 de dezembro, às 20h (Brasília)';if(!st.f.formato)st.f.formato='Ao vivo pelo Zoom (link fictício: https://zoom.us/j/00000000000)';if(!st.f.preco)st.f.preco='37';if(!st.f.nome)st.f.nome='Imersão Desparasitação';if(!st.f.bumpNome)st.f.bumpNome='Método Desparasitação Descomplicada (curso completo)';if(!st.f.ressurgir)st.f.ressurgir='https://ressurgir-one.vercel.app/';if(!st.f.ressurgirPreco)st.f.ressurgirPreco='4997';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 
 var WEEKS=[
@@ -442,7 +442,7 @@ var fd=document.getElementById('fields');
 FIELDS.forEach(function(f){var d=document.createElement('div');d.innerHTML='<label for="f_'+f[0]+'">'+f[1]+'</label><input id="f_'+f[0]+'" value="'+(st.f[f[0]]||'').replace(/"/g,'&quot;')+'">';d.querySelector('input').addEventListener('input',function(e){st.f[f[0]]=e.target.value;save();wa()});fd.appendChild(d)});
 function wa(){
   var n=(st.f.whats||'').replace(/\D/g,''),a=document.getElementById('waLink'),c=document.getElementById('waCode');
-  var msg='Olá, Luís! Acabei de garantir minha vaga na imersão Desparasitação Descomplicada. Meu nome é [NOME]. Pode liberar meus bônus?';
+  var msg='Olá, Luís! Acabei de garantir minha vaga na imersão Desparasitação. Meu nome é [NOME]. Pode liberar meus bônus?';
   if(n){var u='https://wa.me/'+n+'?text='+encodeURIComponent(msg);a.href=u;c.textContent=u}else{a.href='#pendencias';c.textContent='Preencha o WhatsApp na seção ⑦.'}
 }
 wa();
