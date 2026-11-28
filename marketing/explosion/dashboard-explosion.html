@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Marketing Explosion · Painel de aplicação</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap">
+<style>
+:root{--brand:#e0600a;--or:#e0603a;--or2:#d9532c;--cream:#fdeee3;--paper:#fffaf6;--ink:#2a211c;--muted:#6f625a;--line:#f1dccd;--card:#fff;--bg:#fbf5ef;--green:#3f8f5a;--mint:#eef6f0;--warn:#fff3cf;--warn-ink:#7a5200;--bad:#fdeae6;--bad-ink:#9a3324;--side:250px;--font:"Outfit",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f6e9df;--muted:#b9a79b;--line:#4a3a30;--card:#33271f;--bg:#241b15;--paper:#2b2019;--cream:#3d2c21;--mint:#1f3326;--warn:#4a3b17;--warn-ink:#f2cf86;--bad:#4a2420;--bad-ink:#f5b3a8}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);background:linear-gradient(180deg,#f08a62,#e0603a 55%,#c4441b);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:4px;z-index:20;overflow:auto}
+.brand{font-weight:800;font-size:19px;line-height:1.15;padding:2px 10px 16px}
+.brand small{display:block;font-weight:500;font-size:12px;opacity:.9;letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+.side a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:12px;font-weight:500;font-size:15px;display:flex;gap:10px;align-items:center}
+.side a:hover,.side a.on{background:rgba(255,255,255,.2)}
+.side .pg{margin-top:auto;padding:12px;background:rgba(255,255,255,.16);border-radius:14px;font-size:13px}
+.bar{height:8px;background:rgba(255,255,255,.3);border-radius:8px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:#fff;border-radius:8px;transition:width .3s}
+main{margin-left:var(--side);padding:34px clamp(18px,4vw,56px) 80px;max-width:1280px}
+.top{display:none}
+section{margin-bottom:54px;scroll-margin-top:20px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--brand)}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:6px 0 10px;font-weight:300;letter-spacing:-.02em}
+h1 b{font-weight:800;color:var(--brand)}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:6px 0 8px;font-weight:300;letter-spacing:-.01em}
+h2 b{font-weight:800;color:var(--brand)}
+h3{font-size:19px;margin:0 0 6px}
+.lead{color:var(--muted);max-width:760px;margin-bottom:18px}
+.mu{color:var(--muted)}.sm{font-size:14px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.side{position:static;width:auto;flex-direction:row;flex-wrap:wrap;padding:12px;gap:2px}.side .brand,.side .pg{display:none}.side a{padding:8px 10px;font-size:14px}main{margin-left:0;padding-top:20px}.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:0 8px 20px rgba(224,96,10,.06)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--cream);color:var(--brand)}
+.tag.ok{background:var(--mint);color:var(--green)}.tag.warn{background:var(--warn);color:var(--warn-ink)}.tag.bad{background:var(--bad);color:var(--bad-ink)}
+.note{background:var(--warn);color:var(--warn-ink);border-radius:16px;padding:12px 16px;font-size:14.5px}
+/* escada */
+.stairs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end;margin:14px 0 6px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;position:relative}
+.step b{display:block;font-size:15px}
+.step span{font-size:13px;color:var(--muted)}
+.step .n{width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:8px}
+.step:nth-child(1){min-height:150px}.step:nth-child(2){min-height:170px}.step:nth-child(3){min-height:190px}.step:nth-child(4){min-height:210px}.step:nth-child(5){min-height:230px;background:linear-gradient(135deg,#f08a62,#e0603a);color:#fff;border:none}.step:nth-child(5) span{color:#fff;opacity:.92}.step:nth-child(5) .n{background:#fff;color:var(--or2)}
+@media(max-width:900px){.stairs{grid-template-columns:1fr}.step{min-height:0!important}}
+/* tabela */
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+/* checklist */
+.wk{margin-bottom:14px}
+.wk summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:18px;font-weight:700}
+.wk summary::-webkit-details-marker{display:none}
+.wk[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.wk .pc{margin-left:auto;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.wk .mini{width:90px;height:7px;background:var(--line);border-radius:7px;overflow:hidden}
+.wk .mini i{display:block;height:100%;background:var(--brand)}
+.wk ul{background:var(--card);border:1px solid var(--line);border-top:none;border-radius:0 0 18px 18px;padding:6px 8px}
+.wk li{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:12px}
+.wk li:hover{background:var(--cream)}
+.wk input[type=checkbox]{width:20px;height:20px;accent-color:var(--brand);margin-top:2px;flex:none;cursor:pointer}
+.wk li.done label{text-decoration:line-through;color:var(--muted)}
+.wk label{flex:1;cursor:pointer}
+.own{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--mint);color:var(--green);white-space:nowrap}
+.own.l{background:var(--cream);color:var(--brand)}.own.c{background:#eef0fb;color:#4a55a8}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.btn{border:2px solid var(--brand);background:var(--card);color:var(--brand);font-weight:700;border-radius:999px;padding:9px 18px;cursor:pointer;font-size:14.5px}
+.btn:hover,.btn.pri{background:var(--brand);color:#fff}
+.btn.sm{padding:5px 12px;font-size:12.5px}
+/* copy */
+.copy{position:relative;background:var(--paper);border:1px dashed #e8c9b3;border-radius:16px;padding:16px 18px 14px;font-size:15.5px;white-space:pre-line}
+.copy .btn{position:absolute;right:10px;top:10px}
+.copy h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);margin-bottom:6px}
+.copy strong{font-weight:700}
+.hl{display:grid;gap:12px}
+.hl .copy{padding-right:100px}
+.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:760px){.fields{grid-template-columns:1fr}}
+.fields label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.fields input{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.wa{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.seven{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+@media(max-width:1100px){.seven{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.seven{grid-template-columns:1fr}}
+.day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.day.done{background:var(--mint)}
+.day h4{font-size:14px}.day .fm{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:.08em;text-transform:uppercase}
+.day p{font-size:13.5px}
+.day label{display:flex;gap:8px;align-items:center;font-size:13px;margin-top:auto;cursor:pointer}
+.day input{accent-color:var(--brand)}
+.slides{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.slides{grid-template-columns:repeat(2,1fr)}}
+.sl{aspect-ratio:4/5;border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;background:var(--cream);border:1px solid var(--line);font-size:14px}
+.sl.hero{background:linear-gradient(160deg,#f08a62,#e0603a 55%,#c4441b);color:#fff;border:none}
+.sl b{font-size:19px;line-height:1.15}
+.sl small{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-weight:700}
+@media print{.side,.toolbar,.btn{display:none!important}main{margin:0;max-width:none}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<nav class="side" id="nav">
+  <div class="brand">Marketing Explosion<small>Desparasitação Descomplicada</small></div>
+  <a href="#visao" class="on">① Visão geral</a>
+  <a href="#cronograma">② Cronograma + checklist</a>
+  <a href="#entrada">③ Página de entrada</a>
+  <a href="#obrigado">④ Obrigado + WhatsApp</a>
+  <a href="#instagram">⑤ Instagram</a>
+  <a href="#conformidade">⑥ Conformidade</a>
+  <a href="#pendencias">⑦ Pendências e dados</a>
+  <div class="pg"><b id="pgTxt">0% concluído</b><div class="bar"><i id="pgBar" style="width:0"></i></div><span id="pgCnt" style="font-size:12px;opacity:.9"></span></div>
+</nav>
+
+<main>
+
+<!-- 1. VISAO GERAL -->
+<section id="visao">
+  <span class="eyebrow">Estratégia</span>
+  <h1>Marketing <b>Explosion</b> aplicado ao Desparasitação Descomplicada</h1>
+  <p class="lead">Uma escada de valor: o curso completo, que já existe na Kiwify, deixa de ser o primeiro passo e vira o destino. A porta de entrada é uma oferta simples e de baixo risco, com entrega imediata de valor e contato direto pelo WhatsApp privado.</p>
+  <div class="stairs">
+    <div class="step"><div class="n">1</div><b>Conteúdo no Instagram</b><span>Pautas quentes, carrosséis e cortes. Atrai e educa.</span></div>
+    <div class="step"><div class="n">2</div><b>Oferta de entrada</b><span>Imersão ou desafio curto, preço baixo, página explosion.</span></div>
+    <div class="step"><div class="n">3</div><b>Bônus imediatos + order bump</b><span>Guia, checklist e teste de sinais na hora. Complemento no checkout.</span></div>
+    <div class="step"><div class="n">4</div><b>WhatsApp privado</b><span>Página de obrigado leva ao contato direto, com áudio de boas-vindas.</span></div>
+    <div class="step"><div class="n">5</div><b>Curso completo (Kiwify)</b><span>Apresentado com transparência, depois da entrada, a quem quiser se aprofundar.</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card"><h3>O que muda em relação ao site atual</h3>
+      <ul class="sm" style="display:grid;gap:6px">
+        <li>• O site hoje vende direto o curso de 30 dias. A página explosion vende primeiro a entrada.</li>
+        <li>• Os bônus passam a ser <b>prova imediata de valor</b>, entregues na hora.</li>
+        <li>• O pós-compra vira conversa: WhatsApp privado, não grupo aberto.</li>
+        <li>• Toda a copy segue o guarda-chuva de conformidade (seção ⑥).</li>
+      </ul></div>
+    <div class="card"><h3>Ativos que já existem</h3>
+      <ul class="sm" style="display:grid;gap:6px">
+        <li>• E-book <b>Limpeza Intestinal em 3 dias</b> (guia preparatório).</li>
+        <li>• E-book <b>Chás do Método</b> (15 páginas, ilustrado).</li>
+        <li>• Seção de dores/FODMAPs e depoimentos reais autorizados na landing.</li>
+        <li>• Curso completo na Kiwify e landing atual (cópia em <code>marketing/explosion/pagina</code>).</li>
+      </ul></div>
+  </div>
+  <h2 style="margin-top:28px">Metas do 1º ciclo <b>(hipóteses)</b></h2>
+  <p class="lead">Números de partida para substituir por dados reais depois da primeira semana de tráfego.</p>
+  <div class="card scroll"><table>
+    <tr><th>Etapa</th><th>Métrica</th><th>Meta inicial</th><th>Onde medir</th></tr>
+    <tr><td>Anúncio → página</td><td>Taxa de conexão</td><td>≥ 75%</td><td>Meta Ads + pixel</td></tr>
+    <tr><td>Página → compra</td><td>Conversão</td><td>2% a 4%</td><td>Kiwify + pixel</td></tr>
+    <tr><td>Checkout</td><td>Take rate do order bump</td><td>20% a 35%</td><td>Kiwify</td></tr>
+    <tr><td>Obrigado → WhatsApp</td><td>Cliques no botão</td><td>≥ 60%</td><td>Pixel/UTM</td></tr>
+    <tr><td>Imersão → curso completo</td><td>Presentes que compram</td><td>5% a 12%</td><td>Kiwify</td></tr>
+  </table></div>
+</section>
+
+<!-- 2. CRONOGRAMA -->
+<section id="cronograma">
+  <span class="eyebrow">Execução</span>
+  <h2>Cronograma de aplicação <b>com checklist</b></h2>
+  <p class="lead">Sete semanas, da decisão ao fechamento de métricas. Marque cada tarefa: o progresso fica salvo neste navegador.</p>
+  <div class="toolbar">
+    <button class="btn" id="expand">Abrir tudo</button>
+    <button class="btn" id="collapse">Fechar tudo</button>
+    <button class="btn" id="exportBtn">Exportar progresso</button>
+    <button class="btn" id="resetBtn">Zerar checklist</button>
+  </div>
+  <div id="weeks"></div>
+</section>
+
+<!-- 3. PAGINA DE ENTRADA -->
+<section id="entrada">
+  <span class="eyebrow">Landing page · oferta de entrada</span>
+  <h2>Copy da <b>página explosion</b></h2>
+  <p class="lead">Textos prontos para a cópia da landing. As opções de headline evitam prometer resultado, para não esbarrar nas políticas de saúde da Meta e do Google.</p>
+
+  <h3>3 opções de headline</h3>
+  <div class="hl" style="margin:8px 0 22px">
+    <div class="copy"><button class="btn sm" data-c>Copiar</button><h4>Opção A · Dor do cotidiano</h4><strong>Cansaço, inchaço e rotina que não colabora? Comece a entender o seu intestino antes de tentar mais uma receita.</strong>
+Sub: um método simples, em linguagem acessível, para você saber por onde começar com segurança.</div>
+    <div class="copy"><button class="btn sm" data-c>Copiar</button><h4>Opção B · Resposta imediata</h4><strong>Comece hoje: receba o guia, o checklist e o mapa de sinais na hora da inscrição.</strong>
+Sub: entre na imersão Desparasitação Descomplicada e saia do achismo com um passo a passo claro.</div>
+    <div class="copy"><button class="btn sm" data-c>Copiar</button><h4>Opção C · Fim da confusão</h4><strong>Chega de seguir receita solta da internet. Conheça um caminho organizado para cuidar da sua saúde intestinal.</strong>
+Sub: educação em saúde integrativa com o terapeuta Luís Manoel, no seu ritmo.</div>
+  </div>
+  <div class="note" style="margin-bottom:22px"><b>Atenção ao exemplo do briefing:</b> "Sinta os primeiros resultados antes mesmo da imersão" promete resultado e tende a ser reprovado em anúncios de saúde. A opção B entrega a mesma sensação de velocidade, mas prometendo <b>acesso imediato a materiais</b>, não resultado.</div>
+
+  <h3>Bônus de Ação Imediata <span class="tag ok">anti-pegadinha</span></h3>
+  <p class="mu sm" style="margin-bottom:8px">Seção logo após a oferta: o que a pessoa recebe na hora, antes de qualquer evento.</p>
+  <div class="grid g3" style="margin-bottom:22px">
+    <div class="card"><b>1 · Guia preparatório</b><p class="sm mu">E-book "Limpeza Intestinal em 3 dias": um roteiro opcional de alimentação leve, com lista de compras e cuidados. Com contraindicações em destaque.</p></div>
+    <div class="card"><b>2 · Mapa dos sinais</b><p class="sm mu">Questionário de autoconhecimento sobre hábitos e sinais do dia a dia. Educativo: não faz diagnóstico.</p></div>
+    <div class="card"><b>3 · Checklist inicial</b><p class="sm mu">Uma página para imprimir: o que organizar antes de começar, quando procurar um profissional e o que não fazer.</p></div>
+  </div>
+
+  <h3>Caminho do participante <span class="tag ok">transparência total</span></h3>
+  <div class="copy" style="margin:8px 0 22px"><button class="btn sm" data-c>Copiar</button><h4>Bloco "Como funciona"</h4><strong>1.</strong> Você garante sua vaga e recebe os bônus na hora.
+<strong>2.</strong> Você entra no WhatsApp privado do Luís Manoel para tirar dúvidas de acesso.
+<strong>3.</strong> Participa da imersão: [data e formato].
+<strong>4.</strong> No final, o Luís apresenta, com clareza, o curso completo Desparasitação Descomplicada para quem quiser se aprofundar. Sem pressão: é opcional.</div>
+
+  <h3>Order bump no checkout</h3>
+  <div class="grid g2" style="margin:8px 0 22px">
+    <div class="copy"><button class="btn sm" data-c>Copiar</button><h4>Opção 1 · Gravação + acesso estendido</h4><strong>Sim, quero rever tudo no meu tempo!</strong>
+Adicione a gravação da imersão e 30 dias de acesso estendido aos materiais por apenas [R$ XX].</div>
+    <div class="copy"><button class="btn sm" data-c>Copiar</button><h4>Opção 2 · Material complementar</h4><strong>Sim, quero o Chás do Método!</strong>
+Adicione o e-book ilustrado com as fichas de 11 plantas e 2 chás compostos, com preparo, doses e cuidados, por apenas [R$ XX].</div>
+  </div>
+
+  <h3>Ponte para o curso completo (Kiwify)</h3>
+  <div class="copy" style="margin:8px 0 8px"><button class="btn sm" data-c>Copiar</button><h4>Bloco no fim da página e no evento</h4><strong>Quer ir além do primeiro passo?</strong>
+O curso completo Desparasitação Descomplicada reúne [nome do curso, nº de módulos, protocolo de 30 dias, guias e comunidade]. Ele é opcional e está disponível para quem concluir a imersão e quiser aprofundar. [Botão: Conhecer o curso completo → link Kiwify]</div>
+</section>
+
+<!-- 4. OBRIGADO -->
+<section id="obrigado">
+  <span class="eyebrow">Funil · pós-compra</span>
+  <h2>Página de obrigado e <b>WhatsApp privado</b></h2>
+  <p class="lead">O objetivo é um clique: levar a pessoa para uma conversa direta. A mensagem já vem digitada, o que valida o contato e libera o envio automático dos bônus.</p>
+  <div class="grid g2">
+    <div class="copy"><button class="btn sm" data-c>Copiar</button><h4>Copy da página</h4><strong>Pronto! Sua vaga está garantida.</strong>
+Falta só um passo: entrar no WhatsApp privado do Luís Manoel para liberar seus bônus e receber as orientações da imersão.
+
+[Botão grande: Falar no WhatsApp agora]
+
+Seus materiais também chegam no e-mail que você usou na compra. Se não encontrar, olhe a caixa de spam.</div>
+    <div class="copy" id="waMsgBox"><button class="btn sm" data-c>Copiar</button><h4>Mensagem pré-digitada</h4>Olá, Luís! Acabei de garantir minha vaga na imersão Desparasitação Descomplicada. Meu nome é [NOME]. Pode liberar meus bônus?</div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Teste o link do botão</h3>
+    <p class="sm mu">Preencha o WhatsApp na seção ⑦ (com 55 + DDD). O link abaixo é o que vai no botão da página.</p>
+    <div class="wa"><a class="btn pri" id="waLink" href="#" target="_blank" rel="noopener">Abrir conversa de teste</a><code class="sm" id="waCode" style="word-break:break-all"></code></div>
+  </div>
+  <h3 style="margin-top:22px">Sequência de mensagens (contingência)</h3>
+  <div class="grid g2" style="margin-top:8px">
+    <div class="copy"><button class="btn sm" data-c>Copiar</button><h4>1 · Resposta automática (imediata)</h4>Oi! 😊 Aqui é da equipe do Luís Manoel. Recebi sua mensagem e já estou liberando seus bônus. Em instantes você recebe os links por aqui.</div>
+    <div class="copy"><button class="btn sm" data-c>Copiar</button><h4>2 · Roteiro do áudio de boas-vindas (30 a 45 s)</h4>"Oi, [nome], aqui é o Luís Manoel. Que bom ter você comigo. Os seus materiais já estão aqui no chat: comece pelo guia e pelo mapa dos sinais. Se tiver dúvida, é só me chamar. Lembrando que meu conteúdo é educativo e não substitui avaliação profissional. Nos vemos na imersão."</div>
+    <div class="copy"><button class="btn sm" data-c>Copiar</button><h4>3 · Entrega dos bônus</h4>Seus bônus:
+1) Guia preparatório: [link]
+2) Mapa dos sinais: [link]
+3) Checklist inicial: [link]
+Dúvida de acesso? Me responda aqui. 🙌</div>
+    <div class="copy"><button class="btn sm" data-c>Copiar</button><h4>4 · Lembretes do evento (D-1 e dia D)</h4>D-1: Amanhã é a imersão! 📅 [data/horário]. Link: [link]. Chegue 10 min antes.
+Dia D: Começamos hoje às [horário]. Entre por aqui: [link]. Te espero!</div>
+  </div>
+  <div class="note" style="margin-top:16px"><b>Por que WhatsApp privado e não grupo aberto:</b> o contato individual valida o número, evita spam e permite entregar os bônus e responder dúvidas de segurança. Se o volume crescer, use uma ferramenta de atendimento com respostas rápidas. Nunca adicione pessoas a grupos sem autorização (LGPD).</div>
+</section>
+
+<!-- 5. INSTAGRAM -->
+<section id="instagram">
+  <span class="eyebrow">@terapeutaluismanoel</span>
+  <h2>Plano de conteúdo e <b>cross-formatos</b></h2>
+
+  <h3>Matriz Topo / Meio / Fundo · 3 pautas quentes</h3>
+  <div class="scroll card" style="margin:8px 0 22px"><table>
+    <tr><th>Pauta</th><th>Topo (atrair)</th><th>Meio (educar)</th><th>Fundo (convidar)</th></tr>
+    <tr><td><b>Cansaço crônico</b></td><td>"Dormiu bem e acordou cansada? Antes de culpar a idade, olhe para o seu dia."</td><td>O que a saúde integrativa observa: digestão, alimentação, sono e rotina. Sem promessa, com contexto.</td><td>"Receba o mapa dos sinais e entenda por onde começar." Chamada para a imersão.</td></tr>
+    <tr><td><b>Ansiedade e intestino</b></td><td>"Por que o intestino é chamado de segundo cérebro?"</td><td>O eixo intestino-cérebro é tema de estudo. Hábitos que apoiam o bem-estar. Esclarecer que não substitui acompanhamento profissional.</td><td>"Quer um passo a passo simples? Veja os bônus da imersão."</td></tr>
+    <tr><td><b>Alimentação moderna e inchaço</b></td><td>"Inchaço depois de comer: quando é só rotina e quando vale conversar com um profissional."</td><td>FODMAPs explicado de forma simples (usar as ilustrações do site) e sinais de alerta.</td><td>"No guia de 3 dias eu mostro o cardápio leve. Link na bio."</td></tr>
+  </table></div>
+
+  <h3>Carrossel de alta retenção · modelo</h3>
+  <p class="mu sm" style="margin-bottom:10px">Exemplo para a pauta "Cansaço crônico". Lâminas 1 e 2 são o gancho, o resto aprofunda de forma simples.</p>
+  <div class="slides" style="margin-bottom:12px">
+    <div class="sl hero"><small>Lâmina 1 · hook visual</small><b>Você dorme, mas acorda cansada?</b><small>Deslize →</small></div>
+    <div class="sl hero"><small>Lâmina 2 · frase forte</small><b>O corpo costuma avisar antes de a gente prestar atenção.</b><small>Veja os 5 pontos</small></div>
+    <div class="sl"><small>Lâminas 3 a 7</small><div><b>Um ponto por lâmina</b><p class="sm" style="margin-top:6px">1. Digestão e peso depois de comer<br>2. Qualidade do sono<br>3. Hidratação e rotina<br>4. O que costuma ficar de fora do prato<br>5. Quando procurar um profissional</p></div><small>Texto curto, linguagem simples</small></div>
+    <div class="sl"><small>Lâmina final · CTA</small><div><b>Quer entender por onde começar?</b><p class="sm" style="margin-top:6px">Salve este post. Link na bio para receber o mapa dos sinais e o guia de 3 dias.</p></div><small>Conteúdo educativo</small></div>
+  </div>
+
+  <h3 style="margin-top:22px">Rotina de 7 dias <span class="tag">metas de alcance por formato</span></h3>
+  <p class="mu sm" style="margin-bottom:10px">Marque ao publicar. Alterne cortes em vídeo, publicações low-fi de autoridade e carrosséis.</p>
+  <div class="seven" id="seven"></div>
+  <div class="card" style="margin-top:14px">
+    <b>Metas de alcance (edite na seção ⑦)</b>
+    <p class="sm mu">Reels de corte: alcance por post · Carrossel: salvamentos por post · Low-fi: comentários e respostas. Defina a meta semanal depois de ver 2 semanas de dados reais.</p>
+  </div>
+</section>
+
+<!-- 6. CONFORMIDADE -->
+<section id="conformidade">
+  <span class="eyebrow">Guarda-chuva de conformidade</span>
+  <h2>Copy de saúde <b>segura</b></h2>
+  <p class="lead">Regra de ouro: educação em saúde, hábitos e método. Nada de cura, de diagnóstico ou de resultado garantido.</p>
+  <div class="card scroll"><table>
+    <tr><th>Evite</th><th>Use no lugar</th></tr>
+    <tr><td><span class="tag bad">cura</span> "cura", "elimina parasitas", "trata", "combate"</td><td><span class="tag ok">seguro</span> "método de cuidado", "educação em saúde", "hábitos", "apoio"</td></tr>
+    <tr><td>"Sinta os primeiros resultados", "resultado em X dias"</td><td>"Receba o guia na hora", "roteiro de X dias"</td></tr>
+    <tr><td>"Você tem inchaço? Você tem vermes?" (atribui condição à pessoa)</td><td>"Muita gente se acostuma com o desconforto…" (fala do tema, não da pessoa)</td></tr>
+    <tr><td>Antes e depois, fotos de corpo, nomes de doenças</td><td>Conteúdo explicativo e ilustrações educativas</td></tr>
+    <tr><td>"Natural, sem riscos", "100% seguro"</td><td>"Natural não significa livre de contraindicações. Veja quem deve evitar."</td></tr>
+    <tr><td>Depoimento com promessa de resultado</td><td>Depoimento real, autorizado, com aviso "resultados variam de pessoa para pessoa"</td></tr>
+    <tr><td>"Substitui consulta/remédio"</td><td>"Conteúdo educativo. Não substitui avaliação profissional."</td></tr>
+  </table></div>
+  <h3 style="margin-top:22px">Checklist antes de publicar um anúncio</h3>
+  <div class="card"><ul class="sm" style="display:grid;gap:8px" id="adCheck"></ul></div>
+</section>
+
+<!-- 7. PENDENCIAS -->
+<section id="pendencias">
+  <span class="eyebrow">Dados</span>
+  <h2>Pendências e <b>dados do projeto</b></h2>
+  <p class="lead">Preencha o que já souber. Fica salvo neste navegador e alimenta o teste do WhatsApp.</p>
+  <div class="card"><div class="fields" id="fields"></div></div>
+  <div class="note" style="margin-top:16px"><b>Decisões que destravam a página:</b> produto de entrada (imersão ao vivo ou aulas gravadas), preço da entrada e do order bump, link de checkout da Kiwify, WhatsApp real e nome do curso completo. Os demais itens da página já têm texto pronto acima.</div>
+</section>
+
+</main>
+
+<script>
+(function(){
+var KEY='explosion.v1', st;
+try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+st.c=st.c||{}; st.f=st.f||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+
+var WEEKS=[
+['Semana 1 · Fundação e decisões',[
+ ['Definir o produto de entrada: nome, formato (imersão ao vivo ou aulas gravadas), data e duração','l'],
+ ['Definir preço da entrada e do order bump','l'],
+ ['Confirmar o curso completo da Kiwify: nome, preço, link, módulos e bônus','l'],
+ ['Aprovar a lista de termos proibidos e seguros (seção ⑥)','l'],
+ ['Definir responsável técnico e aviso legal padrão','l'],
+ ['Escolher a headline entre as 3 opções','l'],
+ ['Definir o número real de WhatsApp comercial','l']]],
+['Semana 2 · Produto e checkout',[
+ ['Criar o produto de entrada na Kiwify e o checkout','e'],
+ ['Configurar o order bump no checkout','e'],
+ ['Reunir os bônus (guia 3 dias, mapa dos sinais, checklist) e subir a entrega','e'],
+ ['Gravar o áudio de boas-vindas (30 a 45 s)','l'],
+ ['Instalar pixel e eventos (InitiateCheckout, Purchase) e confirmar o rastreamento','e']]],
+['Semana 3 · Página e funil',[
+ ['Aplicar a copy na página explosion (headline, bônus imediatos, caminho, bump, ponte para o curso)','c'],
+ ['Inserir os links reais de checkout e WhatsApp','c'],
+ ['Construir a página de obrigado com a mensagem pré-digitada','c'],
+ ['Atualizar Termos de Uso e Política de Privacidade para o novo produto','e'],
+ ['Teste ponta a ponta: compra teste → obrigado → WhatsApp → bônus','e'],
+ ['Revisar toda a copy contra a seção ⑥ antes de publicar','l']]],
+['Semana 4 · Conteúdo e aquecimento',[
+ ['Produzir o lote de 7 dias: 3 carrosséis, 2 cortes de vídeo, 2 publicações low-fi','c'],
+ ['Publicar a rotina diária e anotar alcance, salvamentos e comentários','l'],
+ ['Stories com enquete e caixinha sobre o mapa dos sinais','l'],
+ ['Montar a lista de interessados no WhatsApp privado','e']]],
+['Semana 5 · Lançamento',[
+ ['Publicar a página e abrir as vendas da entrada','e'],
+ ['Subir campanhas na Meta com criativos aprovados na seção ⑥','e'],
+ ['Reels e lives de convite','l'],
+ ['Atendimento no WhatsApp privado com resposta em até 15 minutos','e'],
+ ['Acompanhar conversão e take rate do bump a cada 2 dias','e']]],
+['Semana 6 · Imersão e ponte para o curso',[
+ ['Realizar a imersão','l'],
+ ['Apresentar o curso completo com transparência, sem pressão','l'],
+ ['Enviar a gravação para quem comprou o bump','e'],
+ ['Remarketing para quem participou e não comprou o curso','e']]],
+['Semana 7 · Medição',[
+ ['Fechar as métricas do ciclo e comparar com as metas','e'],
+ ['Listar aprendizados e decidir: escalar, corrigir ou pausar','l'],
+ ['Planejar o próximo ciclo de conteúdo','c']]]
+];
+var OWN={l:['Luís','l'],e:['Equipe','e'],c:['Claude','c']};
+var wk=document.getElementById('weeks'),total=0,doneAll=0;
+function renderWeeks(){
+  wk.innerHTML='';total=0;doneAll=0;
+  WEEKS.forEach(function(w,wi){
+    var d=document.createElement('details');d.className='wk';if(wi===0)d.open=true;
+    var n=w[1].length,dn=0,items='';
+    w[1].forEach(function(it,ii){
+      var id='w'+wi+'_'+ii,ck=!!st.c[id];if(ck)dn++;
+      items+='<li class="'+(ck?'done':'')+'"><input type="checkbox" id="'+id+'" '+(ck?'checked':'')+'><label for="'+id+'">'+it[0]+'</label><span class="own '+OWN[it[1]][1]+'">'+OWN[it[1]][0]+'</span></li>';
+    });
+    total+=n;doneAll+=dn;
+    d.innerHTML='<summary>'+w[0]+'<span class="pc">'+dn+'/'+n+'</span><span class="mini"><i style="width:'+Math.round(100*dn/n)+'%"></i></span></summary><ul>'+items+'</ul>';
+    wk.appendChild(d);
+  });
+  wk.querySelectorAll('input[type=checkbox]').forEach(function(c){c.addEventListener('change',function(){st.c[c.id]=c.checked;save();var open=[].map.call(wk.querySelectorAll('details'),function(x){return x.open});renderWeeks();wk.querySelectorAll('details').forEach(function(x,i){x.open=open[i]});progress()})});
+  progress();
+}
+function progress(){
+  var p=total?Math.round(100*doneAll/total):0;
+  document.getElementById('pgTxt').textContent=p+'% concluído';
+  document.getElementById('pgBar').style.width=p+'%';
+  document.getElementById('pgCnt').textContent=doneAll+' de '+total+' tarefas';
+}
+renderWeeks();
+document.getElementById('expand').onclick=function(){wk.querySelectorAll('details').forEach(function(x){x.open=true})};
+document.getElementById('collapse').onclick=function(){wk.querySelectorAll('details').forEach(function(x){x.open=false})};
+document.getElementById('resetBtn').onclick=function(){if(confirm('Zerar todo o checklist do cronograma?')){st.c={};save();renderWeeks()}};
+document.getElementById('exportBtn').onclick=function(){
+  var t='Progresso Marketing Explosion\n\n';
+  WEEKS.forEach(function(w,wi){t+=w[0]+'\n';w[1].forEach(function(it,ii){t+=(st.c['w'+wi+'_'+ii]?'[x] ':'[ ] ')+it[0]+'\n'});t+='\n'});
+  var b=new Blob([t],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='progresso-marketing-explosion.txt';a.click();
+};
+
+/* 7 dias */
+var DAYS=[
+['Segunda','Reels · corte','Topo','Gancho: "Dormiu 8 horas e acordou cansada?" Corte de 30 a 45 s com a pauta de cansaço. CTA: salvar.'],
+['Terça','Low-fi · autoridade','Meio','Foto simples + legenda do Luís explicando um hábito do dia a dia. CTA: comentar uma dúvida.'],
+['Quarta','Carrossel','Meio','Modelo de alta retenção sobre inchaço e alimentação moderna. CTA: salvar e enviar.'],
+['Quinta','Reels · corte','Topo','Gancho: "Intestino é o segundo cérebro?" Explicar o tema sem prometer resultado.'],
+['Sexta','Stories + prova social','Fundo','Enquete do mapa dos sinais e depoimento real autorizado. CTA: link do guia.'],
+['Sábado','Carrossel salvável','Fundo','"3 dias de cardápio leve": convida para os bônus da imersão. CTA: link na bio.'],
+['Domingo','Low-fi · bastidores','Meio','Bastidor da rotina do Luís e aviso legal em linguagem simples. CTA: responder no direct.']
+];
+var sv=document.getElementById('seven');
+function renderDays(){
+  sv.innerHTML='';
+  DAYS.forEach(function(d,i){
+    var id='d'+i,ck=!!st.c[id];
+    var el=document.createElement('div');el.className='day'+(ck?' done':'');
+    el.innerHTML='<h4>'+d[0]+'</h4><span class="fm">'+d[1]+' · '+d[2]+'</span><p>'+d[3]+'</p><label><input type="checkbox" '+(ck?'checked':'')+'> Publicado</label>';
+    el.querySelector('input').addEventListener('change',function(e){st.c[id]=e.target.checked;save();renderDays()});
+    sv.appendChild(el);
+  });
+}
+renderDays();
+
+/* checklist anuncio */
+var AD=['Sem promessa de cura, de eliminação ou de resultado','Sem frases que atribuem condição à pessoa ("você tem…")','Sem antes e depois e sem fotos de corpo','Aviso "conteúdo educativo, não substitui avaliação profissional" visível','Contraindicações e quando procurar um profissional mencionadas quando houver orientação prática','Depoimentos reais e autorizados, com "resultados variam"','Preço e condições claros, sem urgência falsa','Página de destino com Termos e Política de Privacidade'];
+var ul=document.getElementById('adCheck');
+AD.forEach(function(t,i){var id='a'+i;var li=document.createElement('li');li.innerHTML='<label style="display:flex;gap:10px;cursor:pointer"><input type="checkbox" id="'+id+'" style="accent-color:var(--brand);width:18px;height:18px" '+(st.c[id]?'checked':'')+'>'+t+'</label>';li.querySelector('input').addEventListener('change',function(e){st.c[id]=e.target.checked;save()});ul.appendChild(li)});
+
+/* campos */
+var FIELDS=[['nome','Nome do produto de entrada'],['preco','Preço da entrada (R$)'],['bumpNome','Nome do order bump'],['bumpPreco','Preço do order bump (R$)'],['kEntrada','Link do checkout da entrada (Kiwify)'],['kCurso','Link do curso completo (Kiwify)'],['whats','WhatsApp (55 + DDD + número)'],['data','Data e horário do evento'],['formato','Formato (ao vivo, gravado, plataforma)'],['metaReels','Meta de alcance por Reels'],['metaCarrossel','Meta de salvamentos por carrossel']];
+var fd=document.getElementById('fields');
+FIELDS.forEach(function(f){var d=document.createElement('div');d.innerHTML='<label for="f_'+f[0]+'">'+f[1]+'</label><input id="f_'+f[0]+'" value="'+(st.f[f[0]]||'').replace(/"/g,'&quot;')+'">';d.querySelector('input').addEventListener('input',function(e){st.f[f[0]]=e.target.value;save();wa()});fd.appendChild(d)});
+function wa(){
+  var n=(st.f.whats||'').replace(/\D/g,''),a=document.getElementById('waLink'),c=document.getElementById('waCode');
+  var msg='Olá, Luís! Acabei de garantir minha vaga na imersão Desparasitação Descomplicada. Meu nome é [NOME]. Pode liberar meus bônus?';
+  if(n){var u='https://wa.me/'+n+'?text='+encodeURIComponent(msg);a.href=u;c.textContent=u}else{a.href='#pendencias';c.textContent='Preencha o WhatsApp na seção ⑦.'}
+}
+wa();
+
+/* copiar */
+document.querySelectorAll('[data-c]').forEach(function(b){b.addEventListener('click',function(){var box=b.parentElement,t=box.innerText.replace(/^Copiar\s*/,'');if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)})}})});
+
+/* nav ativo */
+var links=document.querySelectorAll('#nav a');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('main section').forEach(function(s){io.observe(s)});
+})();
+</script>
+</body>
+</html>
