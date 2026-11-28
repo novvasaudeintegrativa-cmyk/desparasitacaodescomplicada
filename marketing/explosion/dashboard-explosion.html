@@ -319,6 +319,7 @@ Dia D: Começamos hoje às [horário]. Entre por aqui: [link]. Te espero!</div>
 var KEY='explosion.v1', st;
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
 st.c=st.c||{}; st.f=st.f||{};
+if(!st.f.data)st.f.data='10 de dezembro, às 20h (Brasília)';if(!st.f.formato)st.f.formato='Ao vivo pelo Zoom (link fictício: https://zoom.us/j/00000000000)';if(!st.f.preco)st.f.preco='37';if(!st.f.nome)st.f.nome='Imersão Desparasitação Descomplicada';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 
 var WEEKS=[
