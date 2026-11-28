@@ -1033,6 +1033,18 @@ img,video,svg{max-width:100%}
 .obump p{margin:4px 0 0;font-size:15.5px;color:var(--muted)}
 .obump p b{display:inline;font-size:inherit;color:var(--ink)}
 .fsteps.three{grid-template-columns:repeat(3,1fr)}@media(max-width:800px){.fsteps.three{grid-template-columns:1fr}}
+.vslph{max-width:760px;margin:0 auto 18px;aspect-ratio:16/9;border:2px dashed rgba(224,96,10,.55);border-radius:22px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.55),rgba(255,255,255,.55) 14px,rgba(253,238,227,.75) 14px,rgba(253,238,227,.75) 28px);display:grid;place-items:center;text-align:center;box-shadow:0 18px 40px rgba(224,96,10,.15)}
+.vph-in{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px}
+.vph-play{width:76px;height:76px;border-radius:50%;background:var(--brand);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(224,96,10,.18)}
+.vph-play svg{width:34px;height:34px;fill:#fff;margin-left:5px}
+.vph-in b{font-size:20px;margin-top:8px}.vph-in small{font-size:13.5px;color:var(--muted)}
+.access{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:0 auto 24px;text-align:left}
+@media(max-width:700px){.access{grid-template-columns:1fr}}
+.ac{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid rgba(224,96,10,.2);border-radius:18px;padding:14px 16px;box-shadow:0 8px 20px rgba(224,96,10,.1)}
+.ac i{flex:none;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#f08a62,#e0603a);display:grid;place-items:center}
+.ac i svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ac b{display:block;font-size:16.5px}.ac span{font-size:14px;color:var(--muted);line-height:1.4;display:block}
+#bonus .bonushero{margin-bottom:26px}
 </style>
 </head>
 <body>
@@ -1048,7 +1060,7 @@ img,video,svg{max-width:100%}
 <section class="hero"><div class="par-art" aria-hidden="true"><img src="../../../imgs/secoes/parasitas.png" alt="" width="550" height="410" loading="eager"><svg class="pl-svg" aria-hidden="true"><defs><marker id="plh" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="11" refY="8" orient="auto"><path d="M2 2 13 8 2 14Z" fill="#fff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></marker></defs></svg><span class="pl-l" data-side="bottom" data-fr="0.5" data-tx="21" data-ty="20" data-cv="0.18" style="left:6%;top:-7%">Giárdia</span><span class="pl-l" data-side="left" data-fr="0.5" data-tx="11" data-ty="60" data-cv="-0.2" style="left:16%;top:53%">Ancilóstomo<br><small>(verme-gancho)</small></span><span class="pl-l" data-side="top" data-fr="0.22" data-tx="22" data-ty="92" data-cv="0.25" style="left:12%;top:99%">Enterobius vermicularis<br><small>Oxiúro</small></span><span class="pl-l" data-side="bottom" data-fr="0.45" data-tx="58" data-ty="21" data-cv="-0.2" style="left:50%;top:-3%">Ascaris<br><small>lumbricoides</small></span><span class="pl-l" data-side="top" data-fr="0.25" data-tx="74" data-ty="91" data-cv="-0.3" style="left:62%;top:98%">Ovos de Áscaris</span></div>
 <div class="hero-art" aria-hidden="true"><img src="../../../imgs/secoes/intestino-parasitas.png" alt="" width="700" height="410" loading="eager"><span class="hc-label">Parasitas<br>no Intestino</span><svg class="hc-arrow" viewBox="0 0 92 104" aria-hidden="true"><path class="a-line" pathLength="100" d="M16 98C10 66 26 36 62 30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path class="a-head" d="M60 10 82 29 58 48Z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"/></svg></div>
 <div class="wrap">
-  <span class="eyebrow center">Desparasitação Descomplicada</span>
+  <span class="eyebrow center">Imersão ao vivo no Zoom</span>
   <h1>Comece hoje: <b>receba o guia, o checklist e o mapa de sinais</b> na hora da inscrição.</h1>
   <p class="lead">Entre na imersão Desparasitação e saia do achismo com um passo a passo claro.</p>
   <div class="evrow">
@@ -1057,9 +1069,15 @@ img,video,svg{max-width:100%}
     <span class="evchip"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>Ao vivo pelo Zoom</span>
   </div>
   <div class="cd" id="cd" aria-label="Contagem regressiva para a imersão"><div><b id="cdD">--</b><span>dias</span></div><div><b id="cdH">--</b><span>horas</span></div><div><b id="cdM">--</b><span>min</span></div><div><b id="cdS">--</b><span>seg</span></div></div>
-  <div class="bonushero">
-    <figure><img src="img/mock-guia.webp" alt="E-book Limpeza Intestinal em 3 dias" width="380" height="380"><figcaption><b>Guia preparatório</b><span>Limpeza Intestinal em 3 dias</span></figcaption></figure>
-    <figure><img src="img/mock-chas.webp" alt="E-book Chás do Método" width="380" height="380"><figcaption><b>Material de apoio</b><span>Chás do Método</span></figcaption></figure>
+  <div class="vslph" id="videoImersao" role="img" aria-label="Espaço reservado para o vídeo que explica a Imersão">
+    <div class="vph-in"><span class="vph-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      <b>Vídeo: o que é a Imersão</b><small>Espaço reservado · vídeo curto de 1 a 3 minutos, a gravar</small></div>
+  </div>
+  <div class="access">
+    <div class="ac"><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg></i>
+      <div><b>Ao vivo pelo Zoom</b><span>O link da sala chega no seu e-mail e no WhatsApp logo depois da inscrição. É só clicar no dia 10, às 20h.</span></div></div>
+    <div class="ac"><i><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></svg></i>
+      <div><b>Acesso pelo WhatsApp privado</b><span>Você entra na conversa direta com a equipe do Luís. É por lá que chegam os bônus, o lembrete e a ajuda com o acesso.</span></div></div>
   </div>
   <div class="cta-row">
     <a class="btn" data-cta href="#oferta">Quero minha vaga por R$ 37</a>
@@ -1099,133 +1117,6 @@ img,video,svg{max-width:100%}
   </div>
 </div></section>
 
-<!-- 2. IDENTIFICAÇÃO -->
-<section class="dores"><div class="wrap ident reveal">
-  <div class="dhead"><div class="fhead"><span>Alimentos</span><i></i><small>por Luís Manoel</small></div><h3>Fodmap’s</h3><p class="dlead"><b>FODMAPs</b> são um grupo de carboidratos de cadeia curta (sigla de <b>F</b>ermentáveis, <b>O</b>ligossacarídeos, <b>D</b>issacarídeos, <b>M</b>onossacarídeos e <b>P</b>olióis) presentes em alimentos do dia a dia, como trigo, cebola, alho, leguminosas, leite com lactose e algumas frutas. Como são pouco absorvidos no intestino delgado, eles seguem até o cólon e servem de alimento para as bactérias.</p></div>
-  <div class="dgrid">
-    <article class="dcard fod" data-thumb="../../../imgs/Dores/colon-fermentacao.webp" data-label="Desconfortos">
-      <p class="fpill">1. Desconfortos da fermentação</p>
-      <div class="fsteps">
-        <div class="fstep">
-          <p>A fermentação dos FODMAPs no intestino <b>pode causar uma série de desconfortos</b>, especialmente em pessoas mais sensíveis.</p>
-          <div class="fimg photo slim"><img src="../../../imgs/Dores/colon-fermentacao.webp" alt="Ilustração do intestino grosso com bactérias ampliadas" loading="lazy" width="389" height="452"></div>
-        </div>
-        <div class="fstep">
-          <ul class="ficonlist"><li><img src="../../../imgs/Dores/ico-inchaco.webp" alt="" loading="lazy" width="92" height="94"><span>Inchaço abdominal</span></li><li><img src="../../../imgs/Dores/ico-gases.webp" alt="" loading="lazy" width="92" height="94"><span>Gases em excesso</span></li><li><img src="../../../imgs/Dores/ico-colicas.webp" alt="" loading="lazy" width="92" height="94"><span>Cólicas e dores</span></li><li><img src="../../../imgs/Dores/ico-intestino.webp" alt="" loading="lazy" width="92" height="94"><span>Alteração do intestino<small>(diarreia ou prisão de ventre)</small></span></li></ul>
-        </div>
-        <div class="fstep">
-          <p class="fnote">Esses sintomas ocorrem porque as <b>bactérias intestinais fermentam</b> esses carboidratos, produzindo gases e outros compostos.</p>
-        </div>
-      </div>
-    </article>
-    <article class="dcard fod" data-thumb="../../../imgs/Dores/fodmaps-vilos.webp" data-badge="../../../imgs/Dores/fodmaps-h2c.webp" data-label="No organismo">
-      <p class="fpill">2. O que acontece no seu organismo?</p>
-      <div class="fsteps">
-        <div class="fstep">
-          <p>Os FODMAPs são carboidratos <b>fermentáveis</b> que <b>não</b> são completamente absorvidos no intestino delgado.</p>
-          <div class="fimg"><img src="../../../imgs/Dores/fodmaps.webp" alt="Ilustração das vilosidades do intestino com gases hidrogênio e dióxido de carbono" loading="lazy" width="720" height="514"></div>
-        </div>
-        <div class="fstep">
-          <p>Quando chegam ao cólon, as bactérias intestinais começam a fermentá-los, produzindo gases como <b>hidrogênio, metano e dióxido de carbono.</b></p>
-        </div>
-        <div class="fstep">
-          <p class="fnote">Esse ambiente fermentativo pode promover o crescimento <b>excessivo</b> de certas cepas bacterianas no intestino.</p>
-        </div>
-      </div>
-    </article>
-    <article class="dcard fod" data-thumb="../../../imgs/Dores/estomago-borbulhando.webp" data-label="Consequências">
-      <p class="fpill">3. Consequências de não tratar</p>
-      <div class="fsteps">
-        <div class="fstep">
-          <h4>Sintomas gastrointestinais persistentes</h4>
-          <p>Se não forem tratados, os sintomas gastrointestinais associados ao alto consumo de FODMAPs, como <b>inchaço, gases, dor abdominal e alterações no hábito intestinal</b>, podem persistir e piorar ao longo do tempo.</p>
-          <div class="fimg"><img src="../../../imgs/Dores/estomago-borbulhando.webp" alt="Ilustração de estômago e intestino com gases sobre o abdômen" loading="lazy" width="711" height="645"></div>
-        </div>
-        <div class="fstep">
-          <img class="ficons" src="../../../imgs/Dores/icons-card3.webp" alt="" loading="lazy" width="451" height="79">
-          <ul class="flabels"><li>Inchaço abdominal</li><li>Gases em excesso</li><li>Dor abdominal</li><li>Alterações intestinais</li></ul>
-        </div>
-        <div class="fstep">
-          <p class="fnote">Isso pode resultar em <b>desconforto crônico</b> e afetar significativamente <mark>a qualidade de vida.</mark></p>
-          <div class="fimg"><img src="../../../imgs/Dores/barriga-inchada.webp" alt="Pessoa com as mãos sobre o abdômen inchado" loading="lazy" width="720" height="482"></div>
-        </div>
-      </div>
-    </article>
-    <article class="dcard fod" data-thumb="../../../imgs/Dores/parasitas-intestino.webp" data-label="Microbiota">
-      <p class="fpill">4. Consequências de não tratar</p>
-      <div class="fsteps">
-        <div class="fstep">
-          <div class="fimg photo"><img src="../../../imgs/Dores/parasitas-intestino.webp" alt="Ilustração do interior do intestino com parasitas" loading="lazy" width="601" height="281"></div>
-        </div>
-        <div class="fstep">
-          <h4>Aumento de parasitas e desequilíbrio da microbiota intestinal</h4>
-          <p>O consumo excessivo de FODMAPs pode causar um desequilíbrio na microbiota intestinal, alterando a composição e a diversidade das bactérias no cólon.</p>
-        </div>
-        <div class="fstep">
-          <p class="fnote">Isso pode levar a um <b>crescimento excessivo</b> de certas espécies bacterianas em detrimento de outras, criando um ambiente propício para o aumento de <b>bactérias, parasitas e fungos patogênicos.</b></p>
-        </div>
-      </div>
-    </article>
-    <article class="dcard fod" data-thumb="../../../imgs/Dores/parasitas-inflamacao.webp" data-label="Inflamação e fadiga">
-      <p class="fpill">5. Impacto dos parasitas no organismo</p>
-      <div class="fsteps">
-        <div class="fstep">
-          <div class="fimg photo"><img src="../../../imgs/Dores/parasitas-inflamacao.webp" alt="Ilustração do intestino com áreas inflamadas" loading="lazy" width="464" height="211"></div>
-          <h4 class="ftag"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-3 5-3 9a4 4 0 0 0 8 0c0-2-1-3-1-5 3 2 5 5 5 8a9 9 0 0 1-18 0c0-5 5-7 9-12z"/></svg></i>Inflamação</h4>
-          <p>Grandes quantidades de parasitas no corpo desencadeiam uma resposta inflamatória, levando a <b>inflamação crônica</b> que pode afetar diversos órgãos e sistemas do corpo.</p>
-        </div>
-        <div class="fstep">
-          <div class="fimg photo"><img src="../../../imgs/Dores/parasitas-fadiga.webp" alt="Mulher cansada diante do notebook, com a mão no rosto" loading="lazy" width="464" height="193"></div>
-          <h4 class="ftag"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="12" height="17" rx="2"/><path d="M10 2h4M10 17h4"/></svg></i>Fadiga e fraqueza</h4>
-          <p>A presença de muitos parasitas causam <b>fadiga crônica, fraqueza muscular e diminuição da energia</b>, devido à competição por nutrientes e à resposta imunológica do corpo.</p>
-        </div>
-      </div>
-    </article>
-    <article class="dcard fod" data-thumb="../../../imgs/Dores/parasitas-alergia.webp" data-label="Alergias e órgãos">
-      <p class="fpill">6. Impacto dos parasitas no organismo</p>
-      <div class="fsteps">
-        <div class="fstep">
-          <div class="fimg photo"><img src="../../../imgs/Dores/parasitas-alergia.webp" alt="Braço com manchas vermelhas de reação alérgica na pele" loading="lazy" width="440" height="206"></div>
-          <h4 class="ftag"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v1M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8a8 8 0 0 0 16 0v-4a2 2 0 0 0-4 0"/></svg></i>Alergias e sensibilidades</h4>
-          <p>Alguns parasitas podem desencadear <b>reações alérgicas</b> e aumentar a sensibilidade do sistema imunológico a outros alérgenos.</p>
-        </div>
-        <div class="fstep">
-          <div class="fimg photo"><img src="../../../imgs/Dores/parasitas-orgaos.webp" alt="Ilustração do abdômen com o fígado em destaque" loading="lazy" width="476" height="205"></div>
-          <h4 class="ftag"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10c0-3 3-5 7-5h10c1 0 1 1 1 2 0 6-3 12-9 12-5 0-9-3-9-9z"/><path d="M14 9c0 2 1 3 3 3"/></svg></i>Danos aos órgãos internos</h4>
-          <p>Em casos graves, os parasitas podem causar <b>danos aos órgãos internos</b>, como o fígado, os pulmões, o coração e o sistema nervoso.</p>
-        </div>
-      </div>
-    </article>
-  </div>
-  <div class="dafter">
-  <span class="eyebrow">Você se reconhece?</span>
-  <h2>Muita gente se acostuma com o desconforto e <b>não sabe por onde começar</b></h2>
-  <p class="lead">Barriga que incha, gases, intestino irregular, sensação de peso, cansaço, vontade de doce. Você pesquisou, salvou vídeos, anotou receitas, e cada pessoa recomendou uma coisa diferente. A pergunta continua: <b>por onde eu começo e o que preciso saber antes?</b> Não precisa ter vergonha: é um assunto de muita gente.</p>
-  </div>
-  <p class="note">Esses sinais podem ter diversas causas. Este conteúdo é educativo e não faz diagnóstico.</p>
-</div></section>
-
-<!-- 3. O PROBLEMA: jeito errado x certo -->
-<section class="alt prob"><div class="problema-img" aria-hidden="true"><img src="../../../imgs/secoes/mulher-sofa.webp" alt="" loading="lazy" width="1000" height="607"></div><div class="wrap reveal">
-  <span class="eyebrow">O verdadeiro problema</span>
-  <h2>A culpa não é sua. O que falta é <b>ordem</b>, não força de vontade</h2>
-  <p class="lead">Você tentou uma receita, depois outra, e a cada tentativa ficou com mais dúvida do que antes. Isso não é falta de esforço: no meio de tanta informação solta, é difícil saber o que faz sentido, quais cuidados ter e por onde começar.</p>
-  <div class="cmp">
-    <div class="no"><h3>O jeito comum</h3><ul>
-      <li>Seguir a primeira receita que aparece</li>
-      <li>Achar que uma ação isolada resolve tudo</li>
-      <li>Ignorar água, alimentos e higiene</li>
-      <li>Se acostumar com o desconforto</li>
-      <li>Começar sem preparação nem cuidados depois</li></ul></div>
-    <div class="yes"><h3>O jeito organizado</h3><ul>
-      <li>Seguir uma sequência com cuidados e limites</li>
-      <li>Entender o ciclo de vida e a importância da constância</li>
-      <li>Tratar prevenção como parte do cuidado</li>
-      <li>Observar os sinais e buscar avaliação profissional</li>
-      <li>Tirar dúvidas ao vivo, com quem tem experiência clínica</li></ul></div>
-  </div>
-</div></section>
-
 <!-- 4. O QUE VAI ACONTECER NA IMERSAO -->
 <section id="agenda"><div class="wrap reveal wide">
   <span class="eyebrow">Na imersão</span>
@@ -1245,6 +1136,10 @@ img,video,svg{max-width:100%}
   <span class="eyebrow">Bônus na hora</span>
   <h2>O que você recebe <b>assim que se inscreve</b></h2>
   <p class="lead">Você não precisa esperar o dia da imersão para começar. Os materiais chegam logo depois da inscrição.</p>
+    <div class="bonushero">
+    <figure><img src="img/mock-guia.webp" alt="E-book Limpeza Intestinal em 3 dias" width="380" height="380"><figcaption><b>Guia preparatório</b><span>Limpeza Intestinal em 3 dias</span></figcaption></figure>
+    <figure><img src="img/mock-chas.webp" alt="E-book Chás do Método" width="380" height="380"><figcaption><b>Material de apoio</b><span>Chás do Método</span></figcaption></figure>
+  </div>
   <div class="fsteps three">
     <div class="fs"><i>1</i><b>Guia preparatório</b><span>E-book "Limpeza Intestinal em 3 dias": um roteiro opcional de alimentação leve, com lista de compras e os cuidados em destaque.</span></div>
     <div class="fs"><i>2</i><b>Mapa dos sinais</b><span>Um questionário simples para observar os seus hábitos e sinais do dia a dia. É educativo e não faz diagnóstico.</span></div>
@@ -1385,23 +1280,6 @@ img,video,svg{max-width:100%}
   <p class="note">Depoimentos reais, publicados com autorização. Resultados variam de pessoa para pessoa e não substituem avaliação profissional.</p>
 </div></section>
 
-<!-- 9. OBJEÇÕES -->
-<section class="cream"><div class="wrap reveal">
-  <span class="eyebrow">Suas dúvidas, com sinceridade</span>
-  <h2>Antes de decidir, <b>veja se alguma destas dúvidas é a sua</b></h2>
-  <div class="obj hs" data-hs>
-    <div class="card"><h3>Não sei se vai funcionar comigo</h3><p>É normal desconfiar de tanta promessa. Por isso a imersão <b>não promete cura nem resultado clínico</b>: ela explica, organiza e indica quando procurar um profissional.</p></div>
-    <div class="card"><h3>Será que é seguro para mim?</h3><p>Segurança vem primeiro. O Luís explica quem precisa de avaliação antes (gestantes, lactantes, crianças, quem usa medicamento contínuo) e como agir.</p></div>
-    <div class="card"><h3>Não consigo assistir ao vivo</h3><p>Imprevistos acontecem. Fale com a equipe no WhatsApp privado depois da inscrição e veja as opções para acompanhar.</p></div>
-    <div class="card"><h3>Não entendo nada do assunto</h3><p>Ninguém nasce sabendo. A imersão foi pensada para quem está começando, sem termos técnicos complicados.</p></div>
-    <div class="card"><h3>Isso tem de graça na internet</h3><p>Tem muita coisa, mas espalhada, sem contexto e sem os cuidados. Aqui você recebe ordem: uma explicação organizada e a chance de perguntar.</p></div>
-    <div class="card"><h3>Recebo só a aula ao vivo?</h3><p>Não. Na hora da inscrição você recebe o guia preparatório, o mapa dos sinais e o checklist inicial.</p></div>
-    <div class="card"><h3>Será que não é golpe?</h3><p>Desconfiar faz sentido. Aqui o pagamento é pela Kiwify, quem ensina tem 20 anos de prática clínica e o conteúdo <b>não promete cura</b>.</p></div>
-    <div class="card"><h3>Tenho vergonha de perguntar</h3><p>Aqui ninguém julga. Intestino é assunto de muita gente. Você pode perguntar no chat do Zoom ou, de forma privada, no WhatsApp.</p></div>
-    <div class="card"><h3>Não tenho dinheiro agora</h3><p>O valor da vaga é simples, <b>R$ 37</b>, e você já recebe os bônus na hora.</p></div>
-  </div>
-</div></section>
-
 <!-- 10. OFERTA (entrada R$ 37) -->
 <section id="oferta"><div class="wrap reveal">
   <div class="center">
@@ -1441,6 +1319,8 @@ img,video,svg{max-width:100%}
     <details><summary>Uso medicamento contínuo. Posso participar?</summary><p>Pode estudar o conteúdo, mas precisa avaliar contraindicações e interações com um profissional antes de usar fórmulas, plantas ou suplementos.</p></details>
     <details><summary>Preciso ter conhecimento prévio?</summary><p>Não. A imersão foi pensada para quem está começando, com linguagem simples.</p></details>
     <details><summary>O pagamento é seguro?</summary><p>Sim. A compra é processada pela Kiwify, plataforma de pagamentos que cuida da segurança dos seus dados.</p></details>
+    <details><summary>Será que não é golpe?</summary><p>Desconfiar faz sentido. O pagamento é feito pela Kiwify, quem conduz tem 20 anos de prática clínica e o conteúdo <b>não promete cura</b>. Você também fala com a equipe no WhatsApp antes e depois da inscrição.</p></details>
+    <details><summary>Tenho vergonha de perguntar. E agora?</summary><p>Aqui ninguém julga. Intestino é assunto de muita gente. Você pode perguntar no chat do Zoom ou, em particular, no WhatsApp da equipe.</p></details>
     <details><summary>Em quanto tempo vou ver resultado?</summary><p>Resultados variam de pessoa para pessoa e este conteúdo não promete cura nem resultado clínico. O objetivo é ajudar você a organizar o cuidado com segurança.</p></details>
 
   </div>
