@@ -1050,6 +1050,10 @@ img,video,svg{max-width:100%}
 .liberados .bonushero{margin:6px auto 0}
 .bonushero figcaption .lib{display:inline-block;background:var(--brand);color:#fff;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:999px;margin-bottom:4px}
 .evr small a{color:var(--brand);font-weight:600}
+.bonushero figcaption em{display:block;font-style:normal;font-size:13.5px;color:var(--muted);max-width:300px;margin:6px auto 0;line-height:1.4}
+.libextra{list-style:none;padding:0;margin:22px auto 0;max-width:640px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.libextra li{position:relative;padding-left:28px;font-size:15.5px;color:var(--ink)}
+.libextra li::before{content:"✓";position:absolute;left:0;top:0;color:var(--brand);font-weight:800}
 </style>
 </head>
 <body>
@@ -1097,9 +1101,10 @@ img,video,svg{max-width:100%}
   <h2 class="center">Seus <b>e-books</b> chegam assim que você garante a vaga</h2>
   <p class="lead center">Não precisa esperar o dia da imersão. Você recebe os materiais logo depois da inscrição.</p>
   <div class="bonushero">
-    <figure><img src="img/mock-guia.webp" alt="E-book Limpeza Intestinal em 3 dias" width="380" height="380"><figcaption><span class="lib">Liberado na hora</span><b>Guia preparatório</b><span>Limpeza Intestinal em 3 dias</span></figcaption></figure>
-    <figure><img src="img/mock-chas.webp" alt="E-book Chás do Método" width="380" height="380"><figcaption><span class="lib">Liberado na hora</span><b>Material de apoio</b><span>Chás do Método</span></figcaption></figure>
+    <figure><img src="img/mock-guia.webp" alt="E-book Limpeza Intestinal em 3 dias" width="380" height="380"><figcaption><span class="lib">Liberado na hora</span><b>Guia preparatório</b><span>Limpeza Intestinal em 3 dias</span><em>Roteiro opcional de alimentação leve, com lista de compras e cuidados.</em></figcaption></figure>
+    <figure><img src="img/mock-chas.webp" alt="E-book Chás do Método" width="380" height="380"><figcaption><span class="lib">Liberado na hora</span><b>Material de apoio</b><span>Chás do Método</span><em>11 plantas e 2 chás compostos: preparo, doses e cuidados.</em></figcaption></figure>
   </div>
+  <ul class="libextra"><li><b>Mapa dos sinais:</b> questionário educativo para observar seus hábitos. Não faz diagnóstico.</li><li><b>Checklist inicial:</b> uma página para imprimir, com o que organizar antes de começar.</li></ul>
 </div></section>
 
 <div class="strip" id="faixa"><div class="wrap">
@@ -1144,19 +1149,6 @@ img,video,svg{max-width:100%}
     <div class="fs"><i>4</i><b>Perguntas ao vivo</b><span>Você leva suas dúvidas e o Luís responde, com calma e sem julgamento.</span></div>
   </div>
   <div class="center" style="margin-top:30px"><a class="btn" data-cta href="#oferta">Quero garantir minha vaga</a></div>
-</div></section>
-
-<!-- 5. BONUS DE ACAO IMEDIATA -->
-<section class="alt" id="bonus"><div class="wrap reveal">
-  <span class="eyebrow">Bônus na hora</span>
-  <h2>O que você recebe <b>assim que se inscreve</b></h2>
-  <p class="lead">Você não precisa esperar o dia da imersão para começar. Os materiais chegam logo depois da inscrição.</p>
-    <div class="fsteps">
-    <div class="fs"><i>1</i><b>Guia preparatório</b><span>E-book "Limpeza Intestinal em 3 dias": um roteiro opcional de alimentação leve, com lista de compras e os cuidados em destaque.</span></div>
-    <div class="fs"><i>2</i><b>Chás do Método</b><span>E-book ilustrado com as fichas de 11 plantas e 2 chás compostos: preparo, doses e cuidados de cada um.</span></div>
-    <div class="fs"><i>3</i><b>Mapa dos sinais</b><span>Um questionário simples para observar os seus hábitos e sinais do dia a dia. É educativo e não faz diagnóstico.</span></div>
-    <div class="fs"><i>4</i><b>Checklist inicial</b><span>Uma página para imprimir: o que organizar antes de começar, quando procurar um profissional e o que evitar.</span></div>
-  </div>
 </div></section>
 
 <!-- 6. AUTOR -->
