@@ -85,6 +85,9 @@ h2 b,h1 b{font-weight:700;color:var(--brand)}
 .hero .lead{text-align:center;margin:0 auto 32px;color:#fff}
 .vsl{max-width:860px;margin:0 auto 30px;border-radius:20px;overflow:hidden;background:#f1f8f7;border:1px solid rgba(255,255,255,.7);box-shadow:0 30px 70px rgba(150,60,25,.28);position:relative;aspect-ratio:16/9}
 .vsl iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vsl video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--cream,#fdeee3);display:block}
+.vsl.has-poster button.play{background-size:cover;background-position:center}
+.vsl.has-poster .vlabel{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:92%;background:rgba(255,250,246,.94);border-radius:999px;padding:8px 20px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
 .vsl button.play{all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(160deg,#f7fcfb,#f1f8f7 55%,#e4f2ef)}
 .vsl .pbtn{width:96px;height:96px;border-radius:50%;background:var(--cta);display:grid;place-items:center;box-shadow:0 0 0 14px rgba(224,96,10,.25)}
 .vsl .pbtn svg{width:40px;height:40px;fill:#fff;margin-left:6px}
@@ -1014,8 +1017,8 @@ img,video,svg{max-width:100%}
   <h1>Entenda Sua Saúde Intestinal e <b>Descubra Como Cuidar Melhor do Seu Organismo!</b></h1>
   <p class="lead">Um método prático e acessível para compreender a desparasitação, conhecer os cuidados necessários e fazer escolhas mais conscientes para sua saúde.</p>
   <div class="vslrow">
-  <div class="vsl" id="vsl" aria-label="Vídeo de apresentação do Luís Manoel">
-    <button class="play" type="button" id="play" aria-label="Assistir ao vídeo de apresentação">
+  <div class="vsl has-poster" id="vsl" aria-label="Vídeo de apresentação do Luís Manoel">
+    <button class="play" type="button" id="play" aria-label="Assistir ao vídeo de apresentação" style="background-image:url(../../../videos-site/vsl/poster.jpg)">
       <span class="pbtn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
       <span class="vlabel">Assista: o que muda quando o cuidado tem ordem (Luís Manoel)</span>
     </button>
@@ -1442,6 +1445,8 @@ img,video,svg{max-width:100%}
    3) GARANTIA_DIAS: 7, 14 ou 30 (o texto e o selo mudam sozinhos).
    Os UTMs da URL da página são repassados ao checkout. */
 var CHECKOUT = '';            // ex.: 'https://pay.kiwify.com.br/XXXXXXX'
+var VSL_VIDEO = '../../../videos-site/vsl/vsl.mp4';   // VSL hospedada no proprio site (720p, ~14 min)
+var VSL_POSTER = '../../../videos-site/vsl/poster.jpg';
 var VSL_EMBED = '';           // ex.: 'https://www.youtube.com/embed/ID?rel=0&autoplay=1'
 var GARANTIA_DIAS = 7;
 var WHATSAPP = '5511999999999';   // FICTICIO: troque pelo numero real, com codigo do pais e DDD (ex.: 5531999998888)
@@ -1462,6 +1467,11 @@ var WHATSAPP_MSG = 'Ola! Vim pela pagina do metodo Desparasitacao Descomplicada 
   // quando ainda não há checkout, todos os botões levam à oferta
   var play = document.getElementById('play');
   if (play) play.addEventListener('click', function () {
+    if (!VSL_EMBED && VSL_VIDEO) {
+      var v = document.createElement('video'); v.src = VSL_VIDEO; v.poster = VSL_POSTER; v.controls = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.title = 'Vídeo de apresentação';
+      document.getElementById('vsl').replaceChildren(v); v.play && v.play().catch(function () {});
+      return;
+    }
     if (!VSL_EMBED) return;
     var f = document.createElement('iframe'); f.src = VSL_EMBED; f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = 'Vídeo de apresentação';
     document.getElementById('vsl').replaceChildren(f);
