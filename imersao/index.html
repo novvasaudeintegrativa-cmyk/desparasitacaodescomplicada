@@ -74,8 +74,8 @@ h2 b,h1 b{font-weight:700;color:var(--brand)}
 .mlist b{display:block;color:var(--brand);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .hero{padding:56px 0 64px;color:#fff;background:radial-gradient(700px 520px at 8% 8%,#fbb9a1 0,rgba(251,185,161,0) 65%),radial-gradient(800px 600px at 100% 100%,#e66b45 0,rgba(230,107,69,0) 60%),linear-gradient(135deg,#f49575,#ee8056 45%,#e96e48)}
 .hero{position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;right:-90px;bottom:-110px;width:420px;height:420px;background:url(../imgs/marca/icone.svg) center/contain no-repeat;opacity:.13;pointer-events:none}
-.hero::after{content:"";position:absolute;left:-120px;top:-60px;width:300px;height:300px;background:url(../imgs/marca/icone.svg) center/contain no-repeat;opacity:.07;transform:rotate(-20deg);pointer-events:none}
+.hero::before{content:"";position:absolute;right:-90px;bottom:-110px;width:420px;height:420px;background:url(/imgs/marca/icone.svg) center/contain no-repeat;opacity:.13;pointer-events:none}
+.hero::after{content:"";position:absolute;left:-120px;top:-60px;width:300px;height:300px;background:url(/imgs/marca/icone.svg) center/contain no-repeat;opacity:.07;transform:rotate(-20deg);pointer-events:none}
 .hero>.wrap{position:relative;z-index:1}
 .hero .eyebrow{color:#fff}
 .hero .btn{background:#fff;color:#d9532c;box-shadow:0 12px 30px rgba(150,60,25,.22)}
@@ -239,7 +239,7 @@ h2 b,h1 b{font-weight:700;color:var(--brand)}
 @media(max-width:900px){.tvideos{grid-template-columns:1fr;max-width:340px;margin-left:auto;margin-right:auto}}
 /* quem conduz: recepcao da clinica em parallax */
 .quem{position:relative;overflow:hidden;isolation:isolate;padding:96px 0}
-.quem::before{content:"";position:absolute;left:0;right:0;top:-18%;bottom:-18%;background:url(../imgs/clinica/recepcao.jpg) center/cover no-repeat;transform:translate3d(0,var(--py,0px),0);will-change:transform;z-index:-2}
+.quem::before{content:"";position:absolute;left:0;right:0;top:-18%;bottom:-18%;background:url(/imgs/clinica/recepcao.jpg) center/cover no-repeat;transform:translate3d(0,var(--py,0px),0);will-change:transform;z-index:-2}
 .quem::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#f1f8f7 0%,rgba(241,248,247,.92) 8%,rgba(241,248,247,0) 32%,rgba(241,248,247,0) 66%,rgba(241,248,247,.92) 92%,#f1f8f7 100%),linear-gradient(90deg,rgba(255,246,240,.9),rgba(255,240,231,.82) 45%,rgba(255,236,224,.74));z-index:-1}
 .quem::before{filter:grayscale(1) contrast(1.05) brightness(1.04)}
 @media(max-width:900px){.quem{padding:56px 0}}
@@ -303,7 +303,7 @@ h2 b,h1 b{font-weight:700;color:var(--brand)}
 .hero .btn:hover{background:var(--cta-h);box-shadow:0 18px 40px rgba(224,96,10,.5)}
 .hero .trust,.hero .micro{color:var(--ink)}
 .hero .trust span::before{background:var(--brand)}
-.hero::before{background-image:url(../imgs/marca/icone-laranja.svg);opacity:.16}.hero::after{background-image:url(../imgs/marca/icone-laranja.svg);opacity:.10}
+.hero::before{background-image:url(/imgs/marca/icone-laranja.svg);opacity:.16}.hero::after{background-image:url(/imgs/marca/icone-laranja.svg);opacity:.10}
 .hero .vsl{border-color:rgba(224,96,10,.18);box-shadow:0 26px 60px rgba(224,96,10,.22)}
 /* chamada final: laranja bem claro */
 .dark.final{background:radial-gradient(700px 480px at 8% 0%,#fff1ea 0,rgba(255,241,234,0) 65%),linear-gradient(135deg,#ffe3d5,#fdcfb9 55%,#fbc1a5);color:var(--ink)}
@@ -1082,7 +1082,7 @@ img,video,svg{max-width:100%}
 <body>
 
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#topo" aria-label="Imersão Desparasitação"><img class="logo-ic" src="../imgs/marca/icone.svg" alt="" width="50" height="47"><span class="logo-tx2"><b>IMERSÃO</b><span>Desparasitação</span></span></a>
+  <a class="logo" href="#topo" aria-label="Imersão Desparasitação"><img class="logo-ic" src="/imgs/marca/icone.svg" alt="" width="50" height="47"><span class="logo-tx2"><b>IMERSÃO</b><span>Desparasitação</span></span></a>
 </div></header>
 
 <main id="topo">
@@ -1159,7 +1159,7 @@ img,video,svg{max-width:100%}
 <div class="wrap autor reveal">
   <div class="arte" id="foto">
     <svg class="arte-logo" viewBox="40 20 600 565" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="60" y1="30" x2="620" y2="580"><stop offset="0" stop-color="#f7a283"/><stop offset="1" stop-color="#e0603a"/></linearGradient></defs><path d="M525 488C585 420 612 330 592 245C570 150 480 60 370 55C310 53 262 85 245 135M245 135C200 170 150 185 118 225C78 275 78 370 120 440C165 515 250 552 335 545C430 535 485 470 478 400C472 345 430 310 385 290C330 265 300 225 270 175C262 160 255 148 245 135M345 275C340 335 315 385 262 412C240 422 218 428 200 430" fill="none" stroke="url(#lg)" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <img class="arte-img" src="../imgs/luis-manoel/luis-ipad.png" alt="Luís Manoel, terapeuta integrativo, segurando um tablet" width="1452" height="1664" loading="lazy">
+    <img class="arte-img" src="/imgs/luis-manoel/luis-ipad.png" alt="Luís Manoel, terapeuta integrativo, segurando um tablet" width="1452" height="1664" loading="lazy">
     <div class="gcard g1"><i>20</i><div><b>20 anos</b><small>de experiência clínica</small></div></div>
     <div class="gcard g2"><i>H</i><div><b>Terapeuta homeopata</b><small>extensão pela UFV</small></div></div>
     <div class="gcard g3"><i>N</i><div><b>Cursando Nutrição</b><small>8º semestre, FACEI</small></div></div>
@@ -1250,7 +1250,7 @@ img,video,svg{max-width:100%}
 </main>
 
 <footer><div class="wrap">
-  <a class="flogo" href="#topo" aria-label="Desparasitação Descomplicada"><img class="ficon" src="../imgs/marca/icone.svg" alt="" width="64" height="58"><img class="ftxt" src="../imgs/marca/logo-texto.svg" alt="Desparasitação Descomplicada" width="300" height="95"></a>
+  <a class="flogo" href="#topo" aria-label="Desparasitação Descomplicada"><img class="ficon" src="/imgs/marca/icone.svg" alt="" width="64" height="58"><img class="ftxt" src="/imgs/marca/logo-texto.svg" alt="Desparasitação Descomplicada" width="300" height="95"></a>
   <p class="flegal">Conteúdo de caráter <b>educativo</b>. Não substitui diagnóstico, prescrição ou acompanhamento individual por profissional de saúde. Gestantes, lactantes, crianças e pessoas em uso de medicamentos devem consultar um profissional habilitado antes de iniciar qualquer protocolo. Resultados variam de pessoa para pessoa.</p>
   <nav class="flinks" aria-label="Links legais"><a href="../termos-de-uso.html">Termos de uso</a><a href="../politica-de-privacidade.html">Política de privacidade</a></nav>
   <div class="fbottom">© 2026 Desparasitação Descomplicada · Luís Manoel. Todos os direitos reservados.</div>
