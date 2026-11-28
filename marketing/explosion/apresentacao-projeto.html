@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Projeto Imersão · Método · Ressurgir · Apresentação e manual de ações</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap">
+<style>
+:root{--brand:#e0600a;--or:#e0603a;--or2:#d9532c;--deep:#c4441b;--cream:#fdeee3;--peach:#fbe3d3;--paper:#fffaf6;--ink:#2a211c;--muted:#6f625a;--line:#f1dccd;--card:#fff;--green:#3f8f5a;--mint:#eef6f0;--warn:#fff3cf;--warn-ink:#7a5200;--font:"Outfit",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.wrap{width:min(1120px,92vw);margin:0 auto}
+.nav{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,#e8673f,#de5a33 50%,#d9532c);color:#fff}
+.nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav b{font-weight:800;margin-right:10px;white-space:nowrap}
+.nav a{color:#fff;text-decoration:none;font-weight:500;font-size:14.5px;padding:7px 13px;border-radius:999px;white-space:nowrap}
+.nav a:hover,.nav a.on{background:rgba(255,255,255,.22)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--brand)}
+h1{font-size:clamp(36px,6vw,68px);line-height:1.02;font-weight:300;letter-spacing:-.02em}
+h1 b,h2 b{font-weight:800;color:var(--brand)}
+h2{font-size:clamp(28px,4vw,44px);line-height:1.08;font-weight:300;letter-spacing:-.015em;margin:8px 0 12px}
+h3{font-size:21px;margin-bottom:6px}
+.lead{font-size:19px;color:var(--muted);max-width:760px}
+section{padding:72px 0}
+section.alt{background:#f7efe7}
+.hero{background:linear-gradient(165deg,#f4936b 0,#e0603a 45%,#c4441b 100%);color:#fff;padding:90px 0 80px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-80px;width:520px;height:520px;border-radius:50%;background:rgba(255,255,255,.1)}
+.hero h1{color:#fff;max-width:900px}
+.hero h1 b{color:#fff;font-weight:800}
+.hero .lead{color:#fff;opacity:.95;margin-top:18px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.hero .meta span{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+.hero .eyebrow{color:#fff;opacity:.9}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:960px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 10px 26px rgba(224,96,10,.08)}
+.card p{color:var(--muted);font-size:16px}
+.price{font-size:44px;font-weight:800;color:var(--brand);line-height:1;margin:10px 0}
+.price small{font-size:16px;font-weight:600;color:var(--muted)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:999px;background:var(--cream);color:var(--brand)}
+.tag.ok{background:var(--mint);color:var(--green)}.tag.warn{background:var(--warn);color:var(--warn-ink)}
+.note{background:var(--warn);color:var(--warn-ink);border-radius:18px;padding:14px 18px;font-size:15.5px;margin-top:18px}
+.note.soft{background:var(--cream);color:var(--ink)}
+/* escada */
+.ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:end;margin-top:30px}
+.rung{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;position:relative;box-shadow:0 10px 24px rgba(224,96,10,.08)}
+.rung .n{width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:10px}
+.rung b{display:block;font-size:17px;line-height:1.2}
+.rung span{font-size:14.5px;color:var(--muted);display:block;margin-top:4px}
+.rung em{display:block;font-style:normal;font-weight:800;color:var(--brand);font-size:20px;margin-top:8px}
+.rung:nth-child(1){min-height:200px}.rung:nth-child(2){min-height:235px}.rung:nth-child(3){min-height:270px}.rung:nth-child(4){min-height:305px}
+.rung:nth-child(5){min-height:340px;background:linear-gradient(160deg,#f4936b,#e0603a 55%,#c4441b);color:#fff;border:none}.rung:nth-child(5) span{color:#fff;opacity:.92}.rung:nth-child(5) em{color:#fff}.rung:nth-child(5) .n{background:#fff;color:var(--deep)}
+@media(max-width:960px){.ladder{grid-template-columns:1fr}.rung{min-height:0!important}}
+/* jornada */
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-top:26px}
+.fl{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;position:relative}
+.fl b{display:block;font-size:15.5px}.fl span{font-size:13.5px;color:var(--muted);line-height:1.35;display:block;margin-top:3px}
+.fl::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--brand);font-weight:800;font-size:20px;z-index:2}
+.fl:last-child::after{display:none}
+@media(max-width:900px){.fl::after{display:none}}
+/* manual */
+.phase{background:#fff;border:1px solid var(--line);border-radius:28px;margin-bottom:22px;overflow:hidden;box-shadow:0 12px 30px rgba(224,96,10,.08)}
+.ph{display:flex;gap:18px;align-items:center;padding:20px 26px;background:linear-gradient(90deg,#fdeee3,#fff)}
+.ph .num{flex:none;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#f08a62,#e0603a);color:#fff;font-weight:800;font-size:24px;display:grid;place-items:center;box-shadow:0 8px 16px rgba(217,83,44,.3)}
+.ph h3{margin:0;font-size:24px}.ph p{color:var(--muted);font-size:15px}
+.ph .when{margin-left:auto;text-align:right;font-weight:700;color:var(--brand);font-size:14.5px;white-space:nowrap}
+.pb{padding:8px 26px 24px;display:grid;grid-template-columns:1.5fr 1fr;gap:26px}
+@media(max-width:860px){.pb{grid-template-columns:1fr}.ph{flex-wrap:wrap}.ph .when{margin-left:0;text-align:left}}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding:10px 8px;border-radius:12px}
+.steps li:hover{background:var(--cream)}
+.steps input{width:20px;height:20px;accent-color:var(--brand);margin-top:3px;flex:none;cursor:pointer}
+.steps label{flex:1;cursor:pointer;font-size:16px}
+.steps li.done label{text-decoration:line-through;color:var(--muted)}
+.steps small{display:block;color:var(--muted);font-size:13.5px;margin-top:1px}
+.own{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--mint);color:var(--green);white-space:nowrap;margin-left:6px;vertical-align:1px}
+.own.l{background:var(--cream);color:var(--brand)}.own.c{background:#eef0fb;color:#4a55a8}
+.side{background:var(--paper);border:1px dashed #e8c9b3;border-radius:20px;padding:16px 18px;font-size:15px}
+.side h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);margin-bottom:6px}
+.side ul{display:grid;gap:5px}.side li{padding-left:16px;position:relative}.side li::before{content:"•";position:absolute;left:2px;color:var(--brand)}
+.prog{position:sticky;top:58px;z-index:20;background:rgba(255,250,246,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 0}
+.prog .wrap{display:flex;align-items:center;gap:14px;font-size:14.5px;font-weight:600}
+.bar{flex:1;height:9px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f08a62,#e0603a);width:0;transition:width .3s}
+/* tabela */
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{text-align:left;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);padding:10px 12px;border-bottom:2px solid var(--line)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.timeline{position:relative;margin-top:20px}
+.tl{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:14px 0;border-top:1px solid var(--line)}
+.tl b{color:var(--brand);font-size:18px}
+@media(max-width:640px){.tl{grid-template-columns:1fr;gap:4px}}
+.day{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.day h4{font-size:15px}.day .f{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.day p{font-size:14px;color:var(--muted);margin-top:4px}
+.pill{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14.5px;margin:3px 4px 3px 0}
+footer{background:linear-gradient(90deg,#e8673f,#d9532c);color:#fff;padding:36px 0;font-size:15px}
+@media print{.nav,.prog{display:none}section{padding:30px 0;break-inside:avoid-page}.hero{padding:50px 0}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav"><div class="wrap"><b>Projeto</b>
+<a href="#inicio" class="on">Visão geral</a><a href="#produtos">Os 3 produtos</a><a href="#jornada">Jornada</a><a href="#pagina">A página</a><a href="#manual">Manual de ações</a><a href="#instagram">Plano do Instagram</a><a href="#metricas">Métricas</a><a href="#conformidade">Conformidade</a><a href="#decisoes">Decisões</a></div></nav>
+
+<!-- ============ APRESENTACAO ============ -->
+<header class="hero" id="inicio"><div class="wrap">
+  <span class="eyebrow">Apresentação do projeto · para o Luís Manoel</span>
+  <h1>Da <b>Imersão</b> ao <b>Ressurgir</b>: como vamos construir, passo a passo</h1>
+  <p class="lead">Um caminho simples para o Instagram trazer pessoas, a Imersão ao vivo criar confiança, o Método entrar como segundo passo e o Ressurgir ser a mentoria de acompanhamento próximo, sempre com clareza, segurança e sem promessa de cura.</p>
+  <div class="meta"><span>Imersão ao vivo · 10 de dezembro, 20h (Zoom)</span><span>Entrada R$ 47</span><span>Método R$ 147</span><span>Ressurgir R$ 4.997</span></div>
+</div></header>
+
+<section id="produtos"><div class="wrap">
+  <span class="eyebrow">A escada de valor</span>
+  <h2>Os <b>três produtos</b> e como se conectam</h2>
+  <p class="lead">Cada degrau resolve uma decisão diferente da pessoa. Ninguém precisa comprar tudo: o convite para o próximo passo só acontece depois que o anterior entregou valor.</p>
+  <div class="ladder">
+    <div class="rung"><div class="n">1</div><b>Instagram</b><span>Conteúdo útil e seguro do @terapeutaluismanoel. Atrai e educa.</span><em>grátis</em></div>
+    <div class="rung"><div class="n">2</div><b>Imersão Desparasitação</b><span>Encontro ao vivo no Zoom com o Luís. Bônus na hora da inscrição.</span><em>R$ 47</em></div>
+    <div class="rung"><div class="n">3</div><b>Método Desparasitação Descomplicada</b><span>O curso completo da Kiwify. Aparece só no checkout, como order bump.</span><em>R$ 147</em></div>
+    <div class="rung"><div class="n">4</div><b>WhatsApp privado</b><span>Conversa direta: entrega dos bônus, dúvidas de acesso e relacionamento.</span><em>grátis</em></div>
+    <div class="rung"><div class="n">5</div><b>Ressurgir</b><span>Os 12 Pilares do Terreno Biológico. Mentoria, por aplicação e conversa individual.</span><em>R$ 4.997</em></div>
+  </div>
+  <div class="grid g3" style="margin-top:30px">
+    <div class="card"><span class="tag">Entrada</span><h3 style="margin-top:8px">Imersão Desparasitação</h3><div class="price">R$ 47<small> único</small></div><p>Ao vivo pelo Zoom, 10/12 às 20h. Quem se inscreve recebe na hora os dois e-books (Guia de 3 dias e Chás do Método), o Mapa dos sinais e o Checklist inicial, e entra no WhatsApp privado.</p></div>
+    <div class="card"><span class="tag ok">Low ticket · order bump</span><h3 style="margin-top:8px">Método Desparasitação Descomplicada</h3><div class="price">R$ 147</div><p>O curso que já existe na Kiwify, oferecido na tela de pagamento da imersão com acesso imediato. Quem não aceita o bump pode ser convidado de novo depois, com cuidado.</p></div>
+    <div class="card"><span class="tag warn">High ticket</span><h3 style="margin-top:8px">Ressurgir</h3><div class="price">R$ 4.997</div><p>Mentoria "Os 12 Pilares do Terreno Biológico". Não se vende em anúncio nem na página de entrada: acontece por aplicação e conversa individual, para quem participou da imersão e quer acompanhamento próximo.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="jornada"><div class="wrap">
+  <span class="eyebrow">A jornada da pessoa</span>
+  <h2>Do primeiro vídeo à <b>conversa sobre o Ressurgir</b></h2>
+  <div class="flow">
+    <div class="fl"><b>1 · Instagram</b><span>Vê um Reels ou carrossel, salva e vai ao perfil.</span></div>
+    <div class="fl"><b>2 · Página</b><span>Link da bio. Vê o vídeo, os e-books e a data.</span></div>
+    <div class="fl"><b>3 · Checkout</b><span>Paga R$ 47 na Kiwify. Vê o bump do Método (R$ 147).</span></div>
+    <div class="fl"><b>4 · Obrigado</b><span>Botão leva ao WhatsApp privado com mensagem pronta.</span></div>
+    <div class="fl"><b>5 · Imersão</b><span>Ao vivo pelo Zoom, 10/12 às 20h. Perguntas ao vivo.</span></div>
+    <div class="fl"><b>6 · Aplicação</b><span>Quem quiser acompanhamento se aplica ao Ressurgir.</span></div>
+    <div class="fl"><b>7 · Conversa</b><span>A equipe conversa e vê se faz sentido. Só então há venda.</span></div>
+  </div>
+  <div class="note soft"><b>Regra de ouro:</b> o Ressurgir (R$ 4.997) nunca é vendido no anúncio, na página de entrada ou no checkout. Ele é consequência da confiança construída na imersão e na conversa.</div>
+</div></section>
+
+<section id="pagina"><div class="wrap">
+  <span class="eyebrow">A página da imersão</span>
+  <h2>O que já está <b>pronto</b> e o que falta</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Pronto na página</h3>
+      <ul style="display:grid;gap:7px;margin-top:8px;font-size:16px">
+        <li>✓ Hero com headline "Comece hoje: receba o guia, o checklist e o mapa de sinais na hora da inscrição".</li>
+        <li>✓ Data, horário, Zoom e contagem regressiva.</li>
+        <li>✓ Espaço para o vídeo da imersão e dois cards explicando o acesso (Zoom e WhatsApp).</li>
+        <li>✓ E-books liberados na hora, com mockups.</li>
+        <li>✓ Cartão da vaga com botão "Adicionar ao Google Agenda".</li>
+        <li>✓ "Na imersão" com o Luís, vaga de R$ 47 e perguntas frequentes.</li>
+      </ul></div>
+    <div class="card"><h3>Ainda falta</h3>
+      <ul style="display:grid;gap:7px;margin-top:8px;font-size:16px">
+        <li>☐ Gravar o vídeo curto da imersão (1 a 3 minutos).</li>
+        <li>☐ Criar o Mapa dos sinais e o Checklist inicial.</li>
+        <li>☐ Definir duração da imersão e se haverá gravação.</li>
+        <li>☐ Criar o produto na Kiwify (R$ 47) com o bump (R$ 147).</li>
+        <li>☐ Trocar os links fictícios: Zoom, checkout e WhatsApp.</li>
+        <li>☐ Revisar a linguagem do Chás do Método.</li>
+      </ul></div>
+  </div>
+  <p class="lead" style="margin-top:18px">A página está em <code>marketing/explosion/pagina</code>, separada do site atual do curso, que continua no ar.</p>
+</div></section>
+
+<!-- ============ MANUAL ============ -->
+<section class="alt" id="manual"><div class="wrap">
+  <span class="eyebrow">Manual de marketing · ações</span>
+  <h2>O que fazer, <b>passo a passo</b></h2>
+  <p class="lead">Cada fase tem as ações, quem faz e o que precisa ficar pronto antes de seguir. Marque as ações conforme avançam: o progresso fica salvo neste navegador.</p>
+  <div class="note"><b>Prazo apertado:</b> a imersão é em 10 de dezembro e hoje estamos a cerca de 12 dias dela. O cronograma abaixo é o <b>reverso</b>, de trás para frente. Se algum item não ficar pronto, a prioridade é: checkout funcionando, WhatsApp respondendo e o link do Zoom.</div>
+</div></section>
+
+<div class="prog"><div class="wrap"><span id="pTxt">0% concluído</span><div class="bar"><i id="pBar"></i></div><span id="pCnt" class="mu"></span></div></div>
+
+<section style="padding-top:36px"><div class="wrap" id="phases"></div></section>
+
+<section class="alt"><div class="wrap">
+  <span class="eyebrow">Cronograma reverso</span>
+  <h2>Do hoje até o <b>fim de dezembro</b></h2>
+  <div class="timeline">
+    <div class="tl"><b>28 nov a 1 dez</b><div><b style="color:var(--ink)">Decidir e abrir a Kiwify.</b> Luís confirma pauta, duração, gravação e quem apresenta o Ressurgir. Equipe cria o produto de R$ 47, o bump de R$ 147 e o checkout.</div></div>
+    <div class="tl"><b>2 a 4 dez</b><div><b style="color:var(--ink)">Ativos e página.</b> Mapa dos sinais, Checklist, vídeo da imersão, links reais, teste de compra ponta a ponta. Página publicada.</div></div>
+    <div class="tl"><b>3 a 9 dez</b><div><b style="color:var(--ink)">Aquecimento e vendas.</b> Rotina diária no Instagram, stories com enquete, convite no WhatsApp, tráfego pago com criativos aprovados. Lembretes nos dias 8, 9 e 10.</div></div>
+    <div class="tl"><b>10 dez, 20h</b><div><b style="color:var(--ink)">Imersão ao vivo.</b> Abertura, conteúdo, perguntas e convite ao Ressurgir. Gravação, se definida.</div></div>
+    <div class="tl"><b>11 a 20 dez</b><div><b style="color:var(--ink)">Pós-imersão.</b> Follow-up no WhatsApp, gravação enviada, aplicações do Ressurgir, conversas individuais e remarketing.</div></div>
+    <div class="tl"><b>21 a 31 dez</b><div><b style="color:var(--ink)">Medir e decidir.</b> Fechar métricas, listar aprendizados e planejar a próxima imersão (janeiro) com base nos números.</div></div>
+  </div>
+</div></section>
+
+<!-- ============ INSTAGRAM ============ -->
+<section id="instagram"><div class="wrap">
+  <span class="eyebrow">Plano de crescimento · @terapeutaluismanoel</span>
+  <h2>Como o Instagram <b>cresce e vira inscrição</b></h2>
+  <p class="lead">O perfil é a vitrine da escada. O objetivo em 90 dias: ser reconhecido como o terapeuta que explica saúde intestinal com clareza e segurança, e transformar atenção em inscrições na imersão.</p>
+
+  <h3 style="margin-top:30px">1 · Posicionamento e perfil</h3>
+  <div class="grid g3" style="margin-top:10px">
+    <div class="card"><h3>Promessa do perfil</h3><p>"Saúde intestinal explicada de forma simples e segura, por quem tem 20 anos de prática clínica." Sem prometer cura e sem citar doença.</p></div>
+    <div class="card"><h3>Bio e link</h3><p>Nome do perfil claro, 3 linhas de bio (quem, o que ensina, convite) e um único link: a página da imersão. Destaques: Imersão, Dúvidas, Bastidores, Cuidados.</p></div>
+    <div class="card"><h3>Post fixado</h3><p>Fixar 3 posts: o melhor Reels de entrada, um carrossel salvável e o convite da imersão com data.</p></div>
+  </div>
+
+  <h3 style="margin-top:34px">2 · Os 4 pilares de conteúdo</h3>
+  <div class="grid g4" style="margin-top:10px">
+    <div class="card"><span class="tag">Topo · alcance</span><h3 style="margin-top:8px">Pautas quentes</h3><p>Cansaço, inchaço, ansiedade, alimentação e rotina, ligados à visão integrativa do Luís.</p></div>
+    <div class="card"><span class="tag">Meio · confiança</span><h3 style="margin-top:8px">Educação simples</h3><p>Como o intestino funciona, FODMAPs, hábitos e quando procurar um profissional.</p></div>
+    <div class="card"><span class="tag">Meio · autoridade</span><h3 style="margin-top:8px">Bastidores e método</h3><p>Rotina do Luís, o jeito de atender, dúvidas respondidas. Low-fi, sem produção pesada.</p></div>
+    <div class="card"><span class="tag">Fundo · convite</span><h3 style="margin-top:8px">Imersão e bônus</h3><p>Data, o que a pessoa recebe na hora, como acessar o Zoom e o WhatsApp.</p></div>
+  </div>
+  <div class="note soft">Mix recomendado: <b>60% topo, 30% meio e 10% fundo</b> nas semanas normais. Na semana do convite, vira 40% topo, 30% meio e 30% fundo.</div>
+
+  <h3 style="margin-top:34px">3 · Rotina semanal (7 dias)</h3>
+  <div class="grid g4" style="margin-top:10px" id="week"></div>
+
+  <h3 style="margin-top:34px">4 · Contagem regressiva para a imersão (D-12 a D0)</h3>
+  <div class="scroll card" style="margin-top:10px"><table>
+    <tr><th>Dia</th><th>Formato</th><th>Tema e gancho</th><th>CTA</th></tr>
+    <tr><td>D-12 a D-10</td><td>Reels + stories</td><td>Pautas quentes (cansaço e inchaço). "Você acorda cansada mesmo dormindo bem?"</td><td>Salvar e seguir</td></tr>
+    <tr><td>D-9 e D-8</td><td>Carrossel</td><td>FODMAPs em linguagem simples: por que alguns alimentos "estufam".</td><td>Salvar e enviar</td></tr>
+    <tr><td>D-7</td><td>Reels + post fixado</td><td>Anúncio da imersão: data, Zoom, o que você recebe na hora.</td><td>Link da bio</td></tr>
+    <tr><td>D-6 a D-4</td><td>Stories diários</td><td>Enquete do Mapa dos sinais, caixinha de perguntas e bastidor do Luís.</td><td>Responder no direct</td></tr>
+    <tr><td>D-3</td><td>Carrossel de convite</td><td>"O que vai acontecer na imersão" em 5 lâminas.</td><td>Link da bio</td></tr>
+    <tr><td>D-2 e D-1</td><td>Stories + Reels</td><td>Últimas vagas (só se for verdade), lembrete de como entrar pelo Zoom.</td><td>Link da bio</td></tr>
+    <tr><td>D0</td><td>Stories ao longo do dia</td><td>Contagem regressiva, link da sala e lembrete 1 hora antes.</td><td>Entrar no Zoom</td></tr>
+  </table></div>
+
+  <h3 style="margin-top:34px">5 · Estrutura de carrossel de alta retenção</h3>
+  <div class="grid g4" style="margin-top:10px">
+    <div class="card" style="background:linear-gradient(160deg,#f4936b,#e0603a 55%,#c4441b);color:#fff;border:none"><span class="tag" style="background:rgba(255,255,255,.25);color:#fff">Lâmina 1 · gancho</span><h3 style="margin-top:8px;color:#fff">Pergunta forte</h3><p style="color:#fff">Uma frase grande com o tema do dia, sem prometer nada.</p></div>
+    <div class="card" style="background:linear-gradient(160deg,#f4936b,#e0603a 55%,#c4441b);color:#fff;border:none"><span class="tag" style="background:rgba(255,255,255,.25);color:#fff">Lâmina 2 · promessa de leitura</span><h3 style="margin-top:8px;color:#fff">Frase de virada</h3><p style="color:#fff">"O corpo costuma avisar antes. Veja 5 pontos."</p></div>
+    <div class="card"><span class="tag">Lâminas 3 a 7</span><h3 style="margin-top:8px">Um ponto por lâmina</h3><p>Texto curto, linguagem simples, uma ideia só. Incluir quando procurar um profissional.</p></div>
+    <div class="card"><span class="tag">Última lâmina</span><h3 style="margin-top:8px">Convite</h3><p>"Salve este post. Link na bio para receber o guia e o mapa dos sinais."</p></div>
+  </div>
+
+  <h3 style="margin-top:34px">6 · Plano de crescimento em 90 dias</h3>
+  <div class="grid g3" style="margin-top:10px">
+    <div class="card"><span class="tag">Dias 1 a 30 · consistência</span><ul style="display:grid;gap:6px;margin-top:10px;font-size:15.5px"><li>• Publicar todos os dias seguindo a rotina de 7 dias.</li><li>• Ajustar perfil, bio, destaques e fixados.</li><li>• Testar 3 formatos de gancho e anotar o que retém mais.</li><li>• Responder todo comentário e direct em até 24 horas.</li></ul></div>
+    <div class="card"><span class="tag">Dias 31 a 60 · alcance</span><ul style="display:grid;gap:6px;margin-top:10px;font-size:15.5px"><li>• Repetir os 3 conteúdos que mais salvaram, em novos formatos.</li><li>• Fazer 2 colaborações com perfis de saúde e bem-estar.</li><li>• Uma live mensal de perguntas com o Luís.</li><li>• Impulsionar o melhor Reels com pequeno orçamento.</li></ul></div>
+    <div class="card"><span class="tag">Dias 61 a 90 · conversão</span><ul style="display:grid;gap:6px;margin-top:10px;font-size:15.5px"><li>• Anúncios da imersão para quem já engajou e para públicos semelhantes.</li><li>• Série semanal fixa (mesmo dia, mesmo formato).</li><li>• Relatos reais autorizados de quem participou.</li><li>• Medir inscrições por origem e dobrar no que funciona.</li></ul></div>
+  </div>
+
+  <h3 style="margin-top:34px">7 · Rotina diária de relacionamento (30 a 45 minutos)</h3>
+  <div class="card" style="margin-top:10px"><span class="pill">Responder comentários</span><span class="pill">Responder directs</span><span class="pill">Comentar em 10 perfis do nicho</span><span class="pill">Stories com enquete ou caixinha</span><span class="pill">Salvar ideias de pauta</span><span class="pill">Anotar números do dia</span></div>
+  <div class="note soft">Metas de crescimento (seguidores, alcance) dependem do ponto de partida do perfil. Peço o print do Instagram Insights dos últimos 30 dias para definir metas realistas.</div>
+</div></section>
+
+<!-- ============ METRICAS ============ -->
+<section class="alt" id="metricas"><div class="wrap">
+  <span class="eyebrow">Medir para decidir</span>
+  <h2>As <b>métricas</b> que importam</h2>
+  <p class="lead">Metas iniciais abaixo são hipóteses de partida. Depois da primeira semana de tráfego, trocamos por números reais.</p>
+  <div class="scroll card"><table>
+    <tr><th>Etapa</th><th>Métrica</th><th>Meta inicial</th><th>Onde medir</th></tr>
+    <tr><td>Instagram</td><td>Salvamentos e compartilhamentos por post</td><td>Crescer semana a semana</td><td>Insights</td></tr>
+    <tr><td>Perfil → página</td><td>Cliques no link da bio</td><td>Anotar a linha de base</td><td>Insights + UTM</td></tr>
+    <tr><td>Anúncio → página</td><td>Taxa de conexão</td><td>≥ 75%</td><td>Meta Ads</td></tr>
+    <tr><td>Página → compra</td><td>Conversão da página</td><td>2% a 4%</td><td>Kiwify + pixel</td></tr>
+    <tr><td>Checkout</td><td>Adesão ao bump (R$ 147)</td><td>15% a 30%</td><td>Kiwify</td></tr>
+    <tr><td>Obrigado → WhatsApp</td><td>Cliques no botão</td><td>≥ 60%</td><td>Pixel/UTM</td></tr>
+    <tr><td>Inscritos → imersão</td><td>Presença ao vivo</td><td>25% a 40%</td><td>Zoom</td></tr>
+    <tr><td>Imersão → Ressurgir</td><td>Aplicações</td><td>5% a 10% dos presentes</td><td>Formulário</td></tr>
+    <tr><td>Aplicação → venda</td><td>Conversão da conversa</td><td>20% a 30%</td><td>Planilha / CRM</td></tr>
+  </table></div>
+</div></section>
+
+<section id="conformidade"><div class="wrap">
+  <span class="eyebrow">Conformidade</span>
+  <h2>Falar de saúde <b>sem bloquear anúncio</b></h2>
+  <div class="grid g2">
+    <div class="card"><h3>Evitar</h3><ul style="display:grid;gap:6px;font-size:16px;margin-top:6px"><li>✕ "Cura", "elimina parasitas", "trata", "combate".</li><li>✕ "Sinta os primeiros resultados", resultado em X dias.</li><li>✕ Perguntas que dizem que a pessoa tem uma condição ("você tem vermes?").</li><li>✕ Antes e depois, fotos de corpo, nomes de doenças.</li><li>✕ "Natural e sem riscos".</li></ul></div>
+    <div class="card"><h3>Usar</h3><ul style="display:grid;gap:6px;font-size:16px;margin-top:6px"><li>✓ "Educação em saúde", "hábitos", "cuidado", "apoio".</li><li>✓ "Receba o guia na hora", "roteiro de 3 dias".</li><li>✓ "Muita gente se acostuma com o desconforto…"</li><li>✓ "Natural não significa livre de contraindicações."</li><li>✓ "Conteúdo educativo. Não substitui avaliação profissional."</li></ul></div>
+  </div>
+  <div class="note"><b>Atenção especial ao Ressurgir e ao Chás do Método:</b> ambos citam plantas, metais, hormônios ou ação contra vermes. Antes de divulgar, revisar a linguagem para não prometer resultado nem sugerir que a pessoa tem alteração. Depoimentos só reais e autorizados por escrito.</div>
+</div></section>
+
+<section class="alt" id="decisoes"><div class="wrap">
+  <span class="eyebrow">Próximo passo</span>
+  <h2>O que preciso <b>decidir com o Luís</b></h2>
+  <div class="grid g2">
+    <div class="card"><h3>Sobre a imersão</h3><ul style="display:grid;gap:7px;font-size:16px;margin-top:6px"><li>1. Duração e conteúdo real do encontro (pauta).</li><li>2. Haverá gravação? Para quem?</li><li>3. Como o Ressurgir será apresentado: no fim da imersão ou só por aplicação depois.</li><li>4. Link real do Zoom e quem opera o chat.</li></ul></div>
+    <div class="card"><h3>Sobre vendas e operação</h3><ul style="display:grid;gap:7px;font-size:16px;margin-top:6px"><li>5. Checkout da Kiwify: R$ 47 + bump de R$ 147.</li><li>6. WhatsApp comercial real e quem responde.</li><li>7. O que acontece com quem não compra o bump.</li><li>8. Critérios de aplicação e agenda de conversas do Ressurgir.</li></ul></div>
+  </div>
+  <div class="note soft"><b>Sobre a Andrea Vermont:</b> o desenho do projeto segue o briefing "Marketing Explosion" que recebemos, adaptado ao Luís. Não tenho acesso ao material oficial dela, então não afirmo que isto reproduz o método dela. Se houver PDF, aula ou planilha dela, envie e eu comparo com este manual.</div>
+</div></section>
+
+<footer><div class="wrap">Projeto Imersão · Método · Ressurgir. Material interno para apresentação. Valores e metas são hipóteses de partida. Conteúdo educativo, sem promessa de cura.</div></footer>
+
+<script>
+(function(){
+var KEY='explosion.manual.v1',st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+var OWN={l:['Luís','l'],e:['Equipe','e'],c:['Claude','c']};
+var PH=[
+['1','Decidir e montar a oferta','Define o que será vendido e abre a Kiwify.','28 nov a 1 dez',[
+ ['Confirmar com o Luís: pauta, duração e gravação da imersão','l','Sem isso a página e o vídeo não ficam completos.'],
+ ['Criar o produto "Imersão Desparasitação" na Kiwify por R$ 47','e','Nome, descrição curta e imagem de capa.'],
+ ['Criar o order bump do Método por R$ 147 no checkout','e','Reaproveitar o curso que já existe na Kiwify.'],
+ ['Definir o número de WhatsApp comercial e quem responde','l','Horário de atendimento e responsável.'],
+ ['Aprovar a lista de termos permitidos e proibidos','l','Ver seção Conformidade.']],
+ ['Entrega: checkout de teste funcionando.','O que travar: nada vai ao ar sem checkout e WhatsApp.']],
+['2','Criar os ativos','Tudo o que a pessoa recebe e vê.','2 a 4 dez',[
+ ['Gravar o vídeo da imersão (1 a 3 min)','l','Explicar o que é, para quem é, data e o que receber na hora.'],
+ ['Criar o Mapa dos sinais e o Checklist inicial','c','Mesmo estilo dos e-books.'],
+ ['Revisar o Chás do Método (linguagem)','l','Evitar promessa e termos fortes.'],
+ ['Gravar o áudio de boas-vindas do WhatsApp (30 a 45 s)','l','Roteiro pronto no painel.'],
+ ['Criar a sala do Zoom e testar o link','e','Ativar sala de espera e chat.']],
+ ['Entrega: pasta com todos os bônus e links.','Lembrete: bônus chegam por e-mail e WhatsApp.']],
+['3','Publicar a página e o funil','Página no ar, rastreamento e fluxo testado.','3 a 5 dez',[
+ ['Trocar links fictícios: checkout, WhatsApp e Zoom','c','Na cópia da página explosion.'],
+ ['Publicar a página em um endereço próprio','e','Termos de uso e Política de Privacidade atualizados.'],
+ ['Instalar pixel e eventos (InitiateCheckout, Purchase)','e','Conferir se chegam no Meta.'],
+ ['Montar a página de obrigado com o botão de WhatsApp','c','Mensagem pré-digitada pronta.'],
+ ['Fazer uma compra teste ponta a ponta','e','Compra → obrigado → WhatsApp → bônus → agenda.']],
+ ['Entrega: fluxo testado do clique ao bônus.','Se falhar o teste, não abrir tráfego.']],
+['4','Aquecer no Instagram','Conteúdo diário e lista de interessados.','3 a 9 dez',[
+ ['Ajustar bio, link, destaques e posts fixados','l','Link único para a página.'],
+ ['Produzir o lote de 7 dias (2 Reels, 2 carrosséis, 2 low-fi, stories)','c','Roteiros no plano do Instagram.'],
+ ['Publicar todos os dias e anotar alcance e salvamentos','l','Planilha simples.'],
+ ['Stories com enquete do Mapa dos sinais e caixinha','l','Alimenta a lista no WhatsApp.'],
+ ['Convidar o público atual no WhatsApp e nos stories','e','Contagem regressiva D-7 a D0.']],
+ ['Entrega: 7 dias de conteúdo publicado.','Meta: ritmo constante, sem pular dia.']],
+['5','Abrir vendas e tráfego','Inscrições abertas e anúncios rodando.','3 a 9 dez',[
+ ['Subir campanhas na Meta com criativos aprovados','e','Sem termos proibidos.'],
+ ['Responder o WhatsApp privado em até 15 minutos','e','Entregar bônus e tirar dúvidas.'],
+ ['Acompanhar conversão da página e adesão ao bump a cada 2 dias','e','Comparar com as metas.'],
+ ['Enviar lembretes: D-3, D-1 e no dia','e','E-mail e WhatsApp.'],
+ ['Parar e corrigir se a conversão ficar abaixo de 1%','e','Não escalar prejuízo.']],
+ ['Entrega: inscritos confirmados e lembretes enviados.','Regra: corrigir antes de gastar mais.']],
+['6','Imersão ao vivo','O encontro com o Luís.','10 dez, 20h',[
+ ['Abrir a sala 15 minutos antes e testar áudio e vídeo','e','Luís e quem opera o chat.'],
+ ['Conduzir a imersão: abertura, conteúdo, perguntas','l','Roteiro de apoio no painel.'],
+ ['No final, apresentar o Ressurgir com transparência e sem pressão','l','Convite por aplicação.'],
+ ['Colocar no chat o link do formulário de aplicação','e','Só para quem quiser.'],
+ ['Gravar a imersão (se definido)','e','Para reenvio.']],
+ ['Entrega: imersão realizada e lista de presentes.','Dica: anotar as perguntas mais feitas.']],
+['7','Pós-imersão e Ressurgir','Conversas, follow-up e venda consultiva.','11 a 20 dez',[
+ ['Enviar a gravação e um resumo no WhatsApp','e','Em até 24 horas.'],
+ ['Responder as aplicações do Ressurgir','e','Agendar conversa individual.'],
+ ['Conduzir as conversas e anotar objeções','l','Roteiro de conversa de venda.'],
+ ['Remarketing para quem participou e ainda não aplicou','e','Conteúdo, não pressão.'],
+ ['Pedir relatos reais com autorização por escrito','e','Para a próxima edição.']],
+ ['Entrega: planilha de aplicações e conversas.','O Ressurgir só se vende na conversa.']],
+['8','Medir e repetir','Fechar o ciclo e planejar a próxima imersão.','21 a 31 dez',[
+ ['Fechar métricas: inscrições, bump, presença, aplicações, vendas','e','Comparar com as hipóteses.'],
+ ['Listar o que funcionou e o que corrigir','l','Reunião de 1 hora.'],
+ ['Decidir: repetir a imersão em janeiro, ajustar ou pausar','l','Com base nos números.'],
+ ['Planejar o calendário do Instagram do próximo ciclo','c','Repetir os conteúdos que mais salvaram.']],
+ ['Entrega: relatório de uma página.','Próximo ciclo começa com dados reais.']]
+];
+var box=document.getElementById('phases'),tot=0,dn=0;
+function render(){
+ box.innerHTML='';tot=0;dn=0;
+ PH.forEach(function(p,pi){
+  var items='';
+  p[4].forEach(function(it,ii){var id='p'+pi+'_'+ii,ck=!!st[id];tot++;if(ck)dn++;
+   items+='<li class="'+(ck?'done':'')+'"><input type="checkbox" id="'+id+'" '+(ck?'checked':'')+'><label for="'+id+'">'+it[0]+'<span class="own '+OWN[it[1]][1]+'">'+OWN[it[1]][0]+'</span><small>'+it[2]+'</small></label></li>';});
+  var side='<div class="side"><h4>Ao terminar</h4><ul>'+p[5].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>';
+  var el=document.createElement('div');el.className='phase';
+  el.innerHTML='<div class="ph"><div class="num">'+p[0]+'</div><div><h3>'+p[1]+'</h3><p>'+p[2]+'</p></div><div class="when">'+p[3]+'</div></div><div class="pb"><ul class="steps">'+items+'</ul>'+side+'</div>';
+  box.appendChild(el);
+ });
+ box.querySelectorAll('input').forEach(function(c){c.addEventListener('change',function(){st[c.id]=c.checked;save();render()})});
+ var pc=tot?Math.round(100*dn/tot):0;
+ document.getElementById('pTxt').textContent=pc+'% concluído';document.getElementById('pBar').style.width=pc+'%';document.getElementById('pCnt').textContent=dn+' de '+tot+' ações';
+}
+render();
+var DAYS=[['Segunda','Reels · corte','Topo','Gancho de pauta quente (cansaço). 30 a 45 s.'],['Terça','Low-fi · autoridade','Meio','Foto simples e legenda do Luís sobre um hábito.'],['Quarta','Carrossel','Meio','FODMAPs ou alimentação moderna, 7 lâminas.'],['Quinta','Reels · corte','Topo','"O intestino é o segundo cérebro?" sem promessa.'],['Sexta','Stories + prova social','Fundo','Enquete do mapa dos sinais e relato autorizado.'],['Sábado','Carrossel salvável','Fundo','Guia de 3 dias: convite para os bônus.'],['Domingo','Low-fi · bastidores','Meio','Rotina do Luís e aviso legal em linguagem simples.']];
+var w=document.getElementById('week');
+DAYS.forEach(function(d){var e=document.createElement('div');e.className='day';e.innerHTML='<span class="f">'+d[1]+' · '+d[2]+'</span><h4>'+d[0]+'</h4><p>'+d[3]+'</p>';w.appendChild(e)});
+var links=document.querySelectorAll('#nav a');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-35% 0px -55% 0px'});
+document.querySelectorAll('header[id],section[id]').forEach(function(s){io.observe(s)});
+})();
+</script>
+</body>
+</html>
