@@ -1,11 +1,12 @@
 # Bônus da Imersão: roteiro de revisão
 
-**Material:** Checklist inicial e Mapa dos sinais (2 páginas cada, A4, para imprimir).
+**Material:** Checklist inicial e Mapa dos sinais, em PDFs separados (capa + 2 páginas cada, A4, para imprimir), no mesmo layout dos e-books "Limpeza Intestinal em 3 dias" e "Chás do Método".
 **Versão:** 0.1 · rascunho para revisão.
 **Fluxo:** Equipe de Marketing revisa → ajustes → Luís Manoel faz a revisão final → versão final (sem a etiqueta "Rascunho para revisão").
 
 ## Arquivos
-- `checklist-inicial.pdf` e `mapa-dos-sinais.pdf` (para leitura e impressão).
+- `checklist-inicial.pdf` (capa + 2 páginas) e `mapa-dos-sinais.pdf` (capa + 2 páginas), para leitura e impressão.
+- As imagens são as já usadas nos e-books (foto do limão com água, ilustração da flora intestinal, prato de legumes, foto de descanso). Se quiserem ilustrações novas e exclusivas, é preciso gerar de novo.
 - `src/` guarda os arquivos editáveis (HTML e CSS) para aplicar os ajustes.
 
 ## O que a Equipe de Marketing deve revisar
