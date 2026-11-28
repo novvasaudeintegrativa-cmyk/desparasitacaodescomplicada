@@ -103,6 +103,53 @@ td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .pill{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14.5px;margin:3px 4px 3px 0}
 footer{background:linear-gradient(90deg,#e8673f,#d9532c);color:#fff;padding:36px 0;font-size:15px}
 @media print{.nav,.prog{display:none}section{padding:30px 0;break-inside:avoid-page}.hero{padding:50px 0}}
+/* jornada dinamica */
+.jx{background:linear-gradient(165deg,#f4936b 0,#e0603a 48%,#c4441b 100%);color:#fff;padding:76px 0 80px}
+.jx h2{color:#fff}.jx h2 b{color:#ffe9d8}
+.jtag{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 16px;font-weight:700;font-size:14px}
+.jlead{font-size:18px;opacity:.95;max-width:720px;margin-bottom:22px}
+.jctl{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.jtog{display:flex;background:rgba(120,30,0,.35);border-radius:999px;padding:5px}
+.jtog button{border:0;background:transparent;color:#fff;font:700 15px/1 var(--font);padding:12px 20px;border-radius:999px;cursor:pointer}
+.jtog button.on{background:#fff;color:var(--deep)}
+.jplay{display:inline-flex;align-items:center;gap:10px;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;font:700 15px/1 var(--font);padding:12px 22px;border-radius:999px;cursor:pointer}
+.jplay:hover{background:rgba(255,255,255,.18)}
+.jplay svg{width:16px;height:16px;fill:#fff}
+.jsteps{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);position:relative;margin-bottom:34px}
+.jsteps::before{content:"";position:absolute;left:7%;right:7%;top:23px;height:4px;background:rgba(255,255,255,.3);border-radius:4px}
+.jsteps .jbar{position:absolute;left:7%;top:23px;height:4px;background:#fff;border-radius:4px;width:0;transition:width .5s}
+.jsteps li{position:relative}
+.js{position:relative;text-align:center;cursor:pointer;background:none;border:0;color:#fff;font:inherit;padding:0;width:100%}
+.js i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;margin:0 auto 8px;background:#c4441b;border:2px solid rgba(255,255,255,.6);font-style:normal;font-weight:800;font-size:18px;transition:all .3s;position:relative;z-index:1}
+.js span{display:block;font-size:13.5px;font-weight:600;opacity:.85}
+.js.done i{background:#fff;color:var(--deep);border-color:#fff}
+.js.on i{background:#fff;color:var(--deep);border-color:#fff;transform:scale(1.18);box-shadow:0 0 0 8px rgba(255,255,255,.3)}
+.js.on span{opacity:1;font-weight:800}
+@media(max-width:760px){.jsteps{grid-template-columns:repeat(7,minmax(60px,1fr));overflow-x:auto;padding-bottom:8px}.js span{font-size:11.5px}}
+.jgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+@media(max-width:860px){.jgrid{grid-template-columns:1fr}}
+.jcard{background:rgba(120,30,0,.32);border:1px solid rgba(255,255,255,.35);border-radius:28px;padding:28px 30px;position:relative;overflow:hidden;min-height:340px}
+.jcard .big{position:absolute;right:18px;top:-18px;font-size:190px;font-weight:800;line-height:1;color:rgba(255,255,255,.12)}
+.jcard small{display:block;font-size:13.5px;opacity:.85;margin-bottom:6px;position:relative}
+.jcard h3{font-size:36px;margin:0 0 14px;font-weight:800;position:relative}
+.jcard h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:14px 0 3px;opacity:.9;position:relative}
+.jcard p{font-size:18px;line-height:1.4;position:relative;max-width:520px}
+.jchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative}
+.jchips span{background:rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700}
+.jchips span.o{background:transparent;border:1.5px solid rgba(255,255,255,.7)}
+.jcard.sem{background:rgba(255,255,255,.14)}
+.jcard.sem h4.l{color:#ffe0a0}
+.jev{background:rgba(120,30,0,.32);border:1px solid rgba(255,255,255,.35);border-radius:28px;padding:20px 22px}
+.jevh{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;letter-spacing:.1em;margin-bottom:12px}
+.jevh i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#9be7b4;margin-right:8px}
+.jevh em{font-style:normal;font-weight:600;opacity:.8;letter-spacing:0}
+.jev ul{list-style:none;display:grid;gap:9px}
+.jev li{display:grid;grid-template-columns:62px 1fr;gap:10px;background:rgba(255,255,255,.12);border-radius:14px;padding:10px 14px;font-family:"Courier New",monospace;opacity:0;transform:translateY(8px);transition:all .45s}
+.jev li.in{opacity:1;transform:none}
+.jev li.cur{background:rgba(255,255,255,.32)}
+.jev li b{display:block;font-size:15px}.jev li small{display:block;font-size:12.5px;opacity:.85}
+.jev li.empty{display:block;font-family:var(--font);background:rgba(255,255,255,.1);font-size:15px;padding:18px}
+.jnote{margin-top:24px;background:rgba(255,255,255,.18);border-radius:18px;padding:14px 18px;font-size:15.5px}
 </style>
 </head>
 <body>
@@ -136,19 +183,20 @@ footer{background:linear-gradient(90deg,#e8673f,#d9532c);color:#fff;padding:36px
   </div>
 </div></section>
 
-<section class="alt" id="jornada"><div class="wrap">
-  <span class="eyebrow">A jornada da pessoa</span>
-  <h2>Do primeiro vídeo à <b>conversa sobre o Ressurgir</b></h2>
-  <div class="flow">
-    <div class="fl"><b>1 · Instagram</b><span>Vê um Reels ou carrossel, salva e vai ao perfil.</span></div>
-    <div class="fl"><b>2 · Página</b><span>Link da bio. Vê o vídeo, os e-books e a data.</span></div>
-    <div class="fl"><b>3 · Checkout</b><span>Paga R$ 47 na Kiwify. Vê o bump do Método (R$ 147).</span></div>
-    <div class="fl"><b>4 · Obrigado</b><span>Botão leva ao WhatsApp privado com mensagem pronta.</span></div>
-    <div class="fl"><b>5 · Imersão</b><span>Ao vivo pelo Zoom, 10/12 às 20h. Perguntas ao vivo.</span></div>
-    <div class="fl"><b>6 · Aplicação</b><span>Quem quiser acompanhamento se aplica ao Ressurgir.</span></div>
-    <div class="fl"><b>7 · Conversa</b><span>A equipe conversa e vê se faz sentido. Só então há venda.</span></div>
+<section class="jx" id="jornada"><div class="wrap">
+  <span class="jtag">Jornada da pessoa</span>
+  <h2>Acompanhe cada pessoa, do <b>primeiro vídeo ao Ressurgir</b></h2>
+  <p class="jlead">Sete etapas. Veja o que a pessoa faz, o que a equipe faz e o que precisa ficar registrado em cada uma.</p>
+  <div class="jctl">
+    <div class="jtog" role="group" aria-label="Modo"><button type="button" data-m="sem">Sem acompanhamento</button><button type="button" data-m="com" class="on">Com acompanhamento</button></div>
+    <button type="button" class="jplay" id="jplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Reproduzir jornada</span></button>
   </div>
-  <div class="note soft"><b>Regra de ouro:</b> o Ressurgir (R$ 4.997) nunca é vendido no anúncio, na página de entrada ou no checkout. Ele é consequência da confiança construída na imersão e na conversa.</div>
+  <ol class="jsteps" id="jsteps"></ol>
+  <div class="jgrid">
+    <div class="jcard" id="jcard"></div>
+    <div class="jev"><div class="jevh"><span><i></i>EVENTOS A REGISTRAR</span><em>exemplo</em></div><ul id="jev"></ul></div>
+  </div>
+  <div class="jnote"><b>Regra de ouro:</b> o Ressurgir (R$ 4.997) nunca é vendido no anúncio, na página de entrada ou no checkout. Ele é consequência da confiança construída na imersão e na conversa.</div>
 </div></section>
 
 <section id="pagina"><div class="wrap">
@@ -383,6 +431,48 @@ render();
 var DAYS=[['Segunda','Reels · corte','Topo','Gancho de pauta quente (cansaço). 30 a 45 s.'],['Terça','Low-fi · autoridade','Meio','Foto simples e legenda do Luís sobre um hábito.'],['Quarta','Carrossel','Meio','FODMAPs ou alimentação moderna, 7 lâminas.'],['Quinta','Reels · corte','Topo','"O intestino é o segundo cérebro?" sem promessa.'],['Sexta','Stories + prova social','Fundo','Enquete do mapa dos sinais e relato autorizado.'],['Sábado','Carrossel salvável','Fundo','Guia de 3 dias: convite para os bônus.'],['Domingo','Low-fi · bastidores','Meio','Rotina do Luís e aviso legal em linguagem simples.']];
 var w=document.getElementById('week');
 DAYS.forEach(function(d){var e=document.createElement('div');e.className='day';e.innerHTML='<span class="f">'+d[1]+' · '+d[2]+'</span><h4>'+d[0]+'</h4><p>'+d[3]+'</p>';w.appendChild(e)});
+
+/* jornada dinamica */
+(function(){
+var ST=[
+{n:'Instagram',t:'Conteúdo',p:'vê um Reels ou carrossel útil, salva e vai ao perfil.',e:'publica a rotina diária e mede salvamentos e cliques no link da bio.',s:'Sem medir, não sabemos qual conteúdo traz gente de verdade.',tags:['Rastreamento','grátis'],ev:[['00:00','conteudo_visto','reels: cansaço'],['00:30','salvou_post','carrossel: FODMAPs'],['01:10','clicou_link_bio','origem: instagram']]},
+{n:'Página',t:'Página da imersão',p:'chega na página, vê o vídeo, os e-books e a data.',e:'registra a visita, a origem e quanto do vídeo foi assistido.',s:'Não vemos quem chegou nem por onde: o anúncio vira palpite.',tags:['Rastreamento','R$ 47'],ev:[['00:00','pagina_visitada','celular · origem: instagram'],['00:41','video_50%','interesse alto'],['01:20','clicou_vaga','foi ao checkout']]},
+{n:'Checkout',t:'Checkout na Kiwify',p:'paga R$ 47 pela Kiwify e vê o Método (R$ 147) como order bump.',e:'confere a compra e a adesão ao bump.',s:'Compra sem origem: não dá para saber o que funcionou.',tags:['Venda','Order bump · R$ 147'],ev:[['00:00','checkout_iniciado','imersão · R$ 47'],['00:50','compra_aprovada','R$ 47'],['00:52','bump_aceito','Método · R$ 147']]},
+{n:'Obrigado',t:'Página de obrigado',p:'clica no botão e cai no WhatsApp privado, com a mensagem já digitada.',e:'responde em até 15 minutos e envia os 4 bônus e o link do Zoom.',s:'Sem resposta rápida, a pessoa esfria e não abre os bônus.',tags:['WhatsApp privado','Bônus'],ev:[['00:00','clicou_whatsapp','mensagem pré-digitada'],['00:09','equipe_respondeu','em 9 minutos'],['00:12','bonus_enviados','2 e-books, mapa e checklist']]},
+{n:'Imersão',t:'Imersão ao vivo',p:'entra pelo Zoom no dia 10, às 20h, e faz perguntas no chat.',e:'abre a sala, opera o chat e anota as perguntas mais feitas.',s:'Sem lista de presença, não sabemos quem acompanhou.',tags:['Ao vivo','Zoom'],ev:[['D-1','lembrete_enviado','whatsapp + e-mail'],['20:00','entrou_zoom','presença registrada'],['20:48','perguntou_no_chat','tema: inchaço']]},
+{n:'Aplicação',t:'Aplicação ao Ressurgir',p:'no final, o Luís apresenta o Ressurgir e quem quer acompanhamento se aplica.',e:'recebe o formulário e qualifica, sem vender ainda.',s:'Sem formulário, o convite se perde no chat.',tags:['Convite','Sem pressão'],ev:[['21:20','formulario_aberto','link no chat'],['21:34','aplicacao_enviada','interesse: acompanhamento'],['D+1','lead_qualificado','perfil adequado']]},
+{n:'Conversa',t:'Conversa individual',p:'conversa com a equipe e só então recebe a proposta do Ressurgir.',e:'conduz a conversa, anota objeções e fecha, se fizer sentido.',s:'Sem histórico, cada conversa recomeça do zero.',tags:['High ticket','R$ 4.997'],ev:[['D+2','conversa_agendada','responsável: equipe'],['D+3','proposta_enviada','Ressurgir · R$ 4.997'],['D+6','venda_confirmada','origem: instagram']]}
+];
+var cur=0,mode='com',timer=null,tm=[];
+var stepsEl=document.getElementById('jsteps'),card=document.getElementById('jcard'),evEl=document.getElementById('jev');
+stepsEl.innerHTML='<div class="jbar" id="jbar"></div>'+ST.map(function(x,i){return '<li><button type="button" class="js" data-i="'+i+'"><i>'+(i+1)+'</i><span>'+x.n+'</span></button></li>'}).join('');
+function clearT(){tm.forEach(clearTimeout);tm=[]}
+function render(){
+ var x=ST[cur];
+ [].forEach.call(stepsEl.querySelectorAll('.js'),function(b,i){b.classList.toggle('on',i===cur);b.classList.toggle('done',i<cur)});
+ document.getElementById('jbar').style.width=(cur/6*86)+'%';
+ card.className='jcard'+(mode==='sem'?' sem':'');
+ var tagsH=x.tags.map(function(t,i){return '<span class="'+(i?'o':'')+'">'+t+'</span>'}).join('');
+ card.innerHTML='<div class="big">'+(cur+1)+'</div><small>Etapa '+(cur+1)+' de 7</small><h3>'+x.t+'</h3><h4>A pessoa</h4><p>'+x.p+'</p>'+
+  (mode==='com'?'<h4>A equipe</h4><p>'+x.e+'</p>':'<h4 class="l">Sem acompanhamento</h4><p>'+x.s+'</p>')+'<div class="jchips">'+tagsH+'</div>';
+ clearT();
+ if(mode==='sem'){evEl.innerHTML='<li class="empty in">Nada é registrado. Quando a pessoa some, ninguém sabe em que etapa foi.</li>';return}
+ evEl.innerHTML=x.ev.map(function(e){return '<li><span>'+e[0]+'</span><div><b>'+e[1]+'</b><small>'+e[2]+'</small></div></li>'}).join('');
+ [].forEach.call(evEl.children,function(li,i){tm.push(setTimeout(function(){li.classList.add('in');[].forEach.call(evEl.children,function(l){l.classList.remove('cur')});li.classList.add('cur')},250+i*550))});
+}
+function go(i){cur=i;render()}
+function stop(){clearInterval(timer);timer=null;pb.querySelector('span').textContent='Reproduzir jornada'}
+var pb=document.getElementById('jplay');
+stepsEl.addEventListener('click',function(e){var b=e.target.closest('.js');if(b){stop();go(+b.getAttribute('data-i'))}});
+document.querySelectorAll('.jtog button').forEach(function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-m');document.querySelectorAll('.jtog button').forEach(function(x){x.classList.toggle('on',x===b)});render()})});
+pb.addEventListener('click',function(){
+ if(timer){stop();return}
+ mode='com';document.querySelectorAll('.jtog button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-m')==='com')});
+ go(0);pb.querySelector('span').textContent='Pausar';
+ timer=setInterval(function(){if(cur>=6){stop();return}go(cur+1)},3300);
+});
+render();
+})();
 var links=document.querySelectorAll('#nav a');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-35% 0px -55% 0px'});
 document.querySelectorAll('header[id],section[id]').forEach(function(s){io.observe(s)});
