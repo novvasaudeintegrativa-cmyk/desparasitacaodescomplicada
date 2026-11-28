@@ -1049,6 +1049,7 @@ img,video,svg{max-width:100%}
 .liberados .lead{max-width:640px;margin:0 auto 10px}
 .liberados .bonushero{margin:6px auto 0}
 .bonushero figcaption .lib{display:inline-block;background:var(--brand);color:#fff;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:999px;margin-bottom:4px}
+.evr small a{color:var(--brand);font-weight:600}
 </style>
 </head>
 <body>
@@ -1127,7 +1128,7 @@ img,video,svg{max-width:100%}
         <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Link da sala:</b> enviado por e-mail e WhatsApp logo após a inscrição</span></li>
       </ul>
     </div>
-    <div class="evr"><a class="btn" id="icsBtn" href="#">Adicionar ao meu calendário</a><small>Link de teste: zoom.us/j/00000000000</small></div>
+    <div class="evr"><a class="btn" id="gcalBtn" href="#" target="_blank" rel="noopener">Adicionar ao Google Agenda</a><small><a href="#" id="icsLink">Outlook ou Apple (.ics)</a></small><small>Link de teste: zoom.us/j/00000000000</small></div>
   </div>
 </div></section>
 
@@ -1376,7 +1377,15 @@ var EVENT = { start: '2026-12-10T20:00:00-03:00', durMin: 120, zoom: 'https://zo
     set('cdD', pad(Math.floor(s / 86400))); set('cdH', pad(Math.floor(s % 86400 / 3600))); set('cdM', pad(Math.floor(s % 3600 / 60))); set('cdS', pad(s % 60));
   }
   tick(); setInterval(tick, 1000);
-  var b = document.getElementById('icsBtn');
+  var g = document.getElementById('gcalBtn');
+  if (g) {
+    var loc = function (d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00'; };
+    var st0 = new Date(EVENT.start), en0 = new Date(t0 + EVENT.durMin * 60000);
+    // horario de Brasilia (UTC-3), independente do fuso do navegador
+    var br = function (d) { var u = new Date(d.getTime() - 3 * 3600000); return u.getUTCFullYear() + pad(u.getUTCMonth() + 1) + pad(u.getUTCDate()) + 'T' + pad(u.getUTCHours()) + pad(u.getUTCMinutes()) + '00'; };
+    g.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(EVENT.title) + '&dates=' + br(st0) + '/' + br(en0) + '&ctz=America/Sao_Paulo&details=' + encodeURIComponent('Imersão ao vivo pelo Zoom. Link da sala: ' + EVENT.zoom) + '&location=' + encodeURIComponent(EVENT.zoom);
+  }
+  var b = document.getElementById('icsLink');
   if (b) b.addEventListener('click', function (e) {
     e.preventDefault();
     var st = new Date(EVENT.start), en = new Date(t0 + EVENT.durMin * 60000);
