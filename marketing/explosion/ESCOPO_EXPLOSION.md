@@ -15,7 +15,7 @@ Documento de escopo da escada de valor aplicada nesta frente. Complementa o pain
 | 5. **High ticket** | **Ressurgir: Os 12 Pilares do Terreno Biológico** (mentoria) | **R$ 4.997** | Por aplicação e conversa individual, depois da imersão. Nunca no anúncio nem na página de entrada |
 
 ## 2. Regras da escada
-- A página de entrada fala da **imersão**, não do método nem do Ressurgir. O Ressurgir aparece apenas como "E depois?" e na pergunta frequente correspondente.
+- A página de entrada fala da **imersão**, não do método nem do Ressurgir. O Ressurgir aparece apenas na pergunta frequente "E depois da imersão?". O quadro do order bump não está na página: o bump (Método, R$ 147) aparece só no checkout da Kiwify.
 - O Método (curso) é **order bump**, não o produto principal desta página.
 - O valor do Ressurgir **não** aparece em página pública nem em anúncio. Ele é tratado na conversa individual.
 - Toda a comunicação segue o guarda-chuva de conformidade (sem promessa de cura, sem diagnóstico, sem resultado garantido).
