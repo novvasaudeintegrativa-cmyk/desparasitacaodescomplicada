@@ -98,7 +98,7 @@ h2 b,h1 b{font-weight:700;color:var(--brand)}
 
 /* faixa */
 .strip{background:linear-gradient(90deg,#e8673f,#de5a33 50%,#d9532c);color:#fff;padding:44px 0}
-.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
 .strip b{display:block;font-size:64px;font-weight:700;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
 .strip span{display:block;margin-top:8px;font-size:17px;font-weight:500;line-height:1.35;color:#fff}
 
@@ -470,7 +470,7 @@ html,body{overflow-x:clip}
 @media(max-width:900px){
   section{padding:52px 0}
   .g2,.g3,.cmp,.fit,.depo,.obj,.steps,.items{grid-template-columns:1fr}
-  .strip .wrap{grid-template-columns:1fr 1fr}.strip .wrap>div:last-child{grid-column:1/-1}.strip b{font-size:52px}
+  .strip .wrap{grid-template-columns:1fr 1fr}.strip b{font-size:52px}
   .autor{grid-template-columns:1fr}.arte{max-width:340px;margin:0 auto 24px}.g1{right:-2%}.g2{left:-2%}.g3{right:-2%}
   .guarantee{grid-template-columns:1fr;text-align:center}.seal{margin:0 auto}
   .nav .btn{display:none}
@@ -927,6 +927,7 @@ img,video,svg{max-width:100%}
   /* faixa */
   .strip{padding:34px 0}
   .strip b{font-size:46px}
+  .strip b.mil{font-size:34px;white-space:nowrap}
   .strip span{font-size:15px}
   /* jornada */
   .journey{padding:20px 16px;margin-top:28px}
@@ -1036,6 +1037,7 @@ img,video,svg{max-width:100%}
   <div><b data-count="30">30</b><span>dias de jornada organizada</span></div>
   <div><b data-count="12">12</b><span>materiais incluídos, com 3 e-books de bônus</span></div>
   <div><b data-count="20">20</b><span>anos de experiência clínica de quem ensina</span></div>
+  <div><b class="mil">+20 mil</b><span>atendimentos ao longo da trajetória</span></div>
 </div></div>
 
 <!-- 2. IDENTIFICAÇÃO -->
@@ -1376,14 +1378,11 @@ img,video,svg{max-width:100%}
 <!-- 10. OFERTA -->
 <section id="oferta"><div class="wrap reveal">
   <div class="center">
-    <span class="bf-tag">Black Friday</span>
     <span class="eyebrow">Sua oportunidade</span>
     <h2>Comece hoje o <b>Desparasitação Descomplicada</b></h2>
     <p class="lead">Em vez de mais uma receita solta, um caminho organizado para cuidar do seu intestino, com tudo em uma única compra.</p>
   </div>
   <div class="offer">
-    <div class="bf-strip"><span>Black Friday</span><em>Oferta especial</em></div>
-    <img class="bf-tag" src="imgs/black-friday/etiqueta.webp" alt="" width="169" height="360" loading="lazy">
     <h3>Método Desparasitação Descomplicada</h3>
     <div class="sub">Acesso imediato · conteúdo educativo digital</div>
     <div class="price"><small>Investimento</small><div class="de">de <s>R$ 497</s></div><small class="por">por apenas</small><b><span>R$</span>197</b><div class="eco"><b>60% OFF</b> Você economiza R$ 300</div><small class="pay">Pagamento seguro pela Kiwify</small></div>
@@ -1396,11 +1395,10 @@ img,video,svg{max-width:100%}
       <li>Orientações de cuidados posteriores</li>
       <li>Grupo de acompanhamento para dúvidas do treinamento</li>
     </ul>
-    <a class="btn full bf-btn" data-cta href="#oferta">Quero aproveitar a Black Friday<svg class="bf-arr" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <p class="bf-urg">Condição especial de Black Friday, por tempo limitado.</p>
+    <a class="btn full bf-btn" data-cta href="#oferta">Quero começar o método<svg class="bf-arr" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <div class="sec"><span>Compra 100% segura</span><span>Acesso imediato</span></div>
   </div>
-  <div class="bf-bonus"><img src="imgs/black-friday/presente.webp" alt="" width="380" height="352" loading="lazy"><div><small>Bônus de Black Friday · 3 e-books</small><b>Coleção Desparasitação</b><ul class="bf-ebooks"><li>Alimentação do Método Desparasitação Descomplicada</li><li>Alimentos que estufam você</li><li>Desparasitação Descomplicada em 30 dias</li></ul></div></div>
+  <div class="bf-bonus"><img src="imgs/black-friday/presente.webp" alt="" width="380" height="352" loading="lazy"><div><small>Bônus · 3 e-books</small><b>Coleção Desparasitação</b><ul class="bf-ebooks"><li>Alimentação do Método Desparasitação Descomplicada</li><li>Alimentos que estufam você</li><li>Desparasitação Descomplicada em 30 dias</li></ul></div></div>
 </div></section>
 
 <!-- 11. FAQ -->
@@ -1424,7 +1422,7 @@ img,video,svg{max-width:100%}
   <h2>Você pode se acostumar com o desconforto. Mas <b>acostumar não significa que ele seja normal</b></h2>
   <p class="lead">Você já cuidou de todo mundo. Agora dê o primeiro passo por você, com informação organizada e responsável, sem promessa de milagre.</p>
   <div style="margin-top:28px"><a class="btn" data-cta href="#oferta">Quero começar o método</a></div>
-  <p class="micro">Black Friday · acesso imediato · pagamento seguro pela Kiwify</p>
+  <p class="micro">Acesso imediato · pagamento seguro pela Kiwify</p>
 </div></section>
 </main>
 
