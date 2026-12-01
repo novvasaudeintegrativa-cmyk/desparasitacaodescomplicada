@@ -51,9 +51,9 @@ section.alt{background:#f7efe7}
 .note.soft{background:var(--cream);color:var(--ink)}
 /* escada */
 .ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:40px;align-items:end;margin-top:30px}
-.rung:not(:last-child)::after{content:"";position:absolute;left:100%;top:31.5px;width:40px;height:6px;background:radial-gradient(circle,var(--brand) 1.6px,transparent 2.2px) 0 50%/10px 6px repeat-x;animation:flowx 1s linear infinite}
-.rung:not(:last-child)::before{content:"";position:absolute;left:calc(100% + 27px);top:27px;width:9px;height:9px;border-top:3px solid var(--brand);border-right:3px solid var(--brand);transform:rotate(45deg);z-index:1}
-@keyframes flowx{to{background-position:10px 50%}}@keyframes flowy{to{background-position:50% 10px}}
+.rung:not(:last-child)::after{content:"";position:absolute;left:100%;top:32px;width:40px;height:5px;background:radial-gradient(circle,var(--brand) .9px,transparent 1.5px) 0 50%/8px 5px repeat-x;animation:flowx 1s linear infinite}
+.rung:not(:last-child)::before{content:"";position:absolute;left:calc(100% + 27px);top:28px;width:8px;height:8px;border-top:2px solid var(--brand);border-right:2px solid var(--brand);transform:rotate(45deg);z-index:1}
+@keyframes flowx{to{background-position:8px 50%}}@keyframes flowy{to{background-position:50% 8px}}
 @media(prefers-reduced-motion:reduce){.rung::after{animation:none!important}}
 .rung{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;position:relative;box-shadow:0 10px 24px rgba(224,96,10,.08)}
 .rung .n{width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:10px}
@@ -65,7 +65,7 @@ section.alt{background:#f7efe7}
 .ladder.playing .rung:not(.done):not(.on)::after,.ladder.playing .rung:not(.done):not(.on)::before{opacity:.2}
 .rung:nth-child(1){min-height:200px}.rung:nth-child(2){min-height:235px}.rung:nth-child(3){min-height:270px}.rung:nth-child(4){min-height:305px}
 .rung:nth-child(5){min-height:340px;background:linear-gradient(160deg,#f4936b,#e0603a 55%,#c4441b);color:#fff;border:none}.rung:nth-child(5) span{color:#fff;opacity:.92}.rung:nth-child(5) em{color:#fff}.rung:nth-child(5) .n{background:#fff;color:var(--deep)}
-@media(max-width:960px){.ladder{grid-template-columns:1fr;gap:38px}.rung{min-height:0!important}.rung:not(:last-child)::after{left:calc(50% - 3px);top:100%;width:6px;height:38px;background:radial-gradient(circle,var(--brand) 1.6px,transparent 2.2px) 50% 0/6px 10px repeat-y;animation:flowy 1s linear infinite}.rung:not(:last-child)::before{left:calc(50% - 5px);top:calc(100% + 24px);transform:rotate(135deg)}}
+@media(max-width:960px){.ladder{grid-template-columns:1fr;gap:38px}.rung{min-height:0!important}.rung:not(:last-child)::after{left:calc(50% - 2.5px);top:100%;width:5px;height:38px;background:radial-gradient(circle,var(--brand) .9px,transparent 1.5px) 50% 0/5px 8px repeat-y;animation:flowy 1s linear infinite}.rung:not(:last-child)::before{left:calc(50% - 5px);top:calc(100% + 24px);transform:rotate(135deg)}}
 /* jornada */
 .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-top:26px}
 .fl{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;position:relative}
