@@ -176,7 +176,7 @@ footer{padding:30px 0 50px;color:#a0877c;font-size:14px}
 <header><div class="wrap"><span class="eye">Central de conteúdo · @terapeutaluismanoel</span>
 <h1>30 dias para <b>crescer o Instagram</b></h1>
 <p class="lead">De 07/12 a 05/01. O objetivo agora é ganhar seguidores com conteúdo útil. Sem venda e sem convite para a Live neste período. O mesmo vídeo vertical vai para TikTok e Shorts.</p>
-<p style="margin-top:16px"><a href="/live/roteiros-luis" style="display:inline-block;background:#c4441b;color:#fff;text-decoration:none;font-weight:700;border-radius:40px;padding:13px 24px">Documento para o Luís: os 30 roteiros →</a></p>
+<p style="margin-top:16px"><a href="/live/roteiros-luis" style="display:inline-block;background:#c4441b;color:#fff;text-decoration:none;font-weight:700;border-radius:40px;padding:13px 24px">Documento para o Luís: os 30 roteiros →</a> <a href="/live/calendario" style="display:inline-block;margin-top:8px;color:#c4441b;border:1px solid #f0c9b0;background:#fff;text-decoration:none;font-weight:700;border-radius:40px;padding:12px 22px">Calendário visual →</a></p>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))"><div class="card"><span class="tag">Por semana</span><h3 style="margin-top:10px">4 Reels</h3><p class="mu">Segunda, terça, quinta e sábado. É o que alcança quem ainda não segue.</p></div>
 <div class="card"><span class="tag">Por semana</span><h3 style="margin-top:10px">2 carrosséis</h3><p class="mu">Quarta e sexta. Feitos para salvar e enviar.</p></div>
 <div class="card"><span class="tag">Todo dia</span><h3 style="margin-top:10px">3 a 5 stories</h3><p class="mu">Enquete, caixinha e bastidor. Mantêm quem chegou.</p></div>
@@ -296,6 +296,7 @@ progresso();
 '''
 
 
+AVISOS = []
 DIAS_SEMANA = {'Seg': 'Segunda', 'Ter': 'Terça', 'Qua': 'Quarta', 'Qui': 'Quinta', 'Sex': 'Sexta', 'Sáb': 'Sábado', 'Dom': 'Domingo'}
 
 DOC_CSS = '''*{box-sizing:border-box;margin:0;padding:0}
@@ -319,51 +320,54 @@ h3{font-size:20px;margin:6px 0 4px;line-height:1.3}
 @media(max-width:560px){.f{grid-template-columns:1fr;gap:0}}'''
 
 
+def redes(fmt):
+    # o video que chama para um carrossel nao vai para o Shorts (la nao ha carrossel)
+    return ['IG', 'TT'] if fmt == C else ['IG', 'TT', 'YT']
+
+
+def onde(fmt):
+    ig = 'Instagram Reels' if fmt == R else 'Instagram Stories'
+    return ' · '.join([ig, 'TikTok'] + (['YouTube Shorts'] if 'YT' in redes(fmt) else []))
+
+
 def documento_luis(por):
     e = lambda t: html.escape(t, quote=False)
     linhas, blocos = [], []
     for n, (data, dia, sem, fmt, ref, obs) in enumerate(DIAS, 1):
         if fmt == R:
             x = por[ref]; v = x.get('g', x)
-            tipo, titulo, tela, legenda = 'Reels · até 50 s', x['titulo'], x['titulo'], v['legenda']
+            tipo, titulo, tela, legenda = 'Vídeo principal · até 50 s', x['titulo'], x['titulo'], v['legenda']
             falas = [(f[0].split('·')[0].strip(), f[1]) for f in v['falas']]
         else:
             titulo, f, tela = STORIES[data]
             tipo, legenda = 'Vídeo curto · até 30 s', ''
             falas = list(zip(TEMPOS, f))
         quando = 'Gravar no próprio dia' if data in NO_DIA else ('Lote 1' if n <= 14 else 'Lote 2')
-        linhas.append('<tr><td>%d</td><td>%s %s</td><td>%s</td><td>%s</td><td><span class="box"></span></td></tr>' % (n, dia, data, tipo.split(' ·')[0], e(titulo)))
-        extra = 'Texto na tela: <b>%s</b>' % e(tela)
+        linhas.append('<tr><td>%d</td><td>%s %s</td><td>%s</td><td>%s</td><td>%s</td><td><span class="box"></span></td></tr>' % (n, dia, data, tipo.split(' ·')[0].replace('Vídeo ', '').capitalize(), e(titulo), ' · '.join(redes(fmt))))
+        extra = 'Publica em: <b>%s</b><br>Texto na tela: <b>%s</b>' % (onde(fmt), e(tela))
         if legenda:
             extra += '<br>Legenda do post (equipe): %s' % e(legenda)
         blocos.append('<div class="v"><div class="top"><span>Vídeo %d de 30 · %s, %s</span><span>%s · %s</span></div><h3>%s</h3>%s<div class="x">%s</div></div>' % (
             n, DIAS_SEMANA[dia], data, tipo, quando, e(titulo),
             ''.join('<div class="f"><span>%s</span><div>%s</div></div>' % (e(t), e(fa)) for t, fa in falas), extra))
     corpo = ('''<h1>Luís, seus 30 vídeos<br>de 07/12 a 05/01</h1>
-<p>Luís, o objetivo deste primeiro mês é <b>fazer o Instagram e o TikTok crescerem</b> com conteúdo útil, sem vender nada. O que precisamos de você é constância: um vídeo para cada dia, gravados em lote para não pesar na sua rotina.</p>
-<div class="acoes"><button type="button" class="btn" onclick="window.print()">Gerar PDF</button> <a class="btn sec" href="roteiros-30-dias-luis.pdf" download>Baixar PDF pronto</a><p class="dica">Em "Gerar PDF", escolha o destino <b>Salvar como PDF</b> na janela de impressão.</p></div>
+<p>Luís, o objetivo deste primeiro mês é <b>fazer o Instagram, o TikTok e o YouTube Shorts crescerem</b> com conteúdo útil, sem vender nada. O que precisamos de você é constância: um vídeo para cada dia, gravados em lote para não pesar na sua rotina.</p>
+<div class="acoes"><a class="btn" href="calendario.html">Ver o calendário</a> <button type="button" class="btn" onclick="window.print()">Gerar PDF</button> <a class="btn sec" href="roteiros-30-dias-luis.pdf" download>Baixar PDF pronto</a><p class="dica">Em "Gerar PDF", escolha o destino <b>Salvar como PDF</b> na janela de impressão.</p></div>
 <h2>Onde os vídeos vão aparecer</h2>
-<ul><li><b>Instagram:</b> os Reels e os vídeos curtos de stories.</li>
-<li><b>TikTok:</b> seus vídeos também serão distribuídos lá.</li>
-<li><b>YouTube Shorts:</b> os mesmos vídeos verticais.</li>
-<li>Você grava <b>uma vez só</b>. Por isso, não cite o nome de uma rede na fala: diga "segue o perfil" e "escreve nos comentários".</li></ul>
-<h2>Como vamos publicar: mLabs</h2>
-<p>A <b>mLabs</b> é uma ferramenta paga de agendamento de redes sociais. A equipe carrega o vídeo e a legenda, escolhe o dia e a hora, e a publicação sai nas redes conectadas.</p>
-<ul><li><b>Situação em 05/12:</b> a assinatura ainda vai ser feita. Há teste grátis de 7 dias.</li>
-<li><b>Custo anunciado:</b> R$ 29,90 por mês por marca, valor equivalente do plano anual. O valor final será conferido antes de assinar.</li>
-<li><b>O que precisamos de você:</b> autorizar a conexão do seu Instagram (conta profissional), TikTok e YouTube. <b>Não envie senhas por mensagem.</b></li>
-<li><b>O que a ferramenta passa a poder fazer:</b> publicar nas suas contas e ler os números delas. Você pode retirar essa autorização quando quiser, nas configurações de cada rede.</li>
-<li><b>Ainda vamos testar:</b> se a publicação sai sozinha em cada rede. O que não sair será publicado manualmente.</li></ul>
+<ul><li><b>Instagram:</b> os 17 vídeos principais como Reels e os 13 curtos nos stories.</li>
+<li><b>TikTok:</b> os 30 vídeos.</li>
+<li><b>YouTube Shorts:</b> 22 vídeos. Os 8 que chamam para um carrossel ficam fora, porque o carrossel não existe lá.</li>
+<li>Você grava <b>uma vez só</b> e a equipe publica. Por isso, não cite o nome de uma rede na fala: diga "segue o perfil" e "escreve nos comentários".</li>
+<li>Cada roteiro abaixo mostra em quais redes o vídeo sai.</li></ul>
 <h2>Para combinarmos antes de começar</h2>
-<ul><li>Quem paga a assinatura da mLabs.</li>
-<li>Se você quer aprovar cada vídeo editado antes de ele ser agendado.</li>
+<ul><li>Se você quer aprovar cada vídeo editado antes de ele ser publicado.</li>
 <li>Quem responde os comentários e as mensagens no Instagram, no TikTok e no YouTube.</li>
-<li>Quais dessas contas já existem e quais precisam ser criadas.</li></ul>
+<li>Quais dessas contas já existem, quais precisam ser criadas e como a equipe terá acesso. Não envie senhas por mensagem.</li></ul>
 <h2>O que pedimos</h2>
 <ul><li><b>Lote 1, até domingo 06/12:</b> vídeos 1 a 13 (cerca de 2 horas). Se não der tudo, grave primeiro os vídeos 1 a 4.</li>
 <li><b>Lote 2, no sábado 19/12:</b> vídeos 15 a 29 (cerca de 2 horas).</li>
 <li><b>No próprio dia:</b> vídeo 14 (20/12) e vídeo 30 (05/01).</li>
-<li>Enviar os arquivos originais para a equipe, com o número do vídeo no nome. A equipe edita, legenda e agenda a publicação.</li></ul>
+<li>Enviar os arquivos originais para a equipe, com o número do vídeo no nome. A equipe edita, legenda e publica.</li></ul>
 <h2>Como gravar</h2>
 <ul><li>Celular na vertical, na altura dos olhos, enquadrando do peito para cima.</li>
 <li>Grave direto na câmera do celular, não dentro do aplicativo, para o arquivo sair sem marca d'água.</li>
@@ -376,8 +380,8 @@ def documento_luis(por):
 <li>Não dizer que a pessoa "tem" uma condição, nem avaliar caso individual.</li>
 <li>Frases como "muita gente me conta" ou "no consultório" só ficam se forem verdade para você. Se não forem, ajuste.</li>
 <li>Aviso na tela em todos os vídeos: "Conteúdo educativo. Não substitui avaliação profissional."</li></ul>
-<h2 class="pb">Sua lista de controle</h2>
-<table><tr><th>Nº</th><th>Dia</th><th>Tipo</th><th>Vídeo</th><th>Feito</th></tr>''' + ''.join(linhas) + '''</table>
+<h2 class="pb">Sua lista de controle</h2><p>IG = Instagram · TT = TikTok · YT = YouTube Shorts</p>
+<table><tr><th>Nº</th><th>Dia</th><th>Tipo</th><th>Vídeo</th><th>Redes</th><th>Feito</th></tr>''' + ''.join(linhas) + '''</table>
 <h2 class="pb">Os roteiros</h2>''' + ''.join(blocos))
     page = ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta name="robots" content="noindex,nofollow"><title>Luís Manoel · Roteiros dos 30 dias</title>'
@@ -398,10 +402,34 @@ def documento_luis(por):
             try:
                 shutil.copyfile(novo, pdf)
             except OSError as erro:
-                raise SystemExit('PDF NAO atualizado (feche o arquivo e rode de novo): %s' % erro)
-        print('pdf', os.path.getsize(pdf) // 1024, 'KB')
+                reserva = os.path.join(tempfile.gettempdir(), 'roteiros-30-dias-luis-novo.pdf')
+                shutil.copyfile(novo, reserva)
+                AVISOS.append('PDF NAO atualizado (feche o arquivo e rode de novo): %s | copia nova em: %s' % (erro, reserva))
+            else:
+                print('pdf', os.path.getsize(pdf) // 1024, 'KB')
     else:
         print('Chrome nao encontrado: PDF nao atualizado')
+
+
+def calendario(por):
+    dias = []
+    for n, (data, dia, sem, fmt, ref, obs) in enumerate(DIAS, 1):
+        d, m = data.split('/')
+        if fmt == R:
+            x = por[ref]; v = x.get('g', x)
+            titulo, tela = x['titulo'], x['titulo']
+            falas = [[f[0].split('·')[0].strip(), f[1]] for f in v['falas']]
+        else:
+            titulo, f, tela = STORIES[data]
+            falas = [list(p) for p in zip(TEMPOS, f)]
+        dias.append({'n': n, 'iso': '%s-%s-%s' % ('2027' if m == '01' else '2026', m, d), 'data': data, 'dia': DIAS_SEMANA[dia],
+                     'principal': fmt == R, 'titulo': titulo, 'tela': tela, 'falas': falas, 'redes': redes(fmt),
+                     'quando': 'Gravar no próprio dia' if data in NO_DIA else ('Lote 1' if n <= 14 else 'Lote 2'),
+                     'carrossel': CARROS[ref][0] if fmt == C else ''})
+    gravar = {'2026-12-06': 'Lote 1: vídeos 1 a 13', '2026-12-19': 'Lote 2: vídeos 15 a 29'}
+    js = json.dumps({'dias': dias, 'gravar': gravar}, ensure_ascii=False).replace('</', '<\\/')
+    modelo = read(os.path.join(ROOT, 'marketing', 'explosion', 'calendario_modelo.html'))
+    io.open(os.path.join(ROOT, 'live', 'calendario.html'), 'w', encoding='utf-8', newline='\n').write(modelo.replace('__DATA__', js))
 
 
 def main():
@@ -432,6 +460,7 @@ def main():
             r.append({'id': 'Stories ' + d[0], 'tipo': 'Stories', 'tec': 'Stories', 'titulo': titulo, 'tema': 'Texto na tela: ' + tela,
                       'falas': [[a, b] for a, b in zip(TEMPOS, f)], 'legenda': 'Conteúdo educativo. Não substitui avaliação profissional.', 'live': False})
     documento_luis(por)
+    calendario(por)
     data = {'r': r, 'semanas': SEMANAS, 'dias': DIAS, 'carros': CARROS}
     print('reels no calendario:', len(reels))
     js = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
@@ -440,3 +469,5 @@ def main():
 
 
 main()
+if AVISOS:
+    raise SystemExit(' / '.join(AVISOS))

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Luís Manoel · Calendário de vídeos</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Outfit,system-ui,sans-serif;background:#fffaf6;color:#2b1d17;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{max-width:1320px;margin:0 auto;padding:26px 18px 50px}
+h1{font-size:clamp(28px,4vw,42px);font-weight:300;line-height:1.15}h1 b{font-weight:800;color:#e0600a}
+.sub{color:#6d5a52;margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px}
+.stat{background:#fff;border:1px solid #f6ddcc;border-radius:18px;padding:14px 18px}
+.stat b{display:block;font-size:30px;font-weight:800;color:#c4441b;line-height:1.1}.stat span{font-size:14px;color:#6d5a52}
+.bar{height:8px;background:#fdeee3;border-radius:9px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:#2f9e57;width:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px;align-items:center}
+button,a.b{font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid #f0c9b0;background:#fff;color:#c4441b;border-radius:30px;padding:8px 15px;text-decoration:none}
+button.on,button:hover,a.b:hover{background:#c4441b;border-color:#c4441b;color:#fff}
+.sep{flex:1}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:#6d5a52;margin-bottom:12px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid #f2d9ca;border-left:1px solid #f2d9ca;background:#fff;border-radius:16px;overflow:hidden}
+.wd{padding:9px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a0877c;background:#fdf3ec}
+.wd,.day{border-right:1px solid #f2d9ca;border-bottom:1px solid #f2d9ca}
+.day{min-height:148px;padding:7px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.day.out{background:#fbf7f4}.day.out .dn{color:#c9b8ae}
+.dn{font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.dn small{font-weight:500;color:#a0877c;font-size:11.5px}
+.day.today{box-shadow:inset 0 0 0 3px #e0600a}
+.ev{all:unset;box-sizing:border-box;cursor:pointer;display:block;border-radius:10px;padding:7px 8px;color:#fff;font-size:12.5px;line-height:1.25;position:relative;overflow-wrap:break-word}
+.ev:hover,.ev:focus-visible{filter:brightness(1.08);outline:2px solid #2b1d17}
+.ev.r{background:linear-gradient(150deg,#ee7a4e,#c4441b)}
+.ev.s{background:linear-gradient(150deg,#8b6fd6,#5f45ad)}
+.ev.c{background:#e3f1f0;color:#14605a;border:1px dashed #57a8a0;cursor:default}
+.ev.g{background:#fff3d4;color:#7a5200;border:1px solid #e9c46a;font-weight:700;cursor:default}
+.ev b{display:block;font-size:11px;font-weight:800;opacity:.9;text-transform:uppercase;letter-spacing:.03em}
+.nets{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.n{font-size:10px;font-weight:700;border-radius:5px;padding:1px 5px;background:#fff;color:#2b1d17}
+.n.IG{color:#b4236f}.n.TT{background:#111;color:#fff}.n.YT{background:#e02424;color:#fff}
+.ev.done{opacity:.55}.ev .ok{position:absolute;top:5px;right:6px;background:#fff;color:#1d6b35;border-radius:20px;font-size:10px;font-weight:800;padding:1px 6px}
+.ev.dim{opacity:.15}
+dialog{border:0;border-radius:22px;padding:0;width:min(640px,94vw);max-height:90vh;margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.3);color:inherit}
+dialog::backdrop{background:rgba(43,29,23,.55)}
+.mh{padding:20px 22px;color:#fff}.mh.r{background:linear-gradient(150deg,#ee7a4e,#c4441b)}.mh.s{background:linear-gradient(150deg,#8b6fd6,#5f45ad)}
+.mh h2{font-size:23px;line-height:1.25;margin-top:4px}.mh span{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.mb{padding:8px 22px 22px}
+.f{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid #f8e7dc;font-size:17px}.f span{font-size:13px;color:#a0877c;padding-top:3px}
+.x{background:#fdf1e9;border-radius:12px;padding:10px 13px;margin-top:12px;font-size:14.5px;color:#6d5a52}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+@media(max-width:860px){
+ .cal{display:block;border:0;background:none}
+ .wd,.day.out{display:none}.cards{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}
+ .day{min-height:0;border:1px solid #f2d9ca;border-radius:14px;background:#fff;margin-bottom:10px;padding:11px}
+ .ev{font-size:15px;padding:11px 12px}
+}
+@page{size:A4 landscape;margin:7mm}
+@media print{
+ main{padding:0;max-width:none}.tools,.cards{display:none}h1{font-size:19px}.sub{font-size:11px}.leg{font-size:10px;margin:6px 0}
+ .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid #f2d9ca;border-radius:0}
+ .wd{display:block;padding:3px;font-size:8.5px}.day,.day.out{display:flex;min-height:0;margin:0;border-radius:0;padding:3px;gap:2px;break-inside:avoid;border-width:0 1px 1px 0}
+ .dn{font-size:9px}.dn small{font-size:7.5px}.ev{font-size:8px;padding:3px 4px;border-radius:5px}.ev b{font-size:7px}.n{font-size:6.5px;padding:0 3px}.nets{margin-top:2px;gap:2px}
+}
+</style></head><body><main>
+<h1>Calendário de vídeos · <b>07/12 a 05/01</b></h1>
+<p class="sub">Luís, cada quadro é um dia. Toque no vídeo para ler o roteiro. Os vídeos vão para Instagram, TikTok e YouTube Shorts, conforme as etiquetas.</p>
+<div class="cards">
+ <div class="stat"><b>30</b><span>vídeos, um por dia</span></div>
+ <div class="stat"><b id="cIG">0</b><span>no Instagram</span></div>
+ <div class="stat"><b id="cTT">0</b><span>no TikTok</span></div>
+ <div class="stat"><b id="cYT">0</b><span>no YouTube Shorts</span></div>
+ <div class="stat"><b id="cG">0</b><span>já gravados</span><div class="bar"><i id="bG"></i></div></div>
+</div>
+<div class="tools" id="filtros"></div>
+<div class="leg"><span><i style="background:#c4441b"></i>Vídeo principal (até 50 s)</span><span><i style="background:#5f45ad"></i>Vídeo curto (até 30 s)</span><span><i style="background:#fff3d4;border:1px solid #e9c46a"></i>Dia de gravação</span><span><i style="background:#e3f1f0;border:1px dashed #57a8a0"></i>Carrossel (a equipe faz)</span><span>IG = Instagram · TT = TikTok · YT = YouTube Shorts</span></div>
+<div class="cal" id="cal"></div>
+</main>
+<dialog id="dlg"><div class="mh" id="mh"><span id="mt"></span><h2 id="mn"></h2><div class="nets" id="mr"></div></div><div class="mb"><div id="mf"></div><div class="x" id="mx"></div><div class="acts"><button type="button" id="ms"></button><button type="button" id="mc">Copiar roteiro</button><span class="sep"></span><button type="button" id="mz">Fechar</button></div></div></dialog>
+<script>
+var D=__DATA__;
+var $=function(i){return document.getElementById(i)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var st={};try{st=JSON.parse(localStorage.getItem('calendario')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('calendario',JSON.stringify(st))}catch(e){}}
+var NOMES=['A gravar','Gravado','Publicado'];
+var REDE={IG:'Instagram',TT:'TikTok',YT:'YouTube Shorts'};
+var filtro='',atual=null;
+function redes(v){var d=el('div','nets');v.redes.forEach(function(r){d.appendChild(el('span','n '+r,r))});return d}
+function chip(cls,topo,texto){var e=el('div','ev '+cls);e.appendChild(el('b',null,topo));e.appendChild(document.createTextNode(texto));return e}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function desenhar(){
+ var cal=$('cal');cal.textContent='';
+ ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].forEach(function(w){cal.appendChild(el('div','wd',w))});
+ var por={};D.dias.forEach(function(v){por[v.iso]=v});
+ var hoje=iso(new Date()),MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],SEM=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+ var d=new Date(2026,10,30),fim=new Date(2027,0,10);
+ for(;d<=fim;d.setDate(d.getDate()+1)){
+  var k=iso(d),v=por[k],g=D.gravar[k],c=el('div','day'+(v||g?'':' out')+(k===hoje?' today':''));
+  var n=el('div','dn');n.appendChild(el('span',null,d.getDate()+' '+MES[d.getMonth()]));n.appendChild(el('small',null,(k===hoje?'HOJE · ':'')+SEM[d.getDay()]));c.appendChild(n);
+  if(g)c.appendChild(chip('g','Gravação',g));
+  if(v){(function(v){
+   var s=st[v.n]||0,b=el('button','ev '+(v.principal?'r':'s')+(s===2?' done':'')+(filtro&&!bate(v)?' dim':''));b.type='button';
+   b.appendChild(el('b',null,'Vídeo '+v.n));b.appendChild(document.createTextNode(v.titulo));b.appendChild(redes(v));
+   if(s)b.appendChild(el('span','ok',NOMES[s]));b.onclick=function(){abrir(v)};c.appendChild(b)})(v);
+   if(v.carrossel)c.appendChild(chip('c','Carrossel',v.carrossel))}
+  cal.appendChild(c)}
+ ['IG','TT','YT'].forEach(function(r){$('c'+r).textContent=D.dias.filter(function(v){return v.redes.indexOf(r)>-1}).length});
+ var gr=D.dias.filter(function(v){return st[v.n]>0}).length;$('cG').textContent=gr+' de 30';$('bG').style.width=(gr/30*100)+'%';
+}
+function bate(v){if(filtro==='l1')return v.quando==='Lote 1';if(filtro==='l2')return v.quando==='Lote 2';if(filtro==='p')return v.principal;if(filtro==='c')return !v.principal;return v.redes.indexOf(filtro)>-1}
+[['','Tudo'],['l1','Gravação 1'],['l2','Gravação 2'],['p','Vídeos principais'],['c','Vídeos curtos'],['YT','Vão para o Shorts']].forEach(function(x,i){var b=el('button',i?'':'on',x[1]);b.type='button';b.onclick=function(){filtro=x[0];[].forEach.call($('filtros').querySelectorAll('button[type=button]'),function(o){o.className=''});b.className='on';desenhar()};$('filtros').appendChild(b)});
+$('filtros').appendChild(el('span','sep'));
+var a=el('a','b','Roteiros completos');a.href='roteiros-luis.html';$('filtros').appendChild(a);
+var p=el('a','b','Imprimir ou salvar PDF');p.href='#';p.onclick=function(e){e.preventDefault();window.print()};$('filtros').appendChild(p);
+function pintar(){$('ms').textContent='Situação: '+NOMES[st[atual.n]||0]+' (toque para mudar)'}
+function abrir(v){atual=v;$('mh').className='mh '+(v.principal?'r':'s');$('mt').textContent='Vídeo '+v.n+' de 30 · '+v.dia+', '+v.data+' · '+v.quando;$('mn').textContent=v.titulo;
+ var r=$('mr');r.textContent='';v.redes.forEach(function(x){r.appendChild(el('span','n '+x,REDE[x]))});
+ var f=$('mf');f.textContent='';v.falas.forEach(function(l){var d=el('div','f');d.appendChild(el('span',null,l[0]));d.appendChild(el('div',null,l[1]));f.appendChild(d)});
+ $('mx').textContent='Texto na tela: '+v.tela+'. Aviso fixo: Conteúdo educativo. Não substitui avaliação profissional.';
+ $('mc').textContent='Copiar roteiro';pintar();$('dlg').showModal();$('dlg').scrollTop=0}
+$('ms').onclick=function(){st[atual.n]=((st[atual.n]||0)+1)%3;save();pintar();desenhar()};
+$('mc').onclick=function(){var b=this,t=atual.titulo+'\n\n'+atual.falas.map(function(l){return l[0]+'\n'+l[1]}).join('\n\n');navigator.clipboard.writeText(t).then(function(){b.textContent='Copiado'},function(){b.textContent='Não foi possível copiar'})};
+$('mz').onclick=function(){$('dlg').close()};
+$('dlg').onclick=function(e){if(e.target===this)this.close()};
+desenhar();
+</script>
+</body></html>
