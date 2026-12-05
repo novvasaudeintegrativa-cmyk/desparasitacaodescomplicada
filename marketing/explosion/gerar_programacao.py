@@ -150,6 +150,30 @@ def tit(t, base):
     return '<div class="t" style="font-size:%dpx">%s</div>' % (tam, html.escape(t, quote=False))
 
 
+# capas de Reels com foto: dia -> (arquivo em imgs/luis-manoel, enquadramento CSS, titulo antes, destaque)
+CAPAS_FOTO = {
+    1: ('LuisManoel_10.jpeg', '50% 0', 'Quem fala', 'com você aqui'),
+    2: ('LuisManoel_9.jpeg', '50% 0', 'Barriga estufada', 'virou rotina?'),
+}
+
+
+def capa_foto(n):
+    arquivo, pos, antes, destaque = CAPAS_FOTO[n]
+    foto = os.path.join(ROOT, 'imgs', 'luis-manoel', arquivo)
+    assert os.path.exists(foto), foto
+    # texto dentro da area central 1080x1440, que e o recorte mostrado na grade do perfil
+    return ('<div class="art" style="height:1920px;background:#1c0f09">'
+            '<div style="position:absolute;inset:0;background:url(%s) %s/cover no-repeat"></div>'
+            '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,18,8,.45) 0,rgba(40,18,8,0) 22%%,rgba(40,18,8,0) 46%%,rgba(150,48,16,.82) 66%%,rgba(120,36,10,.97) 80%%,#6a1f07 100%%)"></div>'
+            '<div style="position:absolute;top:280px;left:80px;display:inline-flex;align-items:center;gap:14px;background:#fff;color:#c4441b;border-radius:99px;padding:16px 30px;font-weight:700;font-size:30px"><span style="width:15px;height:15px;border-radius:50%%;background:#e0603a"></span>Saúde intestinal</div>'
+            '<div style="position:absolute;left:80px;right:80px;bottom:270px;display:flex;flex-direction:column;gap:28px">'
+            '<div style="font-weight:700;font-size:112px;line-height:1.04;letter-spacing:-.025em;text-shadow:0 4px 24px rgba(0,0,0,.35)">%s<br><span style="color:#ffe08a">%s</span></div>'
+            '<div style="border-top:3px solid rgba(255,255,255,.35);padding-top:24px"><div style="font-weight:700;font-size:40px">Luís Manoel</div>'
+            '<div style="font-weight:300;font-size:30px">Terapeuta naturopata integrativo</div>'
+            '<div style="font-weight:300;font-size:23px;opacity:.85;margin-top:8px">%s</div></div></div></div>'
+            % (pathlib.Path(foto).as_uri(), pos, html.escape(antes), html.escape(destaque), AVISO))
+
+
 def artes_do_dia(d):
     """preenche item['artes'] e devolve a lista (caminho, altura, html)"""
     out = []
@@ -177,6 +201,9 @@ def artes_do_dia(d):
             nome = '%s/%s_capa_%s.jpg' % (mes, iso, it['tipo'])
             it['artes'] = [nome]
             limpo = it['titulo'].replace('Chamada: ', '')
+            if it['tipo'] == 'reels' and d['n'] in CAPAS_FOTO:
+                out.append((nome, 1920, capa_foto(d['n'])))
+                continue
             out.append((nome, 1920, peca(fase, 1920, 'Saúde intestinal', '', '<div class="kick">%s</div>%s' % ('Assista' if it['tipo'] == 'reels' else 'Hoje', tit(limpo, 124)))))
     return out
 
@@ -281,7 +308,12 @@ def main():
     print('dias', len(dias), conta, 'artes', len(pecas))
     os.makedirs(ARTES, exist_ok=True)
     if '--sem-artes' not in sys.argv:
-        render(pecas)
+        so = [a for a in sys.argv if a.startswith('--so=')]
+        if so:
+            alvo = so[0][5:].split(',')
+            render([p for p in pecas if any(x in p[0] for x in alvo)])
+        else:
+            render(pecas)
     planilhas(dias)
     for fase in (2, 3):
         print('roteiros mes', fase, roteiros_luis(dias, fase), 'videos')
