@@ -153,7 +153,7 @@ def tit(t, base):
 def artes_do_dia(d):
     """preenche item['artes'] e devolve a lista (caminho, altura, html)"""
     out = []
-    mes, iso, fase = d['iso'][:7], d['iso'], d['fase']
+    mes, iso, fase = 'mes-%d' % d['fase'], 'dia-%03d' % d['n'], d['fase']
     for it in d['itens']:
         e = lambda t: html.escape(t, quote=False)
         if it['tipo'] == 'carrossel':
@@ -211,37 +211,35 @@ def render(pecas):
 
 # ------------------------------------------------------------------ planilhas, roteiros e pagina
 def planilhas(dias):
-    for mes in MESES:
-        sel = [d for d in dias if d['iso'].startswith(mes)]
-        with io.open(os.path.join(ARTES, 'programacao-%s.csv' % mes), 'w', encoding='utf-8-sig', newline='') as f:
+    for mes in (1, 2, 3):
+        with io.open(os.path.join(ARTES, 'programacao-mes-%d.csv' % mes), 'w', encoding='utf-8-sig', newline='') as f:
             w = csv.writer(f, delimiter=';')
-            w.writerow(['Data', 'Dia', 'Hora sugerida', 'Fase', 'Tipo', 'Formato', 'Redes', 'Título', 'Arquivos de arte', 'Legenda', 'Vídeo'])
-            for d in sel:
-                data = datetime.date.fromisoformat(d['iso'])
+            w.writerow(['Dia', 'Hora sugerida', 'Fase', 'Tipo', 'Formato', 'Redes', 'Título', 'Arquivos de arte', 'Legenda', 'Vídeo', 'Lote de gravação'])
+            for d in [x for x in dias if x['fase'] == mes]:
                 for it in d['itens']:
-                    w.writerow([data.strftime('%d/%m/%Y'), SEM[data.weekday()], it['hora'], FASES[d['fase']], it['nome'], it['formato'].replace('×', 'x'),
+                    w.writerow([d['n'], it['hora'], FASES[d['fase']], it['nome'], it['formato'].replace('×', 'x'),
                                 ', '.join(it['redes']), it['titulo'], ' | '.join(os.path.basename(a) for a in it['artes']), it['legenda'],
-                                'A gravar' if 'falas' in it else ''])
+                                'A gravar' if 'falas' in it else '', it.get('lote', '')])
 
 
 def roteiros_luis(dias, fase):
     e = lambda t: html.escape(t, quote=False)
     blocos, n = [], 0
     for d in [x for x in dias if x['fase'] == fase]:
-        data = datetime.date.fromisoformat(d['iso'])
         for it in d['itens']:
             if 'falas' not in it:
                 continue
             n += 1
+            if (n - 1) % 10 == 0:
+                blocos.append('<h2>Lote %d · vídeos %d a %d</h2>' % ((n - 1) // 10 + 1, n, n + 9))
             redes = ' · '.join(it['redes']).replace('IG ', 'Instagram ')
-            blocos.append('<div class="v"><div class="top"><span>Vídeo %d · %s, %s</span><span>%s</span></div><h3>%s</h3>%s<div class="x">Publica em: <b>%s</b></div></div>' % (
-                n, SEML[data.weekday()], data.strftime('%d/%m'), 'Principal · até 50 s' if it['tipo'] == 'reels' else 'Curto · até 30 s', e(it['titulo']),
+            blocos.append('<div class="v"><div class="top"><span>Vídeo %d · dia %d</span><span>%s</span></div><h3>%s</h3>%s<div class="x">Publica em: <b>%s</b></div></div>' % (
+                n, d['n'], 'Principal · até 50 s' if it['tipo'] == 'reels' else 'Curto · até 30 s', e(it['titulo']),
                 ''.join('<div class="f"><span>%s</span><div>%s</div></div>' % (t, e(x)) for t, x in it['falas']), redes))
-    ini, fim = [datetime.date.fromisoformat(x).strftime('%d/%m') for x in M.PERIODOS[fase - 2][1:3]]
-    corpo = ('<h1>Luís, seus vídeos do mês %d<br>%s a %s</h1><p>Fase: <b>%s</b>. Os vídeos vão para Instagram, TikTok e YouTube Shorts, conforme indicado em cada um. '
-             'Grave direto na câmera do celular, na vertical (1080×1920). Pode falar com as suas palavras, sem prometer cura, resultado ou prazo. '
+    corpo = ('<h1>Luís, seus vídeos<br>do mês %d</h1><p>Fase: <b>%s</b>. Os vídeos vão para Instagram, TikTok e YouTube Shorts, conforme indicado em cada um. '
+             'São <b>3 lotes de gravação, 10 vídeos por dia</b>; as datas serão combinadas com a equipe. Grave direto na câmera do celular, na vertical (1080×1920). Pode falar com as suas palavras, sem prometer cura, resultado ou prazo. '
              'Aviso na tela: "%s"</p><button class="btn" onclick="window.print()">Gerar PDF</button><p style="font-size:14px">Na janela de impressão, escolha <b>Salvar como PDF</b>.</p>%s'
-             % (fase, ini, fim, FASES[fase], AVISO, ''.join(blocos)))
+             % (fase, FASES[fase], AVISO, ''.join(blocos)))
     pagina = ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">'
               '<title>Luís Manoel · Roteiros do mês %d</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet"><style>'
               % fase + G1['DOC_CSS'] + '</style></head><body><main>' + corpo + '</main></body></html>\n')
@@ -251,7 +249,8 @@ def roteiros_luis(dias, fase):
 
 def pagina(dias):
     modelo = io.open(os.path.join(AQUI, 'programacao_modelo.html'), encoding='utf-8').read()
-    js = json.dumps({'dias': dias, 'meses': MESES, 'fases': {str(k): v for k, v in FASES.items()}}, ensure_ascii=False).replace('</', '<\\/')
+    publico = [{k: v for k, v in d.items() if k != 'iso'} for d in dias]
+    js = json.dumps({'dias': publico, 'fases': {str(k): v for k, v in FASES.items()}}, ensure_ascii=False).replace('</', '<\\/')
     io.open(os.path.join(ROOT, 'live', 'programacao.html'), 'w', encoding='utf-8', newline='\n').write(modelo.replace('__DATA__', js))
 
 
@@ -265,6 +264,15 @@ def main():
             texto = json.dumps(it, ensure_ascii=False)
             for m in ruim.finditer(texto):
                 print('  revisar', d['iso'], texto[max(0, m.start() - 50):m.end() + 20])
+    for n, d in enumerate(dias, 1):
+        d['n'] = n
+    cont = {}
+    for d in dias:
+        for it in d['itens']:
+            if 'falas' in it:
+                cont[d['fase']] = cont.get(d['fase'], 0) + 1
+                it['lote'] = (cont[d['fase']] - 1) // 10 + 1
+    assert all(v == 30 for v in cont.values()), cont
     pecas = [p for d in dias for p in artes_do_dia(d)]
     conta = {}
     for d in dias:

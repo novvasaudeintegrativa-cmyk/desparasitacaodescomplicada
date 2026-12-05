@@ -74,10 +74,10 @@ SO_LIVE = ['Dor 2', 'Dor 3', 'Dor 11', 'Dor 13', 'Desejo 3', 'Desejo 10', 'Desej
            'Objeção 1', 'Objeção 3', 'Objeção 4', 'Objeção 5', 'Objeção 10', 'Objeção 11', 'Objeção 13', 'Objeção 18', 'Objeção 20']
 
 SEMANAS = [
-    ('Semana 1', '07 a 13/12', 'Arrumar a casa e gerar identificação', 'Perfil ajustado, 4 Reels e 2 carrosséis no ar. Anotar os números de partida.'),
-    ('Semana 2', '14 a 20/12', 'Conteúdo que a pessoa salva', 'Ver qual Reels da semana 1 trouxe mais seguidores. Convidar 1 perfil para publicação em collab.'),
-    ('Semana 3', '21 a 27/12', 'Confiança e segurança', 'Semana de Natal: deixar tudo programado. Segunda collab, se a primeira funcionar.'),
-    ('Semana 4', '28/12 a 05/01', 'Constância e repetir o que funcionou', 'Regravar o melhor gancho. Opcional: impulsionar o melhor Reels com pouco valor.'),
+    ('Semana 1', 'Dias 1 a 7', 'Arrumar a casa e gerar identificação', 'Perfil ajustado, 4 Reels e 2 carrosséis no ar. Anotar os números de partida.'),
+    ('Semana 2', 'Dias 8 a 14', 'Conteúdo que a pessoa salva', 'Ver qual Reels da semana 1 trouxe mais seguidores. Convidar 1 perfil para publicação em collab.'),
+    ('Semana 3', 'Dias 15 a 21', 'Confiança e segurança', 'Segunda collab, se a primeira funcionar.'),
+    ('Semana 4', 'Dias 22 a 30', 'Constância e repetir o que funcionou', 'Regravar o melhor gancho. Opcional: impulsionar o melhor Reels com pouco valor.'),
 ]
 
 # carrosseis: id -> (titulo, laminas)
@@ -87,9 +87,9 @@ CARROS = {
     'C3': ('FODMAPs em linguagem simples', ['Alguns alimentos parecem estufar mais?', 'FODMAPs são carboidratos que o intestino fermenta.', 'Estão em alimentos comuns, como trigo, cebola, alho, leite e algumas frutas.', 'A sensibilidade muda de pessoa para pessoa.', 'Cortar por conta própria e por muito tempo pode empobrecer a alimentação.', 'Retirada e reintrodução pedem orientação profissional.', 'Salve e envie para quem pergunta.']),
     'C4': ('Uma refeição com mais atenção', ['Como foi a sua última refeição?', 'Sentar e deixar o celular de lado.', 'Mastigar com calma.', 'Variar o prato: folhas, legumes, fontes de fibra.', 'Beber água ao longo do dia.', 'Notar como se sente depois e anotar.', 'Salve para testar hoje.']),
     'C5': ('Natural também tem contraindicação', ['Se é natural, pode à vontade?', 'Planta é ativa no corpo.', 'Existe quantidade e tempo de uso.', 'Pode interagir com remédios.', 'Gestantes, lactantes, crianças e quem tem condição de saúde: avaliação antes.', 'Salve e siga para mais cuidados.']),
-    'C6': ('Ceia com atenção, sem culpa', ['Hoje tem ceia. Quatro lembretes.', 'Comer devagar e saborear.', 'Servir porções que fazem sentido para você.', 'Manter água por perto.', 'Amanhã é vida normal: sem castigo e sem dieta radical.', 'Envie para a família.']),
+    'C6': ('Comer fora com atenção', ['Vai comer fora? Quatro lembretes.', 'Comer devagar e saborear.', 'Servir porções que fazem sentido para você.', 'Manter água por perto.', 'Depois é vida normal: sem castigo e sem dieta radical.', 'Envie para a família.']),
     'C7': ('5 perguntas antes de começar qualquer cuidado', ['Antes de começar algo novo, pergunte:', 'Quem está me orientando?', 'Há contraindicação para mim?', 'Preciso de avaliação antes?', 'O que devo observar?', 'Quando devo parar e procurar atendimento?', 'Salve as 5 perguntas.']),
-    'C8': ('Uma rotina pequena para começar o ano', ['Ano novo sem promessa impossível.', 'Escolha um hábito só.', 'Água: deixe visível.', 'Refeição: um momento sem tela.', 'Sono: um horário para desacelerar.', 'Anote por 7 dias e ajuste.', 'Siga para acompanhar.']),
+    'C8': ('Uma rotina pequena para começar', ['Recomeçar sem promessa impossível.', 'Escolha um hábito só.', 'Água: deixe visível.', 'Refeição: um momento sem tela.', 'Sono: um horário para desacelerar.', 'Anote por 7 dias e ajuste.', 'Siga para acompanhar.']),
 }
 
 # videos curtos de stories (20 a 30 s) para os dias sem Reels: data -> (titulo, falas, texto na tela)
@@ -99,16 +99,16 @@ STORIES = {
     '13/12': ('Bastidor e sua pergunta', ['Hoje quero te mostrar um pouco de onde eu preparo esses conteúdos.', 'E quero ouvir você: qual é a sua maior dúvida sobre saúde intestinal?', 'Escreve aqui nos comentários.'], 'Qual é a sua dúvida?'),
     '16/12': ('FODMAPs em linguagem simples', ['Já ouviu falar em FODMAPs?', 'Expliquei no post de hoje, sem complicação.', 'E um aviso: não saia cortando alimentos por conta própria.'], 'FODMAPs sem complicação'),
     '18/12': ('Uma refeição com mais atenção', ['Pensa na sua última refeição: você estava no celular?', 'No post de hoje tem um passo a passo simples de atenção.', 'Testa hoje e me conta.'], 'Refeição com atenção'),
-    '20/12': ('Respondendo uma pergunta', ['Chegou esta pergunta aqui: [ler a pergunta escolhida].', '[Explicar de forma geral, em linguagem simples, sem avaliar o caso da pessoa.]', 'Para o seu caso, converse com um profissional. Pode mandar a próxima pergunta.'], 'Você perguntou'),
+    '20/12': ('Uma pergunta que sempre chega', ['Uma pergunta que sempre chega: por onde eu começo?', 'Comece observando: o que você come, quanta água bebe, como dorme e como o intestino funciona.', 'Para o seu caso, converse com um profissional. E manda a sua pergunta nos comentários.'], 'Por onde eu começo?'),
     '23/12': ('Natural também tem contraindicação', ['Se é natural, pode usar à vontade? Não.', 'No post de hoje explico por que planta também pede cuidado.', 'Envia para quem usa chá todo dia.'], 'Natural pede cuidado'),
-    '25/12': ('Mensagem de Natal', ['Passando para te desejar um Natal de paz.', 'Aproveita a mesa com calma e sem culpa.', 'Um abraço meu para você e sua família.'], 'Feliz Natal'),
-    '27/12': ('Como você está depois da festa?', ['Passou o Natal. Como você está hoje?', 'Nada de castigo ou dieta radical: volta para a sua rotina com calma.', 'Me responde nos comentários: leve ou pesada?'], 'Leve ou pesada?'),
-    '30/12': ('5 perguntas antes de começar', ['Ano novo e muita gente querendo começar alguma coisa.', 'Antes, faça cinco perguntas. Estão no post de hoje.', 'Salva para consultar.'], '5 perguntas'),
-    '01/01': ('Mensagem de ano novo', ['Feliz ano novo.', 'Sem promessa impossível: escolhe um hábito pequeno para começar.', 'Me conta nos comentários qual vai ser o seu.'], 'Um hábito só'),
-    '03/01': ('O que você quer ver em janeiro', ['Quero montar os próximos conteúdos com você.', 'O que você quer que eu explique em janeiro?', 'Escreve nos comentários.'], 'O que você quer ver?'),
+    '25/12': ('Água ao longo do dia', ['Pergunta rápida: já bebeu água hoje?', 'Deixa um copo ou uma garrafa onde você consiga ver.', 'E salva o post de hoje para a próxima refeição fora de casa.'], 'Já bebeu água?'),
+    '27/12': ('Como foi a sua semana?', ['Como foi a sua semana?', 'Se saiu da rotina, nada de castigo ou dieta radical: volta com calma.', 'Me responde nos comentários: leve ou pesada?'], 'Leve ou pesada?'),
+    '30/12': ('5 perguntas antes de começar', ['Muita gente quer começar alguma coisa agora.', 'Antes, faça cinco perguntas. Estão no post de hoje.', 'Salva para consultar.'], '5 perguntas'),
+    '01/01': ('Um hábito só', ['Vamos escolher um hábito só?', 'Sem promessa impossível: algo pequeno, que caiba no seu dia.', 'Me conta nos comentários qual vai ser o seu.'], 'Um hábito só'),
+    '03/01': ('O que você quer ver no próximo mês', ['Quero montar os próximos conteúdos com você.', 'O que você quer que eu explique no próximo mês?', 'Escreve nos comentários.'], 'O que você quer ver?'),
     '05/01': ('Agradecimento dos 30 dias', ['Faz um mês que estamos conversando mais por aqui, e eu quero agradecer.', 'Suas perguntas ajudam muita gente que tem a mesma dúvida.', 'Continua comigo, e envia o perfil para quem precisa dessa conversa.'], 'Obrigado'),
 }
-NO_DIA = ['20/12', '05/01']  # gravar no proprio dia
+LOTE = lambda n: 'Lote %d' % ((n - 1) // 10 + 1)
 TEMPOS = ['0–7s', '7–20s', '20–30s']
 
 # (data, dia, semana, formato, referencia, observacao)
@@ -117,11 +117,11 @@ DIAS = [
     ('07/12', 'Seg', 1, R, 'Abertura', 'Fixar no perfil'), ('08/12', 'Ter', 1, R, 'Dor 1', ''), ('09/12', 'Qua', 1, C, 'C1', 'Fixar no perfil'),
     ('10/12', 'Qui', 1, R, 'Dor 5', ''), ('11/12', 'Sex', 1, C, 'C2', ''), ('12/12', 'Sáb', 1, R, 'Desejo 1', ''), ('13/12', 'Dom', 1, S, '', 'Bastidor e pergunta aos seguidores'),
     ('14/12', 'Seg', 2, R, 'Desejo 14', ''), ('15/12', 'Ter', 2, R, 'Dor 4', ''), ('16/12', 'Qua', 2, C, 'C3', ''),
-    ('17/12', 'Qui', 2, R, 'Desejo 6', ''), ('18/12', 'Sex', 2, C, 'C4', ''), ('19/12', 'Sáb', 2, R, 'Desejo 15', 'Dia de gravar o 2º lote'), ('20/12', 'Dom', 2, S, '', 'Responder uma pergunta em vídeo'),
+    ('17/12', 'Qui', 2, R, 'Desejo 6', ''), ('18/12', 'Sex', 2, C, 'C4', ''), ('19/12', 'Sáb', 2, R, 'Desejo 15', ''), ('20/12', 'Dom', 2, S, '', 'Pergunta frequente'),
     ('21/12', 'Seg', 3, R, 'Objeção 16', ''), ('22/12', 'Ter', 3, R, 'Objeção 17', ''), ('23/12', 'Qua', 3, C, 'C5', ''),
-    ('24/12', 'Qui', 3, R, 'Desejo 5', 'Programar antes'), ('25/12', 'Sex', 3, C, 'C6', 'Programar antes'), ('26/12', 'Sáb', 3, R, 'Dor 12', 'Programar antes'), ('27/12', 'Dom', 3, S, '', 'Enquete leve'),
+    ('24/12', 'Qui', 3, R, 'Desejo 5', ''), ('25/12', 'Sex', 3, C, 'C6', ''), ('26/12', 'Sáb', 3, R, 'Dor 12', ''), ('27/12', 'Dom', 3, S, '', 'Enquete leve'),
     ('28/12', 'Seg', 4, R, 'Dor 7', ''), ('29/12', 'Ter', 4, R, 'Desejo 19', ''), ('30/12', 'Qua', 4, C, 'C7', ''),
-    ('31/12', 'Qui', 4, R, 'Dor 19', 'Programar antes'), ('01/01', 'Sex', 4, C, 'C8', 'Programar antes'), ('02/01', 'Sáb', 4, R, 'Dor 9', ''), ('03/01', 'Dom', 4, S, '', 'Perguntar o que a pessoa quer ver em janeiro'),
+    ('31/12', 'Qui', 4, R, 'Dor 19', ''), ('01/01', 'Sex', 4, C, 'C8', ''), ('02/01', 'Sáb', 4, R, 'Dor 9', ''), ('03/01', 'Dom', 4, S, '', 'Perguntar o que a pessoa quer ver no próximo mês'),
     ('04/01', 'Seg', 4, R, 'Objeção 6', ''), ('05/01', 'Ter', 4, S, '', 'Balanço dos 30 dias e metas do próximo mês'),
 ]
 
@@ -175,24 +175,29 @@ footer{padding:30px 0 50px;color:#a0877c;font-size:14px}
 <nav><div class="wrap"><a href="/live/programacao">Programação 3 meses</a><a href="/live/funil">Funil de 90 dias</a><a href="#dias30">30 dias</a><a href="#base">Antes de começar</a><a href="#produzir">Como produzir</a><a href="#mlabs">mLabs</a><a href="#crescer">Crescimento</a><a href="#roteiros">Roteiros</a><a href="#cortes">Cortes da VSL</a><a href="/live/plano#instagram">Plano completo</a></div></nav>
 <header><div class="wrap"><span class="eye">Central de conteúdo · @terapeutaluismanoel</span>
 <h1>30 dias para <b>crescer o Instagram</b></h1>
-<p class="lead">De 07/12 a 05/01. O objetivo agora é ganhar seguidores com conteúdo útil. Sem venda e sem convite para a Live neste período. O mesmo vídeo vertical vai para TikTok e Shorts.</p>
+<p class="lead">Primeiros 30 dias. O objetivo agora é ganhar seguidores com conteúdo útil. Sem venda e sem convite para a Live neste período. O mesmo vídeo vertical vai para TikTok e Shorts.</p>
 <p style="margin-top:16px"><a href="/live/roteiros-luis" style="display:inline-block;background:#c4441b;color:#fff;text-decoration:none;font-weight:700;border-radius:40px;padding:13px 24px">Documento para o Luís: os 30 roteiros →</a> <a href="/live/calendario" style="display:inline-block;margin-top:8px;color:#c4441b;border:1px solid #f0c9b0;background:#fff;text-decoration:none;font-weight:700;border-radius:40px;padding:12px 22px">Calendário visual →</a></p>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))"><div class="card"><span class="tag">Por semana</span><h3 style="margin-top:10px">4 Reels</h3><p class="mu">Segunda, terça, quinta e sábado. É o que alcança quem ainda não segue.</p></div>
-<div class="card"><span class="tag">Por semana</span><h3 style="margin-top:10px">2 carrosséis</h3><p class="mu">Quarta e sexta. Feitos para salvar e enviar.</p></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))"><div class="card"><span class="tag">Por semana</span><h3 style="margin-top:10px">4 Reels</h3><p class="mu">Dias 1, 2, 4 e 6 de cada semana. É o que alcança quem ainda não segue.</p></div>
+<div class="card"><span class="tag">Por semana</span><h3 style="margin-top:10px">2 carrosséis</h3><p class="mu">Dias 3 e 5 de cada semana. Feitos para salvar e enviar.</p></div>
 <div class="card"><span class="tag">Todo dia</span><h3 style="margin-top:10px">3 a 5 stories</h3><p class="mu">Enquete, caixinha e bastidor. Mantêm quem chegou.</p></div>
 <div class="card"><span class="tag">Todo dia</span><h3 style="margin-top:10px">30 a 45 min</h3><p class="mu">Responder tudo e comentar de verdade em 10 perfis do tema.</p></div></div>
 </div></header>
 
-<section id="base"><div class="wrap"><span class="eye">05 e 06 de dezembro</span><h2>Antes do <b>dia 1</b></h2><div class="grid">
+<section id="redes"><div class="wrap"><span class="eye">Equipe de marketing</span><h2>Distribuição <b>por rede</b></h2><div class="grid">
+<div class="card"><h3>Instagram</h3><p>Os 17 vídeos principais como Reels e os 13 curtos nos stories.</p></div>
+<div class="card"><h3>TikTok</h3><p>Os 30 vídeos.</p></div>
+<div class="card"><h3>YouTube Shorts</h3><p>22 vídeos. Os 8 que chamam para um carrossel ficam fora, porque o carrossel não existe lá.</p></div></div></div></section>
+
+<section id="base"><div class="wrap"><span class="eye">Preparação</span><h2>Antes do <b>dia 1</b></h2><div class="grid">
 <div class="card"><h3>Perfil</h3><ul><li>Nome: Luís Manoel · Terapeuta Naturopata.</li><li>Bio em 3 linhas: "Saúde intestinal em linguagem simples", "O que observar e quais cuidados ter", "Conteúdo educativo".</li><li>Um link só na bio.</li><li>Destaques: Comece aqui, Dúvidas, Bastidores, Cuidados.</li></ul></div>
 <div class="card"><h3>Números de partida</h3><ul><li>Tirar print dos Insights dos últimos 30 dias.</li><li>Anotar seguidores, alcance e visitas ao perfil.</li><li>Sem isso não dá para saber quanto cresceu.</li></ul></div>
-<div class="card"><h3>1º lote de gravação</h3><ul><li>Vídeos 1 a 13: Reels e stories das semanas 1 e 2.</li><li>Montar os carrosséis C1 e C2.</li><li>O Luís aprova os textos antes de gravar.</li></ul></div></div></div></section>
+<div class="card"><h3>1º lote de gravação</h3><ul><li>10 vídeos em um dia: do 1 ao 10.</li><li>Montar os carrosséis C1 e C2.</li><li>O Luís aprova os textos antes de gravar.</li></ul></div></div></div></section>
 
 <section id="dias30"><div class="wrap"><span class="eye">Calendário</span><h2>A estrutura dos <b>30 dias</b></h2>
 <p class="lead">Toque no conteúdo para abrir o roteiro ou as lâminas. Marque cada dia publicado.</p><p class="mu" id="prog" style="margin-top:8px"></p><div id="semanas"></div></div></section>
 
 <section id="produzir"><div class="wrap"><span class="eye">Produção em lote</span><h2>Como produzir, <b>em 5 passos</b></h2>
-<p class="lead">Dois lotes: até 06/12 os vídeos 1 a 13; em 19/12 os vídeos 15 a 29. Cerca de 2 horas cada. Os vídeos 14 e 30 são gravados no dia.</p>
+<p class="lead">3 lotes de gravação, 10 vídeos por dia: 1 a 10, 11 a 20 e 21 a 30. Cerca de 1h30 a 2 horas cada.</p>
 <div class="grid">
 <div class="card"><span class="num">1</span><h3>Preparar</h3><span class="tag">Marketing · 20 min</span><ul><li>Abrir os roteiros do lote e o Luís ler em voz alta uma vez.</li><li>Celular na vertical, lente limpa, apoiado na altura dos olhos.</li><li>Luz de janela de frente. Ambiente silencioso, consultório.</li></ul></div>
 <div class="card"><span class="num">2</span><h3>Gravar</h3><span class="tag">Luís · 10 min por vídeo</span><ul><li>Enquadrar do peito para cima, olhando para a lente.</li><li>Um bloco de fala por vez; errou, repete só o bloco.</li><li>Microfone de lapela ou celular a menos de 1 metro.</li><li>Deixar 2 segundos de silêncio no começo e no fim.</li></ul></div>
@@ -203,20 +208,20 @@ footer{padding:30px 0 50px;color:#a0877c;font-size:14px}
 
 <section id="mlabs"><div class="wrap"><span class="eye">Distribuição</span><h2>Publicação pela <b>mLabs</b></h2>
 <p class="lead">Um só lugar para agendar Instagram, TikTok e YouTube Shorts. Assinatura a fazer.</p><div class="grid">
-<div class="card"><h3>Assinar</h3><ul><li>Teste grátis de 7 dias, sem cartão.</li><li>R$ 29,90 por mês por marca: valor equivalente do plano anual (anúncio do site, consultado em 05/12/2026). Conferir o valor mensal e o total antes de pagar.</li><li>Caixa de entrada com automações é um adicional pago.</li></ul></div>
+<div class="card"><h3>Assinar</h3><ul><li>Teste grátis de 7 dias, sem cartão.</li><li>R$ 29,90 por mês por marca: valor equivalente do plano anual (anúncio do site). Conferir o valor mensal e o total antes de pagar.</li><li>Caixa de entrada com automações é um adicional pago.</li></ul></div>
 <div class="card"><h3>Conectar as contas</h3><ul><li>Instagram em conta profissional.</li><li>TikTok e canal do YouTube do Luís.</li><li>O Luís autoriza a conexão. Não enviar senha por mensagem.</li></ul></div>
 <div class="card"><h3>Testar nos 7 dias</h3><ul><li>Um Reels, um carrossel e um story agendados.</li><li>O TikTok publicou sozinho, no horário?</li><li>O vídeo saiu como Short (vertical, até 60 s)?</li><li>Story com enquete ou caixinha: se não der para agendar, publicar pelo celular.</li></ul></div>
-<div class="card"><h3>Rotina semanal</h3><ul><li>Sexta: editar e revisar os vídeos da semana seguinte.</li><li>Sábado: agendar tudo, com legenda para cada rede.</li><li>Segunda: conferir se saiu nas três redes.</li><li>Domingo: olhar os números. Comentários e directs continuam sendo respondidos todo dia.</li></ul></div>
+<div class="card"><h3>Rotina semanal</h3><ul><li>Dia 5 da semana: editar e revisar os vídeos da semana seguinte.</li><li>Dia 6: agendar tudo, com legenda para cada rede.</li><li>Dia 1: conferir se saiu nas três redes.</li><li>Dia 7: olhar os números. Comentários e directs continuam sendo respondidos todo dia.</li></ul></div>
 </div></div></section>
 
-<section id="crescer"><div class="wrap"><span class="eye">Todo domingo, 20 minutos</span><h2>O que medir para <b>crescer</b></h2>
+<section id="crescer"><div class="wrap"><span class="eye">Fim de cada semana, 20 minutos</span><h2>O que medir para <b>crescer</b></h2>
 <div class="card scroll" style="margin-top:18px"><table><tr><th>Número</th><th>O que mostra</th><th>Se estiver baixo</th></tr>
 <tr><td>Retenção nos 3 primeiros segundos</td><td>Se o gancho segura</td><td>Trocar a primeira frase e o título na tela</td></tr>
 <tr><td>Alcance de quem não segue</td><td>Se o Reels está saindo da bolha</td><td>Vídeo mais curto e tema mais comum</td></tr>
 <tr><td>Envios e salvamentos</td><td>Se o conteúdo é útil</td><td>Mais listas e passo a passo</td></tr>
 <tr><td>Visitas ao perfil que viram seguidor</td><td>Se o perfil convence</td><td>Rever bio, fixados e destaques</td></tr>
 <tr><td>Seguidores por post</td><td>O que repetir</td><td>Regravar os 3 melhores com outro gancho</td></tr></table></div>
-<p class="mu" style="margin-top:12px">A meta em número de seguidores sai depois do print de partida. No dia 05/01, comparar e definir a do mês seguinte.</p></div></section>
+<p class="mu" style="margin-top:12px">A meta em número de seguidores sai depois do print de partida. No dia 30, comparar e definir a do mês seguinte.</p></div></section>
 
 <section id="roteiros"><div class="wrap"><span class="eye">Biblioteca</span><h2>Todos os <b>roteiros de Reels</b></h2>
 <p class="lead">O final de cada vídeo já aparece no modo crescimento. Os marcados "guardar para a Live" ficam fora destes 30 dias. O status fica salvo neste aparelho.</p>
@@ -247,7 +252,7 @@ var modo='g';
 function versao(r){return modo==='g'&&r.g?r.g:r}
 function item(r){
  var v=versao(r),d=el('details');d.id='r-'+r.id.replace(/\s/g,'-');
- var s=el('summary');s.appendChild(el('span','tag',r.id));s.appendChild(el('b',null,r.titulo));s.appendChild(el('span','mu',r.tec));
+ var s=el('summary');s.appendChild(el('span','tag',DIA[r.id]||r.id));s.appendChild(el('b',null,r.titulo));s.appendChild(el('span','mu',r.tec));
  if(r.live)s.appendChild(el('span','st','guardar para a Live'));var st=el('span');s.appendChild(st);d.appendChild(s);
  var b=el('div','body');if(r.tema)b.appendChild(el('p','mu','Tema: '+r.tema));
  v.falas.forEach(function(f){var l=el('div','fala');l.appendChild(el('span',null,f[0]));l.appendChild(el('div',null,f[1]));b.appendChild(l)});
@@ -258,6 +263,7 @@ function item(r){
  function paint(){var v=store[r.id]||0;st.className='st s'+v;st.textContent=NOMES[v]}
  m.onclick=function(){store[r.id]=((store[r.id]||0)+1)%3;save();paint()};paint();
  return d}
+var DIA={};D.dias.forEach(function(x,n){DIA['Stories '+x[0]]='Vídeo curto · dia '+(n+1)});
 var tipo='',lista=$('lista');
 function render(){var q=$('q').value.toLowerCase(),t=$('tec').value;lista.textContent='';
  var f=D.r.filter(function(r){return(!tipo||r.tipo===tipo)&&(!t||r.tec===t)&&(!q||JSON.stringify(r).toLowerCase().indexOf(q)>-1)});
@@ -268,7 +274,7 @@ D.r.map(function(r){return r.tec}).filter(function(v,i,a){return a.indexOf(v)===
 $('q').oninput=render;$('tec').onchange=render;render();
 function abrir(id){tipo='';$('q').value='';$('tec').value='';[].forEach.call($('tipos').children,function(c,i){c.className=i?'':'on'});render();
  var d=$('r-'+id.replace(/\s/g,'-'));d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}
-function botao(id){var r=byId[id],b=el('button','rbtn',id+' · '+r.titulo);b.type='button';b.onclick=function(){abrir(id)};return b}
+function botao(id){var r=byId[id],b=el('button','rbtn',(DIA[id]||id)+' · '+r.titulo);b.type='button';b.onclick=function(){abrir(id)};return b}
 function modoSet(m){modo=m;$('mg').className=m==='g'?'on':'';$('ml').className=m==='l'?'on':'';render()}
 $('mg').onclick=function(){modoSet('g')};$('ml').onclick=function(){modoSet('l')};
 function abrirC(k){var d=$('c-'+k);d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}
@@ -278,7 +284,7 @@ D.semanas.forEach(function(w,i){var box=el('div');box.style.marginTop='30px';
  box.appendChild(el('span','tag',w[0]+' · '+w[1]));var h=el('h3',null,w[2]);h.style.marginTop='8px';box.appendChild(h);box.appendChild(el('p','mu',w[3]));
  var g=el('div','grid');g.style.gridTemplateColumns='repeat(auto-fill,minmax(240px,1fr))';
  D.dias.forEach(function(x,n){if(x[2]!==i+1)return;var c=el('div','card');c.style.padding='16px';
-  c.appendChild(el('span','tag'+(x[0]===hj?' hot':''),'Dia '+(n+1)+' · '+x[1]+' '+x[0]));var f=el('h4',null,x[3]);c.appendChild(f);
+  c.appendChild(el('span','tag'+'','Dia '+(n+1)));var f=el('h4',null,x[3]);c.appendChild(f);
   if(x[3]==='Reels')c.appendChild(botao(x[4]));
   else if(x[3]==='Carrossel'){var b=el('button','rbtn',D.carros[x[4]][0]);b.type='button';b.onclick=function(){abrirC(x[4])};c.appendChild(b)}
   if(x[3]!=='Reels'){c.appendChild(botao('Stories '+x[0]))}
@@ -286,7 +292,7 @@ D.semanas.forEach(function(w,i){var box=el('div');box.style.marginTop='30px';
   var l=el('label','acts'),k=el('input');k.type='checkbox';k.checked=!!store['d30'+x[0]];k.onchange=function(){store['d30'+x[0]]=k.checked;save();progresso()};l.appendChild(k);l.appendChild(el('span','mu','Publicado'));c.appendChild(l);g.appendChild(c)});
  box.appendChild(g);
  D.dias.forEach(function(x){if(x[2]!==i+1||x[3]!=='Carrossel')return;var car=D.carros[x[4]],d=el('details');d.id='c-'+x[4];
-  var sm=el('summary');sm.appendChild(el('span','tag','Carrossel '+x[0]));sm.appendChild(el('b',null,car[0]));d.appendChild(sm);
+  var sm=el('summary');sm.appendChild(el('span','tag','Carrossel · dia '+(D.dias.indexOf(x)+1)));sm.appendChild(el('b',null,car[0]));d.appendChild(sm);
   var bd=el('div','body');car[1].forEach(function(t,n){var l=el('div','fala');l.appendChild(el('span',null,'Lâmina '+(n+1)));l.appendChild(el('div',null,t));bd.appendChild(l)});
   var a=el('div','acts'),cp=el('button',null,'Copiar carrossel');cp.type='button';cp.onclick=function(){copiar(car[0]+'\n\n'+car[1].map(function(t,n){return 'Lâmina '+(n+1)+': '+t}).join('\n')+'\n\nLegenda: '+car[0]+'. Conteúdo educativo. Não substitui avaliação profissional.',cp)};a.appendChild(cp);bd.appendChild(a);d.appendChild(bd);box.appendChild(d)});
  $('semanas').appendChild(box)});
@@ -342,31 +348,29 @@ def documento_luis(por):
             titulo, f, tela = STORIES[data]
             tipo, legenda = 'Vídeo curto · até 30 s', ''
             falas = list(zip(TEMPOS, f))
-        quando = 'Gravar no próprio dia' if data in NO_DIA else ('Lote 1' if n <= 14 else 'Lote 2')
-        linhas.append('<tr><td>%d</td><td>%s %s</td><td>%s</td><td>%s</td><td>%s</td><td><span class="box"></span></td></tr>' % (n, dia, data, tipo.split(' ·')[0].replace('Vídeo ', '').capitalize(), e(titulo), ' · '.join(redes(fmt))))
+        quando = LOTE(n)
+        linhas.append('<tr><td>%d</td><td>%s</td><td>%s</td><td>%s</td><td><span class="box"></span></td></tr>' % (n, tipo.split(' ·')[0].replace('Vídeo ', '').capitalize(), e(titulo), ' · '.join(redes(fmt))))
         extra = 'Publica em: <b>%s</b><br>Texto na tela: <b>%s</b>' % (onde(fmt), e(tela))
-        if legenda:
-            extra += '<br>Legenda do post (equipe): %s' % e(legenda)
-        blocos.append('<div class="v"><div class="top"><span>Vídeo %d de 30 · %s, %s</span><span>%s · %s</span></div><h3>%s</h3>%s<div class="x">%s</div></div>' % (
-            n, DIAS_SEMANA[dia], data, tipo, quando, e(titulo),
+        if (n - 1) % 10 == 0:
+            blocos.append('<h2>%s · vídeos %d a %d</h2>' % (LOTE(n), n, n + 9))
+        blocos.append('<div class="v"><div class="top"><span>Dia %d de 30</span><span>%s · %s</span></div><h3>%s</h3>%s<div class="x">%s</div></div>' % (
+            n, tipo, quando, e(titulo),
             ''.join('<div class="f"><span>%s</span><div>%s</div></div>' % (e(t), e(fa)) for t, fa in falas), extra))
-    corpo = ('''<h1>Luís, seus 30 vídeos<br>de 07/12 a 05/01</h1>
-<p>Luís, o objetivo deste primeiro mês é <b>fazer o Instagram, o TikTok e o YouTube Shorts crescerem</b> com conteúdo útil, sem vender nada. O que precisamos de você é constância: um vídeo para cada dia, gravados em lote para não pesar na sua rotina.</p>
+    corpo = ('''<h1>Luís, seus<br>30 vídeos</h1>
+<p>Luís, o objetivo deste primeiro mês é <b>fazer o Instagram, o TikTok e o YouTube Shorts crescerem</b> com conteúdo útil, sem vender nada. O que precisamos de você é constância: um vídeo para cada dia. <b>A gravação será em 3 lotes, 10 vídeos por dia</b>, para não pesar na sua rotina.</p>
 <div class="acoes"><a class="btn" href="calendario.html">Ver o calendário</a> <button type="button" class="btn" onclick="window.print()">Gerar PDF</button> <a class="btn sec" href="roteiros-30-dias-luis.pdf" download>Baixar PDF pronto</a><p class="dica">Em "Gerar PDF", escolha o destino <b>Salvar como PDF</b> na janela de impressão.</p></div>
 <h2>Onde os vídeos vão aparecer</h2>
-<ul><li><b>Instagram:</b> os 17 vídeos principais como Reels e os 13 curtos nos stories.</li>
-<li><b>TikTok:</b> os 30 vídeos.</li>
-<li><b>YouTube Shorts:</b> 22 vídeos. Os 8 que chamam para um carrossel ficam fora, porque o carrossel não existe lá.</li>
-<li>Você grava <b>uma vez só</b> e a equipe publica. Por isso, não cite o nome de uma rede na fala: diga "segue o perfil" e "escreve nos comentários".</li>
-<li>Cada roteiro abaixo mostra em quais redes o vídeo sai.</li></ul>
+<p>No <b>Instagram</b>, no <b>TikTok</b> e no <b>YouTube Shorts</b>. Você grava uma vez só e a equipe publica. Por isso, não cite o nome de uma rede na fala: diga "segue o perfil" e "escreve nos comentários".</p>
 <h2>Para combinarmos antes de começar</h2>
 <ul><li>Se você quer aprovar cada vídeo editado antes de ele ser publicado.</li>
 <li>Quem responde os comentários e as mensagens no Instagram, no TikTok e no YouTube.</li>
 <li>Quais dessas contas já existem, quais precisam ser criadas e como a equipe terá acesso. Não envie senhas por mensagem.</li></ul>
 <h2>O que pedimos</h2>
-<ul><li><b>Lote 1, até domingo 06/12:</b> vídeos 1 a 13 (cerca de 2 horas). Se não der tudo, grave primeiro os vídeos 1 a 4.</li>
-<li><b>Lote 2, no sábado 19/12:</b> vídeos 15 a 29 (cerca de 2 horas).</li>
-<li><b>No próprio dia:</b> vídeo 14 (20/12) e vídeo 30 (05/01).</li>
+<ul><li><b>3 lotes de gravação, 10 vídeos por dia</b> (cerca de 1h30 a 2 horas cada).</li>
+<li><b>Lote 1:</b> vídeos 1 a 10.</li>
+<li><b>Lote 2:</b> vídeos 11 a 20.</li>
+<li><b>Lote 3:</b> vídeos 21 a 30.</li>
+<li>As datas de gravação e de publicação serão combinadas com a equipe.</li>
 <li>Enviar os arquivos originais para a equipe, com o número do vídeo no nome. A equipe edita, legenda e publica.</li></ul>
 <h2>Como gravar</h2>
 <ul><li>Celular na vertical, na altura dos olhos, enquadrando do peito para cima.</li>
@@ -381,7 +385,7 @@ def documento_luis(por):
 <li>Frases como "muita gente me conta" ou "no consultório" só ficam se forem verdade para você. Se não forem, ajuste.</li>
 <li>Aviso na tela em todos os vídeos: "Conteúdo educativo. Não substitui avaliação profissional."</li></ul>
 <h2 class="pb">Sua lista de controle</h2><p>IG = Instagram · TT = TikTok · YT = YouTube Shorts</p>
-<table><tr><th>Nº</th><th>Dia</th><th>Tipo</th><th>Vídeo</th><th>Redes</th><th>Feito</th></tr>''' + ''.join(linhas) + '''</table>
+<table><tr><th>Dia</th><th>Tipo</th><th>Vídeo</th><th>Redes</th><th>Feito</th></tr>''' + ''.join(linhas) + '''</table>
 <h2 class="pb">Os roteiros</h2>''' + ''.join(blocos))
     page = ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta name="robots" content="noindex,nofollow"><title>Luís Manoel · Roteiros dos 30 dias</title>'
@@ -414,7 +418,6 @@ def documento_luis(por):
 def calendario(por):
     dias = []
     for n, (data, dia, sem, fmt, ref, obs) in enumerate(DIAS, 1):
-        d, m = data.split('/')
         if fmt == R:
             x = por[ref]; v = x.get('g', x)
             titulo, tela = x['titulo'], x['titulo']
@@ -422,11 +425,10 @@ def calendario(por):
         else:
             titulo, f, tela = STORIES[data]
             falas = [list(p) for p in zip(TEMPOS, f)]
-        dias.append({'n': n, 'iso': '%s-%s-%s' % ('2027' if m == '01' else '2026', m, d), 'data': data, 'dia': DIAS_SEMANA[dia],
-                     'principal': fmt == R, 'titulo': titulo, 'tela': tela, 'falas': falas, 'redes': redes(fmt),
-                     'quando': 'Gravar no próprio dia' if data in NO_DIA else ('Lote 1' if n <= 14 else 'Lote 2'),
+        dias.append({'n': n, 'principal': fmt == R, 'titulo': titulo, 'tela': tela, 'falas': falas, 'redes': redes(fmt),
+                     'quando': LOTE(n),
                      'carrossel': CARROS[ref][0] if fmt == C else ''})
-    gravar = {'2026-12-06': 'Lote 1: vídeos 1 a 13', '2026-12-19': 'Lote 2: vídeos 15 a 29'}
+    gravar = {'1': 'Lote 1: vídeos 1 a 10', '11': 'Lote 2: vídeos 11 a 20', '21': 'Lote 3: vídeos 21 a 30'}
     js = json.dumps({'dias': dias, 'gravar': gravar}, ensure_ascii=False).replace('</', '<\\/')
     modelo = read(os.path.join(ROOT, 'marketing', 'explosion', 'calendario_modelo.html'))
     io.open(os.path.join(ROOT, 'live', 'calendario.html'), 'w', encoding='utf-8', newline='\n').write(modelo.replace('__DATA__', js))

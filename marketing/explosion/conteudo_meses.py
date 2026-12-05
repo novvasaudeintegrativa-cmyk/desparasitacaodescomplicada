@@ -9,7 +9,7 @@ FEEDS1 = {
               'Quero ouvir você. Qual dúvida você nunca teve coragem de perguntar?'),
     '20/12': ('Observar vem antes de concluir', 'Anote horário, alimentação, água e sono por alguns dias.',
               'Quem observa conversa melhor com o profissional. Salve este lembrete.'),
-    '27/12': ('Sem castigo depois da festa', 'Voltar à rotina com calma vale mais que radicalismo.',
+    '27/12': ('Saiu da rotina? Volte com calma', 'Voltar com calma vale mais que radicalismo.',
               'Hoje é dia de recomeçar com gentileza. Envie para quem precisa ouvir.'),
     '03/01': ('Um hábito pequeno de cada vez', 'O que é pequeno cabe na rotina e permanece.',
               'Qual hábito você escolhe para esta semana? Conta nos comentários.'),
@@ -51,7 +51,7 @@ CAR2 = {
 }
 
 SUN2 = {
-    '10/01': ('Observar é um ato de cuidado', 'Antes de qualquer dica, olhe para o seu dia.', ['Domingo é um bom dia para começar a observar.', 'Pega um papel e anota só o dia de hoje.', G]),
+    '10/01': ('Observar é um ato de cuidado', 'Antes de qualquer dica, olhe para o seu dia.', ['Hoje é um bom dia para começar a observar.', 'Pega um papel e anota só o dia de hoje.', G]),
     '17/01': ('Clareza antes de pressa', 'Organizar o que você já sabe evita a próxima confusão.', ['Quantas dicas você guardou e nunca conferiu?', 'Escolhe uma e confere os cuidados antes de qualquer coisa.', 'Me conta nos comentários qual foi.']),
     '24/01': ('Natural também tem contraindicação', 'Planta merece respeito.', ['Qual chá faz parte da sua rotina?', 'Escreve nos comentários, que eu falo dos cuidados de forma geral.', 'Para o seu caso, converse com quem acompanha você.']),
     '31/01': ('Dez minutos hoje', 'O pequeno que se repete é o que fica.', ['Separa dez minutos hoje só para você.', 'Anota o que deu certo na semana.', G]),
@@ -61,9 +61,9 @@ SUN2 = {
 L = 'O link na bio leva para a página do Desparasitação Descomplicada.'
 
 REELS3 = {
-    '06/02': ('Carnaval com atenção', ['Carnaval chegando: três lembretes.', 'Água por perto, atenção à procedência do que come e mãos limpas antes das refeições.', 'Se passar mal de verdade, procure atendimento. Aproveite com cuidado.'], 'Três lembretes para a folia.'),
+    '06/02': ('Comendo na rua', ['Vai comer na rua? Três lembretes.', 'Água por perto, atenção à procedência do que come e mãos limpas antes das refeições.', 'Se passar mal de verdade, procure atendimento.'], 'Três lembretes para fora de casa.'),
     '08/02': ('Por que organizei o método', ['Sabe por que eu organizei o Desparasitação Descomplicada?', 'Porque eu via gente com muita informação solta e pouca ordem, sem saber o que observar nem quando procurar ajuda.', 'Juntei as explicações em um treinamento online, em linguagem simples.'], 'Ordem no lugar de informação solta.'),
-    '09/02': ('Depois da folia, calma', ['Voltando da folia? Sem castigo.', 'Retome água, sono e refeições simples. Nada de radicalismo.', 'E se algum sinal de alerta aparecer, atendimento primeiro.'], 'Volte para a rotina com gentileza.'),
+    '09/02': ('Saiu da rotina? Calma', ['Saiu da rotina? Sem castigo.', 'Retome água, sono e refeições simples. Nada de radicalismo.', 'E se algum sinal de alerta aparecer, atendimento primeiro.'], 'Volte para a rotina com gentileza.'),
     '11/02': ('Para quem é e para quem não é', ['O método não é para todo mundo, e eu explico.', 'É para quem quer aprender com ordem e cuidado. Não é para quem busca promessa de cura ou quer substituir o médico.', 'Gestantes, quem amamenta, crianças e quem trata alguma condição precisam de avaliação antes.'], 'Honestidade antes da compra.'),
     '13/02': ('O que tem dentro, em um minuto', ['O que você recebe no Desparasitação Descomplicada?', 'Aulas explicativas, protocolo educativo de 30 dias, guia alimentar com lista de compras e guia de higiene e prevenção.', 'Também guia de utilização, orientações de cuidados posteriores e grupo para dúvidas do treinamento.'], 'Veja o que vem no método.'),
     '15/02': ('Um passeio pelas aulas', ['Quer saber como são as aulas?', 'São explicativas, em linguagem simples, para assistir no seu ritmo, pelo celular ou computador.', 'Você pode pausar, voltar e anotar as dúvidas para o grupo.'], 'Aprenda no seu ritmo.'),
@@ -93,7 +93,7 @@ CAR3 = {
 }
 
 SUN3 = {
-    '07/02': ('Aproveite com cuidado', 'Água, mãos limpas e atenção ao que come na rua.', ['Domingo de carnaval: já bebeu água hoje?', 'Cuida de você na folia.', 'Semana que vem eu apresento o método por dentro.']),
+    '07/02': ('Cuidado fora de casa', 'Água, mãos limpas e atenção ao que come na rua.', ['Já bebeu água hoje?', 'Fora de casa o cuidado vai junto.', 'Nos próximos dias eu apresento o método por dentro.']),
     '14/02': ('Aprender com ordem', 'Desparasitação Descomplicada: conteúdo educativo em um só lugar.', ['Essa semana você conheceu o método.', 'Qual dúvida ficou? Escreve nos comentários.', L]),
     '21/02': ('Sua dúvida tem resposta', 'Pergunte antes de decidir.', ['Abri espaço para perguntas sobre o treinamento.', 'Manda a sua nos comentários.', 'Dúvidas sobre a sua saúde, leve ao seu profissional.']),
     '28/02': ('Quando fizer sentido', 'Sem pressa e sem pressão.', ['Essa é a semana do convite.', 'Leia a página com calma antes de decidir.', L]),
