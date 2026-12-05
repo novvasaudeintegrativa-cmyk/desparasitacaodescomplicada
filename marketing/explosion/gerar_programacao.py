@@ -264,7 +264,7 @@ def roteiros_luis(dias, fase):
                 n, d['n'], 'Principal · até 50 s' if it['tipo'] == 'reels' else 'Curto · até 30 s', e(it['titulo']),
                 ''.join('<div class="f"><span>%s</span><div>%s</div></div>' % (t, e(x)) for t, x in it['falas']), redes))
     corpo = ('<h1>Luís, seus vídeos<br>do mês %d</h1><p>Fase: <b>%s</b>. Os vídeos vão para Instagram, TikTok e YouTube Shorts, conforme indicado em cada um. '
-             'São <b>3 lotes de gravação, 10 vídeos por dia</b>; as datas serão combinadas com a equipe. Grave direto na câmera do celular, na vertical (1080×1920). Pode falar com as suas palavras, sem prometer cura, resultado ou prazo. '
+             'São <b>3 lotes de gravação, 10 vídeos por dia</b>. Grave direto na câmera do celular, na vertical (1080×1920). Pode falar com as suas palavras, sem prometer cura, resultado ou prazo. '
              'Aviso na tela: "%s"</p><button class="btn" onclick="window.print()">Gerar PDF</button><p style="font-size:14px">Na janela de impressão, escolha <b>Salvar como PDF</b>.</p>%s'
              % (fase, FASES[fase], AVISO, ''.join(blocos)))
     pagina = ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">'

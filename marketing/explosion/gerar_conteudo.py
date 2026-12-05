@@ -370,7 +370,6 @@ def documento_luis(por):
 <li><b>Lote 1:</b> vídeos 1 a 10.</li>
 <li><b>Lote 2:</b> vídeos 11 a 20.</li>
 <li><b>Lote 3:</b> vídeos 21 a 30.</li>
-<li>As datas de gravação e de publicação serão combinadas com a equipe.</li>
 <li>Enviar os arquivos originais para a equipe, com o número do vídeo no nome. A equipe edita, legenda e publica.</li></ul>
 <h2>Como gravar</h2>
 <ul><li>Celular na vertical, na altura dos olhos, enquadrando do peito para cima.</li>
