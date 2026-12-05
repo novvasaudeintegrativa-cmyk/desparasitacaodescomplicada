@@ -172,7 +172,7 @@ summary b{flex:1;min-width:180px}
 footer{padding:30px 0 50px;color:#a0877c;font-size:14px}
 @media(max-width:600px){.fala{grid-template-columns:1fr;gap:2px}.grid{grid-template-columns:1fr}}
 </style></head><body>
-<nav><div class="wrap"><a href="#dias30">30 dias</a><a href="#base">Antes de começar</a><a href="#produzir">Como produzir</a><a href="#crescer">Crescimento</a><a href="#roteiros">Roteiros</a><a href="#cortes">Cortes da VSL</a><a href="/live/plano#instagram">Plano completo</a></div></nav>
+<nav><div class="wrap"><a href="#dias30">30 dias</a><a href="#base">Antes de começar</a><a href="#produzir">Como produzir</a><a href="#mlabs">mLabs</a><a href="#crescer">Crescimento</a><a href="#roteiros">Roteiros</a><a href="#cortes">Cortes da VSL</a><a href="/live/plano#instagram">Plano completo</a></div></nav>
 <header><div class="wrap"><span class="eye">Central de conteúdo · @terapeutaluismanoel</span>
 <h1>30 dias para <b>crescer o Instagram</b></h1>
 <p class="lead">De 07/12 a 05/01. O objetivo agora é ganhar seguidores com conteúdo útil. Sem venda e sem convite para a Live neste período. O mesmo vídeo vertical vai para TikTok e Shorts.</p>
@@ -198,7 +198,15 @@ footer{padding:30px 0 50px;color:#a0877c;font-size:14px}
 <div class="card"><span class="num">2</span><h3>Gravar</h3><span class="tag">Luís · 10 min por vídeo</span><ul><li>Enquadrar do peito para cima, olhando para a lente.</li><li>Um bloco de fala por vez; errou, repete só o bloco.</li><li>Microfone de lapela ou celular a menos de 1 metro.</li><li>Deixar 2 segundos de silêncio no começo e no fim.</li></ul></div>
 <div class="card"><span class="num">3</span><h3>Editar</h3><span class="tag">Edição · 20 min por vídeo</span><ul><li>CapCut, 1080×1920, cortar pausas.</li><li>Legenda automática, corrigida à mão.</li><li>Título na tela nos 3 primeiros segundos.</li><li>Fixo: "Conteúdo educativo. Não substitui avaliação profissional."</li></ul></div>
 <div class="card"><span class="num">4</span><h3>Revisar</h3><span class="tag">Marketing e Luís</span><ul><li>Sem promessa de cura, resultado ou prazo.</li><li>Nada dizendo que a pessoa "tem" uma condição, sem nome de doença.</li><li>Um convite só no final: seguir, salvar, enviar ou comentar.</li><li>Casos do consultório só com autorização.</li></ul></div>
-<div class="card"><span class="num">5</span><h3>Publicar</h3><span class="tag">Marketing · 15 min por dia</span><ul><li>Instagram, TikTok e Shorts, com a legenda do roteiro. Sem marca d'água de outro app. No TikTok, o carrossel vai no modo foto.</li><li>Sugestão de horário: entre 18h e 20h; ajustar pelos Insights.</li><li>Responder comentários e directs no mesmo dia.</li><li>Anotar envios, salvamentos e seguidores que o post trouxe.</li></ul></div>
+<div class="card"><span class="num">5</span><h3>Publicar</h3><span class="tag">Marketing · 15 min por dia</span><ul><li>Agendar pela mLabs para Instagram, TikTok e Shorts, com a legenda do roteiro. Sem marca d'água de outro app. No TikTok, o carrossel vai no modo foto.</li><li>Sugestão de horário: entre 18h e 20h; ajustar pelos Insights.</li><li>Responder comentários e directs no mesmo dia.</li><li>Anotar envios, salvamentos e seguidores que o post trouxe.</li></ul></div>
+</div></div></section>
+
+<section id="mlabs"><div class="wrap"><span class="eye">Distribuição</span><h2>Publicação pela <b>mLabs</b></h2>
+<p class="lead">Um só lugar para agendar Instagram, TikTok e YouTube Shorts. Assinatura a fazer.</p><div class="grid">
+<div class="card"><h3>Assinar</h3><ul><li>Teste grátis de 7 dias, sem cartão.</li><li>R$ 29,90 por mês por marca: valor equivalente do plano anual (anúncio do site, consultado em 05/12/2026). Conferir o valor mensal e o total antes de pagar.</li><li>Caixa de entrada com automações é um adicional pago.</li></ul></div>
+<div class="card"><h3>Conectar as contas</h3><ul><li>Instagram em conta profissional.</li><li>TikTok e canal do YouTube do Luís.</li><li>O Luís autoriza a conexão. Não enviar senha por mensagem.</li></ul></div>
+<div class="card"><h3>Testar nos 7 dias</h3><ul><li>Um Reels, um carrossel e um story agendados.</li><li>O TikTok publicou sozinho, no horário?</li><li>O vídeo saiu como Short (vertical, até 60 s)?</li><li>Story com enquete ou caixinha: se não der para agendar, publicar pelo celular.</li></ul></div>
+<div class="card"><h3>Rotina semanal</h3><ul><li>Sexta: editar e revisar os vídeos da semana seguinte.</li><li>Sábado: agendar tudo, com legenda para cada rede.</li><li>Segunda: conferir se saiu nas três redes.</li><li>Domingo: olhar os números. Comentários e directs continuam sendo respondidos todo dia.</li></ul></div>
 </div></div></section>
 
 <section id="crescer"><div class="wrap"><span class="eye">Todo domingo, 20 minutos</span><h2>O que medir para <b>crescer</b></h2>
@@ -338,7 +346,8 @@ def documento_luis(por):
 <ul><li><b>Instagram:</b> Reels e stories.</li>
 <li><b>TikTok:</b> os mesmos vídeos serão distribuídos lá também.</li>
 <li><b>YouTube Shorts:</b> os mesmos vídeos.</li>
-<li>Você grava <b>uma vez só</b>; a equipe publica em cada rede.</li>
+<li>Você grava <b>uma vez só</b>; a equipe agenda em cada rede pela <b>mLabs</b>, uma ferramenta de publicação.</li>
+<li>Vamos pedir que você autorize a conexão das suas contas na mLabs. Não envie senhas por mensagem.</li>
 <li>Por isso, não cite o nome de uma rede na fala. Diga "segue o perfil" e "escreve nos comentários".</li></ul>
 <h2>O que pedimos</h2>
 <ul><li><b>Lote 1, até domingo 06/12:</b> vídeos 1 a 13 (cerca de 2 horas). Se não der tudo, grave primeiro os vídeos 1 a 4.</li>
