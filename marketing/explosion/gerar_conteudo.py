@@ -2,7 +2,7 @@
 """Gera live/conteudo.html (central de conteudo) a partir dos roteiros .md.
 Uso, na raiz do projeto:  python marketing/explosion/gerar_conteudo.py
 Para mudar um roteiro, edite o .md e rode de novo."""
-import io, os, re, glob, json, html, subprocess, pathlib
+import io, os, re, glob, json, html, subprocess, pathlib, shutil, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REELS = os.path.join(ROOT, 'marketing', 'Instagram', 'Reels', 'Roteiros Videos')
@@ -343,17 +343,27 @@ def documento_luis(por):
 <p>Luís, o objetivo deste primeiro mês é <b>fazer o Instagram e o TikTok crescerem</b> com conteúdo útil, sem vender nada. O que precisamos de você é constância: um vídeo para cada dia, gravados em lote para não pesar na sua rotina.</p>
 <div class="acoes"><button type="button" class="btn" onclick="window.print()">Gerar PDF</button> <a class="btn sec" href="roteiros-30-dias-luis.pdf" download>Baixar PDF pronto</a><p class="dica">Em "Gerar PDF", escolha o destino <b>Salvar como PDF</b> na janela de impressão.</p></div>
 <h2>Onde os vídeos vão aparecer</h2>
-<ul><li><b>Instagram:</b> Reels e stories.</li>
-<li><b>TikTok:</b> os mesmos vídeos serão distribuídos lá também.</li>
-<li><b>YouTube Shorts:</b> os mesmos vídeos.</li>
-<li>Você grava <b>uma vez só</b>; a equipe agenda em cada rede pela <b>mLabs</b>, uma ferramenta de publicação.</li>
-<li>Vamos pedir que você autorize a conexão das suas contas na mLabs. Não envie senhas por mensagem.</li>
-<li>Por isso, não cite o nome de uma rede na fala. Diga "segue o perfil" e "escreve nos comentários".</li></ul>
+<ul><li><b>Instagram:</b> os Reels e os vídeos curtos de stories.</li>
+<li><b>TikTok:</b> seus vídeos também serão distribuídos lá.</li>
+<li><b>YouTube Shorts:</b> os mesmos vídeos verticais.</li>
+<li>Você grava <b>uma vez só</b>. Por isso, não cite o nome de uma rede na fala: diga "segue o perfil" e "escreve nos comentários".</li></ul>
+<h2>Como vamos publicar: mLabs</h2>
+<p>A <b>mLabs</b> é uma ferramenta paga de agendamento de redes sociais. A equipe carrega o vídeo e a legenda, escolhe o dia e a hora, e a publicação sai nas redes conectadas.</p>
+<ul><li><b>Situação em 05/12:</b> a assinatura ainda vai ser feita. Há teste grátis de 7 dias.</li>
+<li><b>Custo anunciado:</b> R$ 29,90 por mês por marca, valor equivalente do plano anual. O valor final será conferido antes de assinar.</li>
+<li><b>O que precisamos de você:</b> autorizar a conexão do seu Instagram (conta profissional), TikTok e YouTube. <b>Não envie senhas por mensagem.</b></li>
+<li><b>O que a ferramenta passa a poder fazer:</b> publicar nas suas contas e ler os números delas. Você pode retirar essa autorização quando quiser, nas configurações de cada rede.</li>
+<li><b>Ainda vamos testar:</b> se a publicação sai sozinha em cada rede. O que não sair será publicado manualmente.</li></ul>
+<h2>Para combinarmos antes de começar</h2>
+<ul><li>Quem paga a assinatura da mLabs.</li>
+<li>Se você quer aprovar cada vídeo editado antes de ele ser agendado.</li>
+<li>Quem responde os comentários e as mensagens no Instagram, no TikTok e no YouTube.</li>
+<li>Quais dessas contas já existem e quais precisam ser criadas.</li></ul>
 <h2>O que pedimos</h2>
 <ul><li><b>Lote 1, até domingo 06/12:</b> vídeos 1 a 13 (cerca de 2 horas). Se não der tudo, grave primeiro os vídeos 1 a 4.</li>
 <li><b>Lote 2, no sábado 19/12:</b> vídeos 15 a 29 (cerca de 2 horas).</li>
 <li><b>No próprio dia:</b> vídeo 14 (20/12) e vídeo 30 (05/01).</li>
-<li>Enviar os arquivos originais para a equipe, com o número do vídeo no nome. A equipe edita, legenda e publica.</li></ul>
+<li>Enviar os arquivos originais para a equipe, com o número do vídeo no nome. A equipe edita, legenda e agenda a publicação.</li></ul>
 <h2>Como gravar</h2>
 <ul><li>Celular na vertical, na altura dos olhos, enquadrando do peito para cima.</li>
 <li>Grave direto na câmera do celular, não dentro do aplicativo, para o arquivo sair sem marca d'água.</li>
@@ -377,8 +387,18 @@ def documento_luis(por):
     chrome = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
     if os.path.exists(chrome):
         pdf = os.path.join(ROOT, 'live', 'roteiros-30-dias-luis.pdf')
-        subprocess.run([chrome, '--headless', '--disable-gpu', '--no-pdf-header-footer', '--virtual-time-budget=8000',
-                        '--print-to-pdf=' + pdf, pathlib.Path(ROOT, 'live', 'roteiros-luis.html').as_uri()], check=True, capture_output=True)
+        # o Chrome sai com codigo 0 mesmo sem conseguir gravar: gerar num arquivo novo e conferir
+        with tempfile.TemporaryDirectory() as tmp:
+            novo = os.path.join(tmp, 'doc.pdf')
+            res = subprocess.run([chrome, '--headless', '--disable-gpu', '--no-pdf-header-footer', '--virtual-time-budget=8000',
+                                  '--user-data-dir=' + os.path.join(tmp, 'perfil'), '--print-to-pdf=' + novo,
+                                  pathlib.Path(ROOT, 'live', 'roteiros-luis.html').as_uri()], capture_output=True, timeout=120)
+            if not os.path.exists(novo):
+                raise SystemExit('PDF NAO gerado: ' + res.stderr.decode('utf-8', 'replace')[-500:])
+            try:
+                shutil.copyfile(novo, pdf)
+            except OSError as erro:
+                raise SystemExit('PDF NAO atualizado (feche o arquivo e rode de novo): %s' % erro)
         print('pdf', os.path.getsize(pdf) // 1024, 'KB')
     else:
         print('Chrome nao encontrado: PDF nao atualizado')
