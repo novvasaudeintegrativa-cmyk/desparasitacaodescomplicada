@@ -113,9 +113,26 @@ def meses23():
 
 
 # ------------------------------------------------------------------ artes
-CORES = {1: ('#f08a62', '#e0603a', '#c4441b', '#e6f7b8', '#6a2306'),
-         2: ('#9c80e0', '#7558c4', '#4f3794', '#ffe3a3', '#3d2a75'),
-         3: ('#3fb3a1', '#218577', '#115149', '#ffe1c9', '#0f4a42')}
+# as artes alternam entre laranja e verde pastel: (3 tons do fundo, destaque, texto sobre o destaque)
+CORES = {'laranja': ('#f08a62', '#e0603a', '#c4441b', '#e6f7b8', '#6a2306'),
+         'verde': ('#e2f3e3', '#cfe9d4', '#bfe0c8', '#2f7d57', '#ffffff')}
+
+
+def temas(dias):
+    """alterna a cor a cada peca do feed (Reels, carrossel, feed); o video curto segue a peca do mesmo dia"""
+    n = 0
+    for d in dias:
+        for it in d['itens']:
+            if it['tipo'] != 'curto':
+                it['tema'] = ('laranja', 'verde')[n % 2]
+                n += 1
+        for k, it in enumerate(d['itens']):
+            if it['tipo'] == 'curto':
+                it['tema'] = next((x['tema'] for x in d['itens'] if 'tema' in x and x['tipo'] != 'curto'), None)
+                if not it['tema']:
+                    it['tema'] = ('laranja', 'verde')[n % 2]
+                    n += 1
+
 
 CSS = '''*{box-sizing:border-box;margin:0;padding:0}
 body{width:1080px;font-family:"Outfit",system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -132,16 +149,19 @@ body{width:1080px;font-family:"Outfit",system-ui,Arial,sans-serif;-webkit-font-s
 .card{background:rgba(255,255,255,.14);border-radius:40px;padding:62px 54px}
 .go{align-self:flex-start;background:var(--a);color:var(--k);font-weight:700;font-size:36px;border-radius:99px;padding:20px 40px}
 .foot{border-top:2px solid rgba(255,255,255,.22);padding-top:24px;display:flex;flex-direction:column;gap:8px}
-.who{font-weight:600;font-size:32px}.who span{font-weight:300;margin-left:8px}.aviso{font-weight:300;font-size:24px;opacity:.9}'''
+.who{font-weight:600;font-size:32px}.who span{font-weight:300;margin-left:8px}.aviso{font-weight:300;font-size:24px;opacity:.9}
+.art.verde{color:#17432f}.verde .ring{border-color:rgba(47,125,87,.22)}
+.verde .dot{background:#2f7d57}.verde .kick{color:#2f7d57}
+.verde .card{background:rgba(255,255,255,.62)}.verde .foot{border-top-color:rgba(23,67,47,.22)}'''
 
 
-def peca(fase, h, topo, num, corpo):
-    a, b, c, ac, esc = CORES[fase]
-    return ('<div class="art%s" style="height:%dpx;--a:%s;--k:%s;background:radial-gradient(900px 700px at 100%% 0,rgba(255,255,255,.28),transparent 60%%),linear-gradient(165deg,%s,%s 55%%,%s)">'
+def peca(tema, h, topo, num, corpo):
+    a, b, c, ac, esc = CORES[tema]
+    return ('<div class="art %s%s" style="height:%dpx;--a:%s;--k:%s;background:radial-gradient(900px 700px at 100%% 0,rgba(255,255,255,.28),transparent 60%%),linear-gradient(165deg,%s,%s 55%%,%s)">'
             '<div class="ring" style="width:820px;height:820px;right:-300px;top:-260px"></div><div class="ring" style="width:520px;height:520px;left:-220px;bottom:120px"></div>'
             '<div class="wrap"><div class="top"><span class="dot"></span>%s<span class="num">%s</span></div><div class="mid">%s</div>'
             '<div class="foot"><div class="who">Luís Manoel<span>Terapeuta naturopata integrativo</span></div><div class="aviso">%s</div></div></div></div>'
-            % (' tall' if h > 1500 else '', h, ac, esc, a, b, c, topo, num, corpo, AVISO))
+            % (tema, ' tall' if h > 1500 else '', h, ac, esc, a, b, c, topo, num, corpo, AVISO))
 
 
 def tit(t, base):
@@ -157,27 +177,35 @@ CAPAS_FOTO = {
 }
 
 
-def capa_foto(n):
+FOTO_TEMA = {
+    'laranja': dict(texto='#fff', destaque='#ffe08a', pill_bg='#fff', pill='#c4441b', linha='rgba(255,255,255,.35)', sombra='0 4px 24px rgba(0,0,0,.35)',
+                    veu='rgba(40,18,8,.45) 0,rgba(40,18,8,0) 22%,rgba(40,18,8,0) 46%,rgba(150,48,16,.82) 66%,rgba(120,36,10,.97) 80%,#6a1f07 100%'),
+    'verde': dict(texto='#17432f', destaque='#2f7d57', pill_bg='#2f7d57', pill='#fff', linha='rgba(23,67,47,.25)', sombra='0 0 22px rgba(240,250,240,.9)',
+                  veu='rgba(232,246,233,.45) 0,rgba(232,246,233,0) 22%,rgba(207,233,212,0) 46%,rgba(207,233,212,.9) 66%,rgba(207,233,212,.98) 80%,#bfe0c8 100%'),
+}
+
+
+def capa_foto(n, tema):
     arquivo, pos, antes, destaque = CAPAS_FOTO[n]
     foto = os.path.join(ROOT, 'imgs', 'luis-manoel', arquivo)
     assert os.path.exists(foto), foto
+    v = dict(FOTO_TEMA[tema], foto=pathlib.Path(foto).as_uri(), pos=pos, antes=html.escape(antes), realce=html.escape(destaque), aviso=AVISO)
     # texto dentro da area central 1080x1440, que e o recorte mostrado na grade do perfil
-    return ('<div class="art" style="height:1920px;background:#1c0f09">'
-            '<div style="position:absolute;inset:0;background:url(%s) %s/cover no-repeat"></div>'
-            '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,18,8,.45) 0,rgba(40,18,8,0) 22%%,rgba(40,18,8,0) 46%%,rgba(150,48,16,.82) 66%%,rgba(120,36,10,.97) 80%%,#6a1f07 100%%)"></div>'
-            '<div style="position:absolute;top:280px;left:80px;display:inline-flex;align-items:center;gap:14px;background:#fff;color:#c4441b;border-radius:99px;padding:16px 30px;font-weight:700;font-size:30px"><span style="width:15px;height:15px;border-radius:50%%;background:#e0603a"></span>Saúde intestinal</div>'
+    return ('<div class="art" style="height:1920px;background:#1c0f09;color:{texto}">'
+            '<div style="position:absolute;inset:0;background:url({foto}) {pos}/cover no-repeat"></div>'
+            '<div style="position:absolute;inset:0;background:linear-gradient(180deg,{veu})"></div>'
+            '<div style="position:absolute;top:280px;left:80px;display:inline-flex;align-items:center;gap:14px;background:{pill_bg};color:{pill};border-radius:99px;padding:16px 30px;font-weight:700;font-size:30px"><span style="width:15px;height:15px;border-radius:50%;background:currentColor"></span>Saúde intestinal</div>'
             '<div style="position:absolute;left:80px;right:80px;bottom:270px;display:flex;flex-direction:column;gap:28px">'
-            '<div style="font-weight:700;font-size:112px;line-height:1.04;letter-spacing:-.025em;text-shadow:0 4px 24px rgba(0,0,0,.35)">%s<br><span style="color:#ffe08a">%s</span></div>'
-            '<div style="border-top:3px solid rgba(255,255,255,.35);padding-top:24px"><div style="font-weight:700;font-size:40px">Luís Manoel</div>'
-            '<div style="font-weight:300;font-size:30px">Terapeuta naturopata integrativo</div>'
-            '<div style="font-weight:300;font-size:23px;opacity:.85;margin-top:8px">%s</div></div></div></div>'
-            % (pathlib.Path(foto).as_uri(), pos, html.escape(antes), html.escape(destaque), AVISO))
+            '<div style="font-weight:700;font-size:112px;line-height:1.04;letter-spacing:-.025em;text-shadow:{sombra}">{antes}<br><span style="color:{destaque}">{realce}</span></div>'
+            '<div style="border-top:3px solid {linha};padding-top:24px"><div style="font-weight:700;font-size:40px">Luís Manoel</div>'
+            '<div style="font-weight:400;font-size:30px">Terapeuta naturopata integrativo</div>'
+            '<div style="font-weight:400;font-size:23px;margin-top:8px">{aviso}</div></div></div></div>').format(**v)
 
 
 def artes_do_dia(d):
     """preenche item['artes'] e devolve a lista (caminho, altura, html)"""
     out = []
-    mes, iso, fase = 'mes-%d' % d['fase'], 'dia-%03d' % d['n'], d['fase']
+    mes, iso = 'mes-%d' % d['fase'], 'dia-%03d' % d['n']
     for it in d['itens']:
         e = lambda t: html.escape(t, quote=False)
         if it['tipo'] == 'carrossel':
@@ -192,19 +220,19 @@ def artes_do_dia(d):
                     corpo = '<div class="kick">%s</div><div class="card">%s</div>' % (e(it['titulo']), tit(texto, 90))
                 nome = '%s/%s_carrossel_%02d.jpg' % (mes, iso, i)
                 it['artes'].append(nome)
-                out.append((nome, 1440, peca(fase, 1440, 'Saúde intestinal', '%d/%d' % (i, total), corpo)))
+                out.append((nome, 1440, peca(it['tema'], 1440, 'Saúde intestinal', '%d/%d' % (i, total), corpo)))
         elif it['tipo'] == 'feed':
             nome = '%s/%s_feed.jpg' % (mes, iso)
             it['artes'] = [nome]
-            out.append((nome, 1440, peca(fase, 1440, 'Saúde intestinal', '', '%s<div class="sub">%s</div>' % (tit(it['titulo'], 112), e(it['apoio'])))))
+            out.append((nome, 1440, peca(it['tema'], 1440, 'Saúde intestinal', '', '%s<div class="sub">%s</div>' % (tit(it['titulo'], 112), e(it['apoio'])))))
         else:
             nome = '%s/%s_capa_%s.jpg' % (mes, iso, it['tipo'])
             it['artes'] = [nome]
             limpo = it['titulo'].replace('Chamada: ', '')
             if it['tipo'] == 'reels' and d['n'] in CAPAS_FOTO:
-                out.append((nome, 1920, capa_foto(d['n'])))
+                out.append((nome, 1920, capa_foto(d['n'], it['tema'])))
                 continue
-            out.append((nome, 1920, peca(fase, 1920, 'Saúde intestinal', '', '<div class="kick">%s</div>%s' % ('Assista' if it['tipo'] == 'reels' else 'Hoje', tit(limpo, 124)))))
+            out.append((nome, 1920, peca(it['tema'], 1920, 'Saúde intestinal', '', '<div class="kick">%s</div>%s' % ('Assista' if it['tipo'] == 'reels' else 'Hoje', tit(limpo, 124)))))
     return out
 
 
@@ -300,6 +328,7 @@ def main():
                 cont[d['fase']] = cont.get(d['fase'], 0) + 1
                 it['lote'] = (cont[d['fase']] - 1) // 10 + 1
     assert all(v == 30 for v in cont.values()), cont
+    temas(dias)
     pecas = [p for d in dias for p in artes_do_dia(d)]
     conta = {}
     for d in dias:
