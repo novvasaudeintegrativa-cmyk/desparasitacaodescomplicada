@@ -9,7 +9,7 @@
 
 ## 0. Explicação do que eu faço
 
-**Sou terapeuta naturopata integrativo e trabalho com educação em saúde intestinal e desparasitação**, com cerca de 20 anos de prática clínica. Explico, em linguagem simples e com segurança, como cuidar do intestino e quando procurar um profissional. Meu trabalho vai do conteúdo gratuito no Instagram até a **Imersão Desparasitação** (R$ 47), o **Método Desparasitação Descomplicada** (curso) e a mentoria **Ressurgir** (por aplicação).
+**Sou terapeuta naturopata integrativo e trabalho com educação em saúde intestinal e desparasitação**, com cerca de 20 anos de prática clínica. Explico, em linguagem simples e com segurança, como cuidar do intestino e quando procurar um profissional. Meu trabalho vai do conteúdo gratuito no Instagram até a **Live Desparasitação** (R$ 47), o **Método Desparasitação Descomplicada** (curso) e a mentoria **Ressurgir** (por aplicação).
 
 *(Confirmar com o Luís: "20 anos" e a forma como ele se apresenta.)*
 
@@ -124,9 +124,9 @@
 **Tema escolhido (1 dos 60): a DOR nº 5**
 > *"Já tentei uma receita, depois outra, e fiquei com mais dúvida do que antes."*
 
-**Por que esse tema:** é a dor que mais conecta com a Imersão. A pessoa não precisa de mais uma receita, e sim de **ordem**. Isso permite convidar sem prometer resultado.
+**Por que esse tema:** é a dor que mais conecta com a Live. A pessoa não precisa de mais uma receita, e sim de **ordem**. Isso permite convidar sem prometer resultado.
 
-**Convite usado nos 10 roteiros:** *"Imersão Desparasitação, ao vivo no Zoom, dia 10 de dezembro, às 20h. Link na bio. Você já recebe o guia e os bônus na hora da inscrição."*
+**Convite usado nos 10 roteiros:** *"Live Desparasitação, ao vivo no Zoom, dia 10 de dezembro, às 20h. Link na bio. Você já recebe o guia e os bônus na hora da inscrição."*
 
 **Aviso legal (falado ao final ou em texto na tela):** *"Conteúdo educativo. Não substitui avaliação profissional."*
 
@@ -142,9 +142,9 @@
 | 0–5s | **Atenção** | "Você já tentou uma receita, depois outra, e ficou com mais dúvida do que antes?" | Luís olhando para a câmera. Texto: *Mais uma receita?* |
 | 5–20s | **Interesse** | "Isso é mais comum do que parece. Cada vídeo indica uma coisa, cada grupo recomenda outra, e ninguém explica a ordem nem os cuidados." | Cortes rápidos de telas e papéis. |
 | 20–38s | **Desejo** | "E se você entendesse, em linguagem simples, por onde começar, o que observar e quando procurar um profissional? Sem pressa, sem julgamento, com segurança." | Luís sorrindo, mão aberta. Texto: *Ordem, não força de vontade.* |
-| 38–50s | **Ação** | "Dia 10 de dezembro, às 20h, faço uma Imersão ao vivo no Zoom. Link na bio. Conteúdo educativo, não substitui avaliação profissional." | Selo da Imersão + data. |
+| 38–50s | **Ação** | "Dia 10 de dezembro, às 20h, faço uma Live ao vivo no Zoom. Link na bio. Conteúdo educativo, não substitui avaliação profissional." | Selo da Live + data. |
 
-**Legenda:** *Não é falta de esforço. É falta de ordem. Imersão Desparasitação, 10/12 às 20h, ao vivo no Zoom. Link na bio.*
+**Legenda:** *Não é falta de esforço. É falta de ordem. Live Desparasitação, 10/12 às 20h, ao vivo no Zoom. Link na bio.*
 
 ---
 
@@ -156,7 +156,7 @@
 | 0–8s | **Identificação** | "Se você já se pegou pesquisando de madrugada, salvando receita e sem saber em qual acreditar, esse vídeo é pra você." | Luís de frente. Texto: *Se é você, fica.* |
 | 8–28s | **História** | "Outro dia atendi uma mulher que cuidava de todo mundo e deixava a própria saúde por último. Ela tinha guardado dezenas de receitas e chegou sem saber por onde começar." | Foto simples do consultório, sem identificar ninguém. |
 | 28–44s | **Conteúdo** | "O que eu mostrei foi uma ordem: entender, observar os sinais, conhecer os cuidados e só então decidir os próximos passos, sempre com o profissional certo." | Texto em 3 tópicos: *Entender · Observar · Cuidar.* |
-| 44–50s | Convite | "Mostro isso ao vivo dia 10/12, às 20h. Link na bio. Conteúdo educativo." | Selo da Imersão. |
+| 44–50s | Convite | "Mostro isso ao vivo dia 10/12, às 20h. Link na bio. Conteúdo educativo." | Selo da Live. |
 
 **Legenda:** *Cuidar de todo mundo e deixar você por último? Vamos mudar essa ordem. Link na bio.*
 
@@ -171,10 +171,10 @@
 |---|---|---|---|
 | 0–4s | **Gancho** | "A pior coisa que a internet fez pela sua saúde foi te dar mais receitas." | Texto grande: *Mais receitas = mais dúvida.* |
 | 4–24s | **História** | "Em vinte anos de consultório, vi muita gente tentar tudo de uma vez: chá, suplemento, receita de grupo. No fim, não sabiam o que fez efeito, o que atrapalhou e o que podia fazer mal." | Luís sentado. Cortes de produtos misturados. |
-| 24–42s | **Oferta** | "Por isso criei uma Imersão ao vivo. Eu explico a ordem das coisas, os cuidados e quem precisa de avaliação antes. E você já recebe um guia, um checklist e um mapa dos sinais na inscrição." | Mockups dos e-books. |
+| 24–42s | **Oferta** | "Por isso criei uma Live ao vivo. Eu explico a ordem das coisas, os cuidados e quem precisa de avaliação antes. E você já recebe um guia, um checklist e um mapa dos sinais na inscrição." | Mockups dos e-books. |
 | 42–50s | Chamada | "Dia 10/12, às 20h, no Zoom. Link na bio. Conteúdo educativo, não substitui avaliação profissional." | Selo + botão. |
 
-**Legenda:** *Menos receita, mais ordem. Imersão Desparasitação. Link na bio.*
+**Legenda:** *Menos receita, mais ordem. Live Desparasitação. Link na bio.*
 
 ---
 
@@ -187,9 +187,9 @@
 | 5–17s | **Passo 1** | "Passo um: pergunte quem está falando. Tem formação, identidade clara e avisa quando procurar um profissional?" | Número 1 na tela. |
 | 17–30s | **Passo 2** | "Passo dois: veja se há contraindicações. Gestante, criança e quem usa remédio contínuo precisam de avaliação antes." | Número 2. |
 | 30–42s | **Passo 3** | "Passo três: desconfie de promessa. Natural não significa livre de risco, e ninguém promete resultado em saúde." | Número 3. |
-| 42–50s | Convite | "Eu explico isso melhor na Imersão ao vivo, dia 10/12, às 20h. Link na bio. Conteúdo educativo." | Selo da Imersão. |
+| 42–50s | Convite | "Eu explico isso melhor na Live ao vivo, dia 10/12, às 20h. Link na bio. Conteúdo educativo." | Selo da Live. |
 
-**Legenda:** *Salve este vídeo antes da próxima receita. Imersão ao vivo, 10/12 às 20h. Link na bio.*
+**Legenda:** *Salve este vídeo antes da próxima receita. Live ao vivo, 10/12 às 20h. Link na bio.*
 
 ---
 
@@ -217,7 +217,7 @@
 | 0–5s | Gancho | "Veja a diferença entre dois jeitos de cuidar." | Tela dividida: *Antes* / *Depois*. |
 | 5–22s | **Antes** | "Antes: seguir a primeira receita que aparece, tentar tudo ao mesmo tempo, ignorar água, alimentos e higiene, e começar sem preparo." | Lado esquerdo cinza, com mini-lista. |
 | 22–40s | **Depois** | "Depois: seguir uma sequência com cuidados e limites, observar os sinais, buscar avaliação quando precisa e organizar preparação, protocolo e cuidados posteriores." | Lado direito laranja, com mini-lista. |
-| 40–50s | Convite | "É essa ordem que eu mostro na Imersão, dia 10/12, às 20h, ao vivo. Link na bio." | Selo. |
+| 40–50s | Convite | "É essa ordem que eu mostro na Live, dia 10/12, às 20h, ao vivo. Link na bio." | Selo. |
 
 **Legenda:** *Não é o corpo que muda no vídeo. É o jeito de se organizar. Link na bio.*
 
@@ -230,14 +230,14 @@
 |---|---|---|---|
 | 0–4s | Gancho | "Cinco sinais de que você precisa de ordem, e não de mais uma receita." | Texto: *Top 5.* |
 | 4–40s | **Lista** | "Um: você já salvou mais receitas do que consegue seguir. Dois: cada fonte diz uma coisa diferente. Três: você não sabe o que observar no seu dia a dia. Quatro: tem medo de errar e piorar. Cinco: ninguém te explicou quando procurar um profissional." | Um item por vez, com número grande. |
-| 40–50s | Convite | "Se marcou três ou mais, vem comigo na Imersão ao vivo, dia 10/12, às 20h. Link na bio. Conteúdo educativo." | Selo. |
+| 40–50s | Convite | "Se marcou três ou mais, vem comigo na Live ao vivo, dia 10/12, às 20h. Link na bio. Conteúdo educativo." | Selo. |
 
 **Legenda:** *Salve e envie para quem precisa de ordem. Link na bio.*
 
 ---
 
 ### Roteiro 8 · Bastidores (Behind-the-Scenes)
-**Título do Reels:** *Como eu me preparo para a Imersão*
+**Título do Reels:** *Como eu me preparo para a Live*
 
 | Tempo | Etapa | Fala | Imagem / texto |
 |---|---|---|---|
@@ -246,7 +246,7 @@
 | 30–44s | **Valor** | "Meu cuidado é explicar com clareza, sem prometer cura e sempre indicando quando procurar um profissional." | Luís olhando para a câmera. |
 | 44–50s | Convite | "Dia 10/12, às 20h, ao vivo. Link na bio." | Selo. |
 
-**Legenda:** *Um pouco dos bastidores da Imersão. Link na bio.*
+**Legenda:** *Um pouco dos bastidores da Live. Link na bio.*
 
 ---
 
@@ -258,7 +258,7 @@
 | 0–5s | Gancho | "Um desafio simples, de três dias, antes de qualquer receita." | Texto: *Desafio de 3 dias.* |
 | 5–30s | **Desafio** | "Dia um: anote como você dorme e como está a digestão. Dia dois: anote o que come e o que sente depois. Dia três: leia o que anotou e escreva três dúvidas." | Caderninho e caneta, um dia por vez. |
 | 30–44s | **Resultado** | "Você não vai ter um diagnóstico, e nem é esse o objetivo. Vai ter clareza do que perguntar, e isso já muda a conversa com um profissional." | Texto: *Clareza, não diagnóstico.* |
-| 44–50s | Convite | "Leve suas três dúvidas para a Imersão ao vivo, dia 10/12, às 20h. Link na bio." | Selo. |
+| 44–50s | Convite | "Leve suas três dúvidas para a Live ao vivo, dia 10/12, às 20h. Link na bio." | Selo. |
 
 **Legenda:** *Faça o desafio e leve suas 3 dúvidas. Link na bio.*
 
@@ -292,4 +292,4 @@
 2. Se ele quer falar "Dr. Luís", "Luís" ou "terapeuta Luís Manoel" nos vídeos.
 3. As falas sobre **antes e depois** (roteiro 6) e **desafio** (roteiro 9): aprovar o tom.
 4. Se ele aceita contar casos do consultório (roteiros 2 e 3), com autorização.
-5. Se o convite deve mencionar o valor da Imersão (R$ 47) ou só "link na bio".
+5. Se o convite deve mencionar o valor da Live (R$ 47) ou só "link na bio".
