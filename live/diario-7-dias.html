@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Diário de 7 dias | Luís Manoel</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Outfit,Arial,sans-serif;color:#2b1d17;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{max-width:780px;margin:0 auto;padding:28px 18px 50px}
+h1{font-size:38px;font-weight:800;color:#c4441b;line-height:1.1}h2{font-size:21px;color:#c4441b;margin:22px 0 6px}p{margin-top:8px}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;background:#c4441b;color:#fff;border-radius:40px;padding:12px 22px;margin-top:14px}
+.alerta{margin-top:16px;background:#fff3d4;border:1px solid #e9c46a;border-radius:14px;padding:13px 16px}
+.dia{border:1.5px solid #f2d0bb;border-radius:16px;padding:14px 16px;margin-top:14px;break-inside:avoid}
+.dia h3{font-size:18px;display:flex;justify-content:space-between}.dia h3 span{font-weight:300;color:#a0877c;font-size:14px}
+.l{display:grid;grid-template-columns:190px 1fr;gap:10px;align-items:end;margin-top:13px;font-size:14.5px}.l i{border-bottom:1px solid #cfb4a5;height:18px}
+@page{size:A4;margin:12mm}@media print{button{display:none}main{padding:0}}
+@media(max-width:560px){.l{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Diário de 7 dias</h1>
+<p>Anote por uma semana e leve para a conversa com o seu profissional de saúde. Este diário não faz diagnóstico: ele ajuda você a observar e a contar o que viu.</p>
+<div class="alerta"><b>Não espere os 7 dias</b> se houver sangue nas fezes, febre que persiste, dor forte, vômitos que não passam ou perda de peso sem explicação. Procure atendimento.</div>
+<button type="button" onclick="window.print()">Imprimir ou salvar em PDF</button>
+<div id="dias"></div>
+<h2>Para levar à consulta</h2>
+<div class="dia" id="fim"></div>
+<p style="font-size:14px;color:#6d5a52;margin-top:18px">Luís Manoel · Terapeuta naturopata integrativo. Conteúdo educativo. Não substitui avaliação profissional.</p>
+</main>
+<script>
+function linha(t){return '<div class="l"><span>'+t+'</span><i></i></div>'}
+var campos=['O que comi e em que horário','Quanta água bebi','Sono (horas e como acordei)','Intestino (vezes e como foi)','O que senti e quando','Remédios, chás e suplementos'];
+var h='';for(var i=1;i<=7;i++)h+='<div class="dia"><h3>Dia '+i+'<span>Data: ____/____</span></h3>'+campos.map(linha).join('')+'</div>';
+document.getElementById('dias').innerHTML=h;
+document.getElementById('fim').innerHTML=['O que mais se repetiu','O que mais me incomodou','Minhas perguntas','','Condições de saúde e alergias'].map(linha).join('');
+</script>
+</body></html>

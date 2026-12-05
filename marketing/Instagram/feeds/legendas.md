@@ -1,4 +1,4 @@
-# Legendas dos 5 feeds (1080 x 1350)
+# Legendas dos 5 feeds (1080 x 1440)
 
 Sem chamada para ação, sem curso, método ou preço: só informação. Todas terminam com o aviso legal.
 

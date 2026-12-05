@@ -1,4 +1,4 @@
-# Carrossel de exemplo: 4 cuidados simples de higiene no dia a dia (1080 x 1350)
+# Carrossel de exemplo: 4 cuidados simples de higiene no dia a dia (1080 x 1440)
 
 Imagens geradas com o Gemini (pessoa e cenas fictícias). Sem chamada para ação de venda: só informação. Termina com o aviso legal.
 
