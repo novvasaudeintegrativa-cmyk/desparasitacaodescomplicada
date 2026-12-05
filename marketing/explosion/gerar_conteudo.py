@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Gera live/conteudo.html (central de conteudo) a partir dos roteiros .md.
+"""Gera calendario/conteudo.html (central de conteudo) a partir dos roteiros .md.
 Uso, na raiz do projeto:  python marketing/explosion/gerar_conteudo.py
 Para mudar um roteiro, edite o .md e rode de novo."""
 import io, os, re, glob, json, html, subprocess, pathlib, shutil, tempfile
@@ -96,7 +96,7 @@ CARROS = {
 STORIES = {
     '09/12': ('Convite para o carrossel: comece aqui', ['Se você chegou agora, seja bem-vinda.', 'Fiz um post explicando o que você vai encontrar aqui no perfil.', 'Passa lá, e comenta a sua dúvida.'], 'Comece aqui'),
     '11/12': ('O que anotar antes da consulta', ['Você vai a uma consulta e na hora esquece o que queria falar?', 'Coloquei no post de hoje o que vale anotar antes.', 'Salva para a próxima.'], 'Anote antes da consulta'),
-    '13/12': ('Bastidor e sua pergunta', ['Hoje quero te mostrar um pouco de onde eu preparo esses conteúdos.', 'E quero ouvir você: qual é a sua maior dúvida sobre saúde intestinal?', 'Escreve aqui nos comentários.'], 'Qual é a sua dúvida?'),
+    '13/12': ('Bastidor e sua pergunta', ['Quer ver como eu preparo esses conteúdos?', 'Antes de gravar, separo as dúvidas que mais aparecem e confiro os cuidados de cada assunto.', 'Qual é a sua maior dúvida sobre saúde intestinal? Escreve aqui nos comentários.'], 'Qual é a sua dúvida?'),
     '16/12': ('FODMAPs em linguagem simples', ['Já ouviu falar em FODMAPs?', 'Expliquei no post de hoje, sem complicação.', 'E um aviso: não saia cortando alimentos por conta própria.'], 'FODMAPs sem complicação'),
     '18/12': ('Uma refeição com mais atenção', ['Pensa na sua última refeição: você estava no celular?', 'No post de hoje tem um passo a passo simples de atenção.', 'Testa hoje e me conta.'], 'Refeição com atenção'),
     '20/12': ('Uma pergunta que sempre chega', ['Uma pergunta que sempre chega: por onde eu começo?', 'Comece observando: o que você come, quanta água bebe, como dorme e como o intestino funciona.', 'Para o seu caso, converse com um profissional. E manda a sua pergunta nos comentários.'], 'Por onde eu começo?'),
@@ -106,7 +106,7 @@ STORIES = {
     '30/12': ('5 perguntas antes de começar', ['Muita gente quer começar alguma coisa agora.', 'Antes, faça cinco perguntas. Estão no post de hoje.', 'Salva para consultar.'], '5 perguntas'),
     '01/01': ('Um hábito só', ['Vamos escolher um hábito só?', 'Sem promessa impossível: algo pequeno, que caiba no seu dia.', 'Me conta nos comentários qual vai ser o seu.'], 'Um hábito só'),
     '03/01': ('O que você quer ver no próximo mês', ['Quero montar os próximos conteúdos com você.', 'O que você quer que eu explique no próximo mês?', 'Escreve nos comentários.'], 'O que você quer ver?'),
-    '05/01': ('Agradecimento dos 30 dias', ['Faz um mês que estamos conversando mais por aqui, e eu quero agradecer.', 'Suas perguntas ajudam muita gente que tem a mesma dúvida.', 'Continua comigo, e envia o perfil para quem precisa dessa conversa.'], 'Obrigado'),
+    '05/01': ('Agradecimento dos 30 dias', ['Se você chegou aqui cheia de dúvidas e ficou, este vídeo é para você.', 'Neste primeiro mês, as perguntas de vocês mostraram que muita gente tem a mesma dúvida.', 'Continua comigo, e envia o perfil para quem precisa dessa conversa.'], 'Obrigado'),
 }
 LOTE = lambda n: 'Lote %d' % ((n - 1) // 10 + 1)
 TEMPOS = ['0–7s', '7–20s', '20–30s']
@@ -172,11 +172,11 @@ summary b{flex:1;min-width:180px}
 footer{padding:30px 0 50px;color:#a0877c;font-size:14px}
 @media(max-width:600px){.fala{grid-template-columns:1fr;gap:2px}.grid{grid-template-columns:1fr}}
 </style></head><body>
-<nav><div class="wrap"><a href="/live/programacao">Programação 3 meses</a><a href="/live/funil">Funil de 90 dias</a><a href="#dias30">30 dias</a><a href="#base">Antes de começar</a><a href="#produzir">Como produzir</a><a href="#mlabs">mLabs</a><a href="#crescer">Crescimento</a><a href="#roteiros">Roteiros</a><a href="#cortes">Cortes da VSL</a><a href="/live/plano#instagram">Plano completo</a></div></nav>
+<nav><div class="wrap"><a href="/calendario/programacao">Programação 3 meses</a><a href="/calendario/funil">Funil de 90 dias</a><a href="#dias30">30 dias</a><a href="#base">Antes de começar</a><a href="#produzir">Como produzir</a><a href="#mlabs">mLabs</a><a href="#crescer">Crescimento</a><a href="#roteiros">Roteiros</a><a href="#cortes">Cortes da VSL</a><a href="/calendario/plano#instagram">Plano completo</a></div></nav>
 <header><div class="wrap"><span class="eye">Central de conteúdo · @terapeutaluismanoel</span>
 <h1>30 dias para <b>crescer o Instagram</b></h1>
 <p class="lead">Primeiros 30 dias. O objetivo agora é ganhar seguidores com conteúdo útil. Sem venda e sem convite para a Live neste período. O mesmo vídeo vertical vai para TikTok e Shorts.</p>
-<p style="margin-top:16px"><a href="/live/roteiros-luis" style="display:inline-block;background:#c4441b;color:#fff;text-decoration:none;font-weight:700;border-radius:40px;padding:13px 24px">Documento para o Luís: os 30 roteiros →</a> <a href="/live/calendario" style="display:inline-block;margin-top:8px;color:#c4441b;border:1px solid #f0c9b0;background:#fff;text-decoration:none;font-weight:700;border-radius:40px;padding:12px 22px">Calendário visual →</a></p>
+<p style="margin-top:16px"><a href="/calendario/roteiros-luis" style="display:inline-block;background:#c4441b;color:#fff;text-decoration:none;font-weight:700;border-radius:40px;padding:13px 24px">Documento para o Luís: os 30 roteiros →</a> <a href="/calendario/calendario" style="display:inline-block;margin-top:8px;color:#c4441b;border:1px solid #f0c9b0;background:#fff;text-decoration:none;font-weight:700;border-radius:40px;padding:12px 22px">Calendário visual →</a></p>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))"><div class="card"><span class="tag">Por semana</span><h3 style="margin-top:10px">4 Reels</h3><p class="mu">Dias 1, 2, 4 e 6 de cada semana. É o que alcança quem ainda não segue.</p></div>
 <div class="card"><span class="tag">Por semana</span><h3 style="margin-top:10px">2 carrosséis</h3><p class="mu">Dias 3 e 5 de cada semana. Feitos para salvar e enviar.</p></div>
 <div class="card"><span class="tag">Todo dia</span><h3 style="margin-top:10px">3 a 5 stories</h3><p class="mu">Enquete, caixinha e bastidor. Mantêm quem chegou.</p></div>
@@ -390,16 +390,16 @@ def documento_luis(por):
             '<meta name="robots" content="noindex,nofollow"><title>Luís Manoel · Roteiros dos 30 dias</title>'
             '<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">'
             '<style>' + DOC_CSS + '</style></head><body><main>' + corpo + '</main></body></html>\n')
-    io.open(os.path.join(ROOT, 'live', 'roteiros-luis.html'), 'w', encoding='utf-8', newline='\n').write(page)
+    io.open(os.path.join(ROOT, 'calendario', 'roteiros-luis.html'), 'w', encoding='utf-8', newline='\n').write(page)
     chrome = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
     if os.path.exists(chrome):
-        pdf = os.path.join(ROOT, 'live', 'roteiros-30-dias-luis.pdf')
+        pdf = os.path.join(ROOT, 'calendario', 'roteiros-30-dias-luis.pdf')
         # o Chrome sai com codigo 0 mesmo sem conseguir gravar: gerar num arquivo novo e conferir
         with tempfile.TemporaryDirectory() as tmp:
             novo = os.path.join(tmp, 'doc.pdf')
             res = subprocess.run([chrome, '--headless', '--disable-gpu', '--no-pdf-header-footer', '--virtual-time-budget=8000',
                                   '--user-data-dir=' + os.path.join(tmp, 'perfil'), '--print-to-pdf=' + novo,
-                                  pathlib.Path(ROOT, 'live', 'roteiros-luis.html').as_uri()], capture_output=True, timeout=120)
+                                  pathlib.Path(ROOT, 'calendario', 'roteiros-luis.html').as_uri()], capture_output=True, timeout=120)
             if not os.path.exists(novo):
                 raise SystemExit('PDF NAO gerado: ' + res.stderr.decode('utf-8', 'replace')[-500:])
             try:
@@ -430,7 +430,7 @@ def calendario(por):
     gravar = {'1': 'Lote 1: vídeos 1 a 10', '11': 'Lote 2: vídeos 11 a 20', '21': 'Lote 3: vídeos 21 a 30'}
     js = json.dumps({'dias': dias, 'gravar': gravar}, ensure_ascii=False).replace('</', '<\\/')
     modelo = read(os.path.join(ROOT, 'marketing', 'explosion', 'calendario_modelo.html'))
-    io.open(os.path.join(ROOT, 'live', 'calendario.html'), 'w', encoding='utf-8', newline='\n').write(modelo.replace('__DATA__', js))
+    io.open(os.path.join(ROOT, 'calendario', 'calendario.html'), 'w', encoding='utf-8', newline='\n').write(modelo.replace('__DATA__', js))
 
 
 def main():
@@ -465,8 +465,8 @@ def main():
     data = {'r': r, 'semanas': SEMANAS, 'dias': DIAS, 'carros': CARROS}
     print('reels no calendario:', len(reels))
     js = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
-    io.open(os.path.join(ROOT, 'live', 'conteudo.html'), 'w', encoding='utf-8', newline='\n').write(PAGE.replace('__DATA__', js))
-    print(len(r), 'roteiros ->', 'live/conteudo.html')
+    io.open(os.path.join(ROOT, 'calendario', 'conteudo.html'), 'w', encoding='utf-8', newline='\n').write(PAGE.replace('__DATA__', js))
+    print(len(r), 'roteiros ->', 'calendario/conteudo.html')
 
 
 main()

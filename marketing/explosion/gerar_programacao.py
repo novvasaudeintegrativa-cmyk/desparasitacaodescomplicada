@@ -7,10 +7,11 @@ import io, os, re, sys, csv, json, html, datetime, tempfile, subprocess, pathlib
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(AQUI))
-ARTES = os.path.join(ROOT, 'live', 'artes')
+ARTES = os.path.join(ROOT, 'calendario', 'artes')
 CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
 sys.path.insert(0, AQUI)
 import conteudo_meses as M
+import tecnicas as T
 
 # reaproveita os dados do mes 1 sem rodar o outro gerador
 _src = io.open(os.path.join(AQUI, 'gerar_conteudo.py'), encoding='utf-8').read().split('\nmain()\n')[0]
@@ -110,6 +111,39 @@ def meses23():
         faltam = len(reels) + len(car) + len(sun) - len(usados)
         assert not sobra and not faltam, (fase, sobra, faltam)
     return dias
+
+
+def classificar(dias):
+    """marca em cada peca a tecnica de copy, o nome das etapas e a posicao no funil"""
+    por = {x['id']: x for x in G1['roteiros']()}
+    ref = {x[0]: (x[3], x[4]) for x in G1['DIAS']}
+    for d in dias:
+        k = datetime.date.fromisoformat(d['iso']).strftime('%d/%m')
+        fmt, r = ref.get(k, ('', '')) if d['fase'] == 1 else ('', '')
+        for it in d['itens']:
+            it['funil'] = T.FUNIL[d['fase']]
+            if it['tipo'] == 'reels' and d['fase'] == 1:
+                if r == 'Abertura':
+                    tec, et = T.IH, T.V4[T.IH]
+                else:
+                    tec = por[r]['tec']
+                    et = [f[0].split('·')[-1].strip() for f in por[r]['falas']]
+            elif it['tipo'] == 'reels':
+                tec = T.REELS[k]
+                et = T.V4[tec]
+            elif it['tipo'] == 'carrossel':
+                tec = T.CARROSSEIS[r if d['fase'] == 1 else k]
+                et = T.etapas_carrossel(tec, len(it['laminas']))
+            elif it['tipo'] == 'feed':
+                tec = T.FEEDS.get(k) or T.DOMINGOS[k]
+                et = []
+            else:
+                tem_carrossel = any(x['tipo'] == 'carrossel' for x in d['itens'])
+                tec = T.HS if tem_carrossel else T.DOMINGOS.get(k) or T.SEM_FEED[k]
+                et = T.V3[tec]
+            it['tecnica'], it['etapas'] = tec, et
+            n = len(it.get('falas') or it.get('laminas') or [])
+            assert len(et) == n, (d['iso'], it['tipo'], tec, et, n)
 
 
 # ------------------------------------------------------------------ artes
@@ -269,12 +303,12 @@ def planilhas(dias):
     for mes in (1, 2, 3):
         with io.open(os.path.join(ARTES, 'programacao-mes-%d.csv' % mes), 'w', encoding='utf-8-sig', newline='') as f:
             w = csv.writer(f, delimiter=';')
-            w.writerow(['Dia', 'Hora sugerida', 'Fase', 'Tipo', 'Formato', 'Redes', 'Título', 'Arquivos de arte', 'Legenda', 'Vídeo', 'Lote de gravação'])
+            w.writerow(['Dia', 'Hora sugerida', 'Fase', 'Tipo', 'Formato', 'Redes', 'Título', 'Arquivos de arte', 'Legenda', 'Vídeo', 'Lote de gravação', 'Funil', 'Técnica'])
             for d in [x for x in dias if x['fase'] == mes]:
                 for it in d['itens']:
                     w.writerow([d['n'], it['hora'], FASES[d['fase']], it['nome'], it['formato'].replace('×', 'x'),
                                 ', '.join(it['redes']), it['titulo'], ' | '.join(os.path.basename(a) for a in it['artes']), it['legenda'],
-                                'A gravar' if 'falas' in it else '', it.get('lote', '')])
+                                'A gravar' if 'falas' in it else '', it.get('lote', ''), it['funil'], it['tecnica']])
 
 
 def roteiros_luis(dias, fase):
@@ -298,15 +332,16 @@ def roteiros_luis(dias, fase):
     pagina = ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">'
               '<title>Luís Manoel · Roteiros do mês %d</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet"><style>'
               % fase + G1['DOC_CSS'] + '</style></head><body><main>' + corpo + '</main></body></html>\n')
-    io.open(os.path.join(ROOT, 'live', 'roteiros-luis-mes%d.html' % fase), 'w', encoding='utf-8', newline='\n').write(pagina)
+    io.open(os.path.join(ROOT, 'calendario', 'roteiros-luis-mes%d.html' % fase), 'w', encoding='utf-8', newline='\n').write(pagina)
     return n
 
 
 def pagina(dias):
     modelo = io.open(os.path.join(AQUI, 'programacao_modelo.html'), encoding='utf-8').read()
     publico = [{k: v for k, v in d.items() if k != 'iso'} for d in dias]
-    js = json.dumps({'dias': publico, 'fases': {str(k): v for k, v in FASES.items()}}, ensure_ascii=False).replace('</', '<\\/')
-    io.open(os.path.join(ROOT, 'live', 'programacao.html'), 'w', encoding='utf-8', newline='\n').write(modelo.replace('__DATA__', js))
+    js = json.dumps({'dias': publico, 'fases': {str(k): v for k, v in FASES.items()},
+                     'funil': {str(k): [T.FUNIL[k], T.OBJETIVO[k]] for k in FASES}}, ensure_ascii=False).replace('</', '<\\/')
+    io.open(os.path.join(ROOT, 'calendario', 'programacao.html'), 'w', encoding='utf-8', newline='\n').write(modelo.replace('__DATA__', js))
 
 
 def main():
@@ -328,6 +363,7 @@ def main():
                 cont[d['fase']] = cont.get(d['fase'], 0) + 1
                 it['lote'] = (cont[d['fase']] - 1) // 10 + 1
     assert all(v == 30 for v in cont.values()), cont
+    classificar(dias)
     temas(dias)
     pecas = [p for d in dias for p in artes_do_dia(d)]
     conta = {}

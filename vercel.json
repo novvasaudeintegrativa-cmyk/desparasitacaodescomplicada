@@ -26,13 +26,23 @@
   ],
   "redirects": [
     {
+      "source": "/live",
+      "destination": "/calendario",
+      "permanent": false
+    },
+    {
+      "source": "/live/:path*",
+      "destination": "/calendario/:path*",
+      "permanent": false
+    },
+    {
       "source": "/imersao",
-      "destination": "/live",
+      "destination": "/calendario",
       "permanent": false
     },
     {
       "source": "/imersao/:path*",
-      "destination": "/live/:path*",
+      "destination": "/calendario/:path*",
       "permanent": false
     }
   ]
