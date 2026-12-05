@@ -39,6 +39,7 @@ dialog::backdrop{background:rgba(43,29,23,.55)}
 .thumbs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 6px}.thumbs a{flex:none}.thumbs img{height:178px;border-radius:10px;display:block;border:1px solid #f2d9ca}
 .leg{white-space:pre-wrap;background:#fdf1e9;border-radius:12px;padding:11px 13px;font-size:14px;margin-top:8px;max-height:150px;overflow:auto}
 .tg{display:inline-block;font-size:11px;font-weight:800;border-radius:20px;padding:1px 8px;margin:4px 4px 0 0;background:rgba(255,255,255,.92);color:#2b1d17}
+.tg.oDo{background:#ffd9d4;color:#8f1d10}.tg.oDe{background:#d9f2df;color:#14532d}.tg.oO{background:#ffeab0;color:#6b4a00}.ev>span{display:block}
 .rev{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
 .rev span{font-size:12.5px;font-weight:700;border-radius:20px;padding:4px 12px;background:#fdeee3;color:#c4441b}
 .obj{font-size:13px;color:#6d5a52;margin-bottom:8px}
@@ -68,14 +69,14 @@ select{font:inherit;font-size:14px;padding:8px 12px;border:1px solid #f0c9b0;bor
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 label{font-size:14px;font-weight:600;display:flex;gap:6px;align-items:center}
 @media(max-width:860px){.cal{display:block;border:0;background:none}.day.out{display:none}.day{min-height:0;background:#fff;border:1px solid #f2d9ca;border-radius:14px;margin-bottom:9px;padding:10px}.ev{font-size:14.5px;padding:10px 12px}.cards{grid-template-columns:1fr 1fr}}
-</style></head><body><main>
+</style><link rel="icon" type="image/svg+xml" href="../imgs/marca/favicon.svg"></head><body><main><div class="marca" style="display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#f08a62,#e0603a 55%,#c4441b);border-radius:18px;padding:15px 22px;margin-bottom:20px;-webkit-print-color-adjust:exact;print-color-adjust:exact"><img src="../imgs/marca/icone.svg" alt="" style="height:46px"><img src="../imgs/marca/logo-texto.svg" alt="Desparasitação Descomplicada" style="height:43px"></div>
 <h1>Programação de <b>3 meses</b>, dia a dia</h1>
 <p class="sub"><b>Material de revisão da equipe.</b> 90 dias de conteúdo, com a etapa do funil e a técnica de copy de cada peça. Toque em uma publicação para ver a prévia no Instagram, a arte, a legenda e o roteiro. Carrosséis e feeds em 1080×1440; capas de Reels, TikTok e vídeos curtos em 1080×1920. Os vídeos podem ser anexados depois.</p>
 <div class="tools"><a class="b" href="funil.html">Funil</a><a class="b" href="roteiros-luis.html">Roteiros do mês 1</a><a class="b" href="roteiros-luis-mes2.html">Roteiros do mês 2</a><a class="b" href="roteiros-luis-mes3.html">Roteiros do mês 3</a><a class="b" href="diario-7-dias.html">Diário de 7 dias</a></div>
 <div class="cards" id="stats"></div>
 <div class="tools" id="meses"></div>
 <div class="tools" id="tipos"></div>
-<div class="tools"><label>Técnica <select id="tec"></select></label></div>
+<div class="tools"><label>Técnica <select id="tec"></select></label><label>Origem <select id="ori"></select></label></div>
 <div id="cals"></div>
 </main>
 <dialog id="dlg"><div class="mh"><h3 id="mt"></h3><button type="button" id="ant">←</button><button type="button" id="prox">→</button><button type="button" id="fec">Fechar</button></div><div id="corpo"></div></dialog>
@@ -85,7 +86,7 @@ var $=function(i){return document.getElementById(i)};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var st={};try{st=JSON.parse(localStorage.getItem('programacao')||'{}')}catch(e){}
 function save(){try{localStorage.setItem('programacao',JSON.stringify(st))}catch(e){}}
-var mesSel='1',tipoSel='',tecSel='',atual=0,foco=0;
+var mesSel='1',tipoSel='',tecSel='',oriSel='',atual=0,foco=0;
 function chave(d,it,s){return 'd'+d.n+'|'+it.tipo+'|'+s}
 function stats(){var s=$('stats');s.textContent='';var t=0,p=0,v=0,va=0,a=0,ap=0;D.dias.forEach(function(d){d.itens.forEach(function(it){t++;if(st[chave(d,it,'r')])ap++;if(st[chave(d,it,'p')])p++;if(it.falas){v++;if(st[chave(d,it,'v')])va++}a+=it.artes.length})});
  [[D.dias.length,'dias programados'],[t,'publicações'],[v,'vídeos a gravar'],[a,'artes prontas'],[p+' de '+t,'programadas na mLabs'],[va+' de '+v,'vídeos anexados'],[ap+' de '+t,'aprovadas na revisão']].forEach(function(x){var c=el('div','stat');c.appendChild(el('b',null,x[0]));c.appendChild(el('span',null,x[1]));s.appendChild(c)})}
@@ -98,7 +99,7 @@ function desenhar(){var box=$('cals');box.textContent='';
  ['1','2','3'].filter(function(m){return!mesSel||m===mesSel}).forEach(function(m){
   var s=el('section','mes');s.appendChild(el('h2',null,'Mês '+m+' · '+D.fases[m]+' · '+D.funil[m][0]+' de funil'));s.appendChild(el('p','obj',D.funil[m][1]));var c=el('div','cal'),q0=0;
   D.dias.forEach(function(d,idx){if(String(d.fase)!==m)return;q0++;var q=el('div','day'),h=el('div','dn');h.appendChild(el('span',null,'Dia '+d.n));h.appendChild(el('small',null,'Semana '+Math.ceil(q0/7)));q.appendChild(h);
-   d.itens.forEach(function(it,k){if(tipoSel&&it.tipo!==tipoSel)return;if(tecSel&&it.tecnica!==tecSel)return;var b=el('button','ev '+it.tipo+(st[chave(d,it,'p')]?' ok':''));b.type='button';b.appendChild(el('b',null,it.hora+' · '+it.nome));b.appendChild(document.createTextNode(it.titulo));var tg=el('span');tg.appendChild(el('span','tg',it.funil));tg.appendChild(el('span','tg',it.tecnica));b.appendChild(tg);b.onclick=function(){abrir(idx,k)};q.appendChild(b)});
+   d.itens.forEach(function(it,k){if(tipoSel&&it.tipo!==tipoSel)return;if(tecSel&&it.tecnica!==tecSel)return;if(oriSel&&it.origem!==oriSel)return;var b=el('button','ev '+it.tipo+(st[chave(d,it,'p')]?' ok':''));b.type='button';b.appendChild(el('b',null,it.hora+' · '+it.nome));b.appendChild(document.createTextNode(it.titulo));var tg=el('span');tg.appendChild(el('span','tg',it.funil));tg.appendChild(el('span','tg',it.tecnica));tg.appendChild(el('span','tg '+({Dor:'oDo',Desejo:'oDe'}[it.origem]||'oO'),it.ref||it.origem));b.appendChild(tg);b.onclick=function(){abrir(idx,k)};q.appendChild(b)});
    c.appendChild(q)});
   for(var j=q0;j%7;j++)c.appendChild(el('div','day out'));
   s.appendChild(c);box.appendChild(s)})}
@@ -120,7 +121,7 @@ function previa(it){var g=el('div','ig'),legenda=it.legenda,usuario='terapeutalu
 function abrir(i,k){atual=i;foco=k||0;var d=D.dias[i],t=$('mt');t.textContent='Dia '+d.n;t.appendChild(el('small',null,'Fase '+d.fase+' · '+D.fases[d.fase]));
  var c=$('corpo');c.textContent='';
  d.itens.forEach(function(it){var box=el('div','item'),h=el('div','ih '+it.tipo);h.appendChild(el('span',null,it.nome+' · '+it.formato+' · '+it.hora+' (sugestão)'+(it.lote?' · Lote '+it.lote:'')));h.appendChild(el('h4',null,it.titulo));box.appendChild(h);
-  var b=el('div','ib'),rv=el('div','rev');rv.appendChild(el('span',null,it.funil+' de funil'));rv.appendChild(el('span',null,'Técnica: '+it.tecnica));b.appendChild(rv);b.appendChild(el('p','obj',D.funil[String(d.fase)][1]));b.appendChild(el('p','meta','Redes: '+it.redes.join(' · ')));
+  var b=el('div','ib'),rv=el('div','rev');rv.appendChild(el('span',null,it.funil+' de funil'));rv.appendChild(el('span',null,'Técnica: '+it.tecnica));rv.appendChild(el('span',null,'Origem: '+(it.ref||it.origem)));b.appendChild(rv);b.appendChild(el('p','obj',it.frase?'Frase do público: “'+it.frase+'”':'Origem classificada pela estrutura do texto (sugestão para a equipe revisar).'));b.appendChild(el('p','obj',D.funil[String(d.fase)][1]));b.appendChild(el('p','meta','Redes: '+it.redes.join(' · ')));
   (it.falas||[]).forEach(function(f,n){var l=el('div','f');var q=el('span',null,f[0]);q.appendChild(el('br'));q.appendChild(el('b',null,it.etapas[n]||''));l.appendChild(q);l.appendChild(el('div',null,f[1]));b.appendChild(l)});
   (it.laminas||[]).forEach(function(x,n){var l=el('div','f');var q=el('span',null,'Lâmina '+(n+1));q.appendChild(el('br'));q.appendChild(el('b',null,it.etapas[n]));l.appendChild(q);l.appendChild(el('div',null,x));b.appendChild(l)});
   var th=el('div','thumbs');it.artes.forEach(function(a){var l=el('a');l.href='artes/'+a;l.target='_blank';l.rel='noopener';var im=el('img');im.loading='lazy';im.src='artes/'+a;im.alt='Arte: '+it.titulo;l.appendChild(im);th.appendChild(l)});b.appendChild(th);
@@ -135,6 +136,7 @@ $('ant').onclick=function(){if(atual>0)abrir(atual-1)};$('prox').onclick=functio
 $('dlg').onclick=function(e){if(e.target===this)this.close()};
 var sel=$('tec'),lista=[];D.dias.forEach(function(d){d.itens.forEach(function(it){if(lista.indexOf(it.tecnica)<0)lista.push(it.tecnica)})});
 [''].concat(lista.sort()).forEach(function(x){var o=el('option',null,x||'Todas');o.value=x;sel.appendChild(o)});sel.onchange=function(){tecSel=sel.value;desenhar()};
+var so=$('ori');['','Dor','Desejo','Objeção'].forEach(function(x){var o=el('option',null,x||'Todas');o.value=x;so.appendChild(o)});so.onchange=function(){oriSel=so.value;desenhar()};
 stats();barras();desenhar();
 </script>
 </body></html>

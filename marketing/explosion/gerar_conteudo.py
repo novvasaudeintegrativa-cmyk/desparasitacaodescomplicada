@@ -2,7 +2,9 @@
 """Gera calendario/conteudo.html (central de conteudo) a partir dos roteiros .md.
 Uso, na raiz do projeto:  python marketing/explosion/gerar_conteudo.py
 Para mudar um roteiro, edite o .md e rode de novo."""
-import io, os, re, glob, json, html, subprocess, pathlib, shutil, tempfile
+import io, os, re, sys, glob, json, html, subprocess, pathlib, shutil, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import marca as MK
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REELS = os.path.join(ROOT, 'marketing', 'Instagram', 'Reels', 'Roteiros Videos')
@@ -173,7 +175,7 @@ footer{padding:30px 0 50px;color:#a0877c;font-size:14px}
 @media(max-width:600px){.fala{grid-template-columns:1fr;gap:2px}.grid{grid-template-columns:1fr}}
 </style></head><body>
 <nav><div class="wrap"><a href="/calendario/programacao">Programação 3 meses</a><a href="/calendario/funil">Funil de 90 dias</a><a href="#dias30">30 dias</a><a href="#base">Antes de começar</a><a href="#produzir">Como produzir</a><a href="#mlabs">mLabs</a><a href="#crescer">Crescimento</a><a href="#roteiros">Roteiros</a><a href="#cortes">Cortes da VSL</a><a href="/calendario/plano#instagram">Plano completo</a></div></nav>
-<header><div class="wrap"><span class="eye">Central de conteúdo · @terapeutaluismanoel</span>
+<header><div class="wrap">__MARCA__<span class="eye">Central de conteúdo · @terapeutaluismanoel</span>
 <h1>30 dias para <b>crescer o Instagram</b></h1>
 <p class="lead">Primeiros 30 dias. O objetivo agora é ganhar seguidores com conteúdo útil. Sem venda e sem convite para a Live neste período. O mesmo vídeo vertical vai para TikTok e Shorts.</p>
 <p style="margin-top:16px"><a href="/calendario/roteiros-luis" style="display:inline-block;background:#c4441b;color:#fff;text-decoration:none;font-weight:700;border-radius:40px;padding:13px 24px">Documento para o Luís: os 30 roteiros →</a> <a href="/calendario/calendario" style="display:inline-block;margin-top:8px;color:#c4441b;border:1px solid #f0c9b0;background:#fff;text-decoration:none;font-weight:700;border-radius:40px;padding:12px 22px">Calendário visual →</a></p>
@@ -389,7 +391,7 @@ def documento_luis(por):
     page = ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta name="robots" content="noindex,nofollow"><title>Luís Manoel · Roteiros dos 30 dias</title>'
             '<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">'
-            '<style>' + DOC_CSS + '</style></head><body><main>' + corpo + '</main></body></html>\n')
+            '<style>' + DOC_CSS + '</style>' + MK.FAVICON + '</head><body><main>' + MK.FAIXA + corpo + '</main></body></html>\n')
     io.open(os.path.join(ROOT, 'calendario', 'roteiros-luis.html'), 'w', encoding='utf-8', newline='\n').write(page)
     chrome = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
     if os.path.exists(chrome):
@@ -465,7 +467,7 @@ def main():
     data = {'r': r, 'semanas': SEMANAS, 'dias': DIAS, 'carros': CARROS}
     print('reels no calendario:', len(reels))
     js = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
-    io.open(os.path.join(ROOT, 'calendario', 'conteudo.html'), 'w', encoding='utf-8', newline='\n').write(PAGE.replace('__DATA__', js))
+    io.open(os.path.join(ROOT, 'calendario', 'conteudo.html'), 'w', encoding='utf-8', newline='\n').write(PAGE.replace('__MARCA__', MK.FAIXA).replace('</head>', MK.FAVICON + '</head>', 1).replace('__DATA__', js))
     print(len(r), 'roteiros ->', 'calendario/conteudo.html')
 
 

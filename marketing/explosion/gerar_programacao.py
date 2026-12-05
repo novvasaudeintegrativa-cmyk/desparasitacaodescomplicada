@@ -12,6 +12,7 @@ CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
 sys.path.insert(0, AQUI)
 import conteudo_meses as M
 import tecnicas as T
+import marca as MK
 
 # reaproveita os dados do mes 1 sem rodar o outro gerador
 _src = io.open(os.path.join(AQUI, 'gerar_conteudo.py'), encoding='utf-8').read().split('\nmain()\n')[0]
@@ -142,6 +143,13 @@ def classificar(dias):
                 tec = T.HS if tem_carrossel else T.DOMINGOS.get(k) or T.SEM_FEED[k]
                 et = T.V3[tec]
             it['tecnica'], it['etapas'] = tec, et
+            if it['tipo'] == 'reels' and d['fase'] == 1 and r != 'Abertura':
+                x = por[r]
+                it['origem'], it['ref'], it['frase'] = x['tipo'].replace('Modelos', 'Dor'), x['id'], x['tema']
+            else:
+                tem_car = any(y['tipo'] == 'carrossel' for y in d['itens'])
+                chave = r if d['fase'] == 1 and (r == 'Abertura' or (tem_car and it['tipo'] != 'feed')) else k
+                it['origem'], it['ref'], it['frase'] = T.ORIGEM[chave], '', ''
             n = len(it.get('falas') or it.get('laminas') or [])
             assert len(et) == n, (d['iso'], it['tipo'], tec, et, n)
 
@@ -193,9 +201,9 @@ def peca(tema, h, topo, num, corpo):
     a, b, c, ac, esc = CORES[tema]
     return ('<div class="art %s%s" style="height:%dpx;--a:%s;--k:%s;background:radial-gradient(900px 700px at 100%% 0,rgba(255,255,255,.28),transparent 60%%),linear-gradient(165deg,%s,%s 55%%,%s)">'
             '<div class="ring" style="width:820px;height:820px;right:-300px;top:-260px"></div><div class="ring" style="width:520px;height:520px;left:-220px;bottom:120px"></div>'
-            '<div class="wrap"><div class="top"><span class="dot"></span>%s<span class="num">%s</span></div><div class="mid">%s</div>'
+            '<div class="wrap"><div class="top">%s<span class="num">%s</span></div><div class="mid">%s</div>'
             '<div class="foot"><div class="who">Luís Manoel<span>Terapeuta naturopata integrativo</span></div><div class="aviso">%s</div></div></div></div>'
-            % (tema, ' tall' if h > 1500 else '', h, ac, esc, a, b, c, topo, num, corpo, AVISO))
+            % (tema, ' tall' if h > 1500 else '', h, ac, esc, a, b, c, MK.lockup('#17432f' if tema == 'verde' else '#ffffff'), num, corpo, AVISO))
 
 
 def tit(t, base):
@@ -204,11 +212,60 @@ def tit(t, base):
     return '<div class="t" style="font-size:%dpx">%s</div>' % (tam, html.escape(t, quote=False))
 
 
-# capas de Reels com foto: dia -> (arquivo em imgs/luis-manoel, enquadramento CSS, titulo antes, destaque)
-CAPAS_FOTO = {
-    1: ('LuisManoel_10.jpeg', '50% 0', 'Quem fala', 'com você aqui'),
-    2: ('LuisManoel_9.jpeg', '50% 0', 'Barriga estufada', 'virou rotina?'),
+# capas dos videos: todas com foto do Luis, alternando recortadas (fundo na cor do tema) e do consultorio.
+# 5.jpeg, 8.jpeg ficam de fora (frascos de produto aparecem ao fundo) e 7.jpeg tambem (o rosto fica sob o selo).
+RODIZIO = [('recorte', 'LuisManoel_2.png', ''), ('fundo', 'LuisManoel_4.jpeg', '50% 0'),
+           ('recorte', 'LuisManoel_3.webp', ''), ('fundo', 'LuisManoel_11.jpeg', '62% 0'),
+           ('recorte', 'LuisManoel_6.png', ''), ('fundo', 'LuisManoel_10.jpeg', '50% 0'),
+           ('recorte', 'LuisManoel_5.png', ''), ('fundo', 'LuisManoel_9.jpeg', '50% 0')]
+# dias com foto e quebra de titulo escolhidas
+CAPAS_FIXAS = {
+    1: (('fundo', 'LuisManoel_10.jpeg', '50% 0'), 'Quem fala', 'com você aqui'),
+    2: (('fundo', 'LuisManoel_9.jpeg', '50% 0'), 'Barriga estufada', 'virou rotina?'),
 }
+# videos em que o Luis fala de si: sempre a foto de jaleco sem fundo
+JALECO = ('recorte', 'LuisManoel_3.webp', '')
+PRIMEIRA_PESSOA = ('Por que organizei o método', 'Como eu organizo o assunto')
+_PRONTAS = {}
+
+
+def preparar(tipo, arquivo):
+    """reduz a foto (e apara a recortada na figura) numa pasta temporaria; devolve (uri, largura, altura)"""
+    if arquivo not in _PRONTAS:
+        from PIL import Image
+        origem = os.path.join(ROOT, 'imgs', 'luis-manoel', arquivo)
+        assert os.path.exists(origem), origem
+        im = Image.open(origem)
+        if tipo == 'recorte':
+            im = im.convert('RGBA')
+            # apaga o veu quase transparente que sobrou do recorte (aparecia como um retangulo claro)
+            im.putalpha(im.getchannel('A').point(lambda v: 0 if v < 70 else v))
+            im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 200 else 0).getbbox())
+            k = 960.0 / im.width
+            nome = os.path.splitext(arquivo)[0] + '_r.png'
+        else:
+            im = im.convert('RGB')
+            k = min(1.0, 1920.0 / im.height)
+            nome = os.path.splitext(arquivo)[0] + '_f.jpg'
+        im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+        destino = os.path.join(tempfile.mkdtemp(), nome)
+        im.save(destino, quality=92)
+        _PRONTAS[arquivo] = (pathlib.Path(destino).as_uri(), im.width, im.height)
+    return _PRONTAS[arquivo]
+
+
+def partir(titulo):
+    """divide o titulo em duas partes de tamanho parecido; a segunda ganha a cor de destaque"""
+    p = titulo.split()
+    if len(p) < 2:
+        return titulo, ''
+    c = min(range(1, len(p)), key=lambda i: abs(len(' '.join(p[:i])) - len(' '.join(p[i:]))))
+    return ' '.join(p[:c]), ' '.join(p[c:])
+
+
+def corpo_titulo(titulo):
+    n = len(titulo)
+    return 112 if n <= 30 else 98 if n <= 38 else 86 if n <= 50 else 74
 
 
 FOTO_TEMA = {
@@ -219,21 +276,41 @@ FOTO_TEMA = {
 }
 
 
-def capa_foto(n, tema):
-    arquivo, pos, antes, destaque = CAPAS_FOTO[n]
-    foto = os.path.join(ROOT, 'imgs', 'luis-manoel', arquivo)
-    assert os.path.exists(foto), foto
-    v = dict(FOTO_TEMA[tema], foto=pathlib.Path(foto).as_uri(), pos=pos, antes=html.escape(antes), realce=html.escape(destaque), aviso=AVISO)
-    # texto dentro da area central 1080x1440, que e o recorte mostrado na grade do perfil
-    return ('<div class="art" style="height:1920px;background:#1c0f09;color:{texto}">'
-            '<div style="position:absolute;inset:0;background:url({foto}) {pos}/cover no-repeat"></div>'
-            '<div style="position:absolute;inset:0;background:linear-gradient(180deg,{veu})"></div>'
-            '<div style="position:absolute;top:280px;left:80px;display:inline-flex;align-items:center;gap:14px;background:{pill_bg};color:{pill};border-radius:99px;padding:16px 30px;font-weight:700;font-size:30px"><span style="width:15px;height:15px;border-radius:50%;background:currentColor"></span>Saúde intestinal</div>'
-            '<div style="position:absolute;left:80px;right:80px;bottom:270px;display:flex;flex-direction:column;gap:28px">'
-            '<div style="font-weight:700;font-size:112px;line-height:1.04;letter-spacing:-.025em;text-shadow:{sombra}">{antes}<br><span style="color:{destaque}">{realce}</span></div>'
-            '<div style="border-top:3px solid {linha};padding-top:24px"><div style="font-weight:700;font-size:40px">Luís Manoel</div>'
+RECORTE_TEMA = {
+    'laranja': dict(fundo='radial-gradient(900px 800px at 80% 42%,#ffb894 0,rgba(255,184,148,0) 65%),linear-gradient(170deg,#f08a62 0%,#e0603a 50%,#c4441b 100%)',
+                    aro='rgba(255,255,255,.28)', base='196,68,27'),
+    'verde': dict(fundo='radial-gradient(900px 800px at 80% 42%,#f4fbf2 0,rgba(244,251,242,0) 65%),linear-gradient(170deg,#e2f3e3 0%,#cfe9d4 50%,#bfe0c8 100%)',
+                  aro='rgba(47,125,87,.22)', base='191,224,200'),
+}
+
+
+def capa(foto, tema, antes, destaque):
+    tipo, arquivo, pos = foto
+    uri, w, h = preparar(tipo, arquivo)
+    t = FOTO_TEMA[tema]
+    titulo = antes + ' ' + destaque
+    selo = ('<div style="position:absolute;top:276px;left:70px;display:flex;background:%s;border-radius:99px;padding:18px 36px 18px 28px">%s</div>'
+            % (t['pill_bg'], MK.lockup(t['pill'], 66)))
+    texto = ('<div class="t" style="font-size:%dpx;line-height:1.04;letter-spacing:-.025em;text-shadow:%s">%s<br><span style="color:%s">%s</span></div>'
+             % (corpo_titulo(titulo), t['sombra'], html.escape(antes, quote=False), t['destaque'], html.escape(destaque, quote=False)))
+    nome = ('<div style="border-top:3px solid %s;padding-top:24px"><div style="font-weight:700;font-size:40px">Luís Manoel</div>'
             '<div style="font-weight:400;font-size:30px">Terapeuta naturopata integrativo</div>'
-            '<div style="font-weight:400;font-size:23px;margin-top:8px">{aviso}</div></div></div></div>').format(**v)
+            '<div style="font-weight:400;font-size:23px;margin-top:8px">%s</div></div>' % (t['linha'], AVISO))
+    # texto dentro da area central 1080x1440, que e o recorte mostrado na grade do perfil
+    if tipo == 'fundo':
+        return ('<div class="art" style="height:1920px;background:#1c0f09;color:%s">'
+                '<div style="position:absolute;inset:0;background:url(%s) %s/cover no-repeat"></div>'
+                '<div style="position:absolute;inset:0;background:linear-gradient(180deg,%s)"></div>%s'
+                '<div style="position:absolute;left:80px;right:80px;bottom:270px;display:flex;flex-direction:column;gap:28px">%s%s</div></div>'
+                % (t['texto'], uri, pos, t['veu'], selo, texto, nome))
+    r = RECORTE_TEMA[tema]
+    return ('<div class="art" style="height:1920px;background:%s;color:%s">'
+            '<div class="ring" style="width:900px;height:900px;right:-330px;top:560px;border-color:%s"></div>'
+            '<div class="ring" style="width:560px;height:560px;left:-250px;top:940px;border-color:%s"></div>'
+            '<img src="%s" style="position:absolute;left:%dpx;top:720px;width:%dpx;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 330px,rgba(0,0,0,.7) 480px,rgba(0,0,0,.25) 630px,transparent 750px)">%s'
+            '<div class="mid" style="position:absolute;left:80px;right:70px;top:414px;height:292px;justify-content:flex-start">%s</div>'
+            '<div style="position:absolute;left:80px;right:80px;top:1450px">%s</div></div>'
+            % (r['fundo'], t['texto'], r['aro'], r['aro'], uri, (1080 - w) // 2, w, selo, texto, nome))
 
 
 def artes_do_dia(d):
@@ -263,10 +340,11 @@ def artes_do_dia(d):
             nome = '%s/%s_capa_%s.jpg' % (mes, iso, it['tipo'])
             it['artes'] = [nome]
             limpo = it['titulo'].replace('Chamada: ', '')
-            if it['tipo'] == 'reels' and d['n'] in CAPAS_FOTO:
-                out.append((nome, 1920, capa_foto(d['n'], it['tema'])))
-                continue
-            out.append((nome, 1920, peca(it['tema'], 1920, 'Saúde intestinal', '', '<div class="kick">%s</div>%s' % ('Assista' if it['tipo'] == 'reels' else 'Hoje', tit(limpo, 124)))))
+            if it['tipo'] == 'reels' and d['n'] in CAPAS_FIXAS:
+                foto, antes, destaque = CAPAS_FIXAS[d['n']]
+            else:
+                foto, (antes, destaque) = it['foto'], partir(limpo)
+            out.append((nome, 1920, capa(foto, it['tema'], antes, destaque)))
     return out
 
 
@@ -303,12 +381,12 @@ def planilhas(dias):
     for mes in (1, 2, 3):
         with io.open(os.path.join(ARTES, 'programacao-mes-%d.csv' % mes), 'w', encoding='utf-8-sig', newline='') as f:
             w = csv.writer(f, delimiter=';')
-            w.writerow(['Dia', 'Hora sugerida', 'Fase', 'Tipo', 'Formato', 'Redes', 'Título', 'Arquivos de arte', 'Legenda', 'Vídeo', 'Lote de gravação', 'Funil', 'Técnica'])
+            w.writerow(['Dia', 'Hora sugerida', 'Fase', 'Tipo', 'Formato', 'Redes', 'Título', 'Arquivos de arte', 'Legenda', 'Vídeo', 'Lote de gravação', 'Funil', 'Técnica', 'Origem', 'Referência', 'Frase do público'])
             for d in [x for x in dias if x['fase'] == mes]:
                 for it in d['itens']:
                     w.writerow([d['n'], it['hora'], FASES[d['fase']], it['nome'], it['formato'].replace('×', 'x'),
                                 ', '.join(it['redes']), it['titulo'], ' | '.join(os.path.basename(a) for a in it['artes']), it['legenda'],
-                                'A gravar' if 'falas' in it else '', it.get('lote', ''), it['funil'], it['tecnica']])
+                                'A gravar' if 'falas' in it else '', it.get('lote', ''), it['funil'], it['tecnica'], it['origem'], it['ref'] or 'sugerida', it['frase']])
 
 
 def roteiros_luis(dias, fase):
@@ -330,8 +408,8 @@ def roteiros_luis(dias, fase):
              'Aviso na tela: "%s"</p><button class="btn" onclick="window.print()">Gerar PDF</button><p style="font-size:14px">Na janela de impressão, escolha <b>Salvar como PDF</b>.</p>%s'
              % (fase, FASES[fase], AVISO, ''.join(blocos)))
     pagina = ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">'
-              '<title>Luís Manoel · Roteiros do mês %d</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet"><style>'
-              % fase + G1['DOC_CSS'] + '</style></head><body><main>' + corpo + '</main></body></html>\n')
+              '<title>Desparasitação Descomplicada · Roteiros do mês %d</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet"><style>'
+              % fase + G1['DOC_CSS'] + '</style>' + MK.FAVICON + '</head><body><main>' + MK.FAIXA + corpo + '</main></body></html>\n')
     io.open(os.path.join(ROOT, 'calendario', 'roteiros-luis-mes%d.html' % fase), 'w', encoding='utf-8', newline='\n').write(pagina)
     return n
 
@@ -365,6 +443,15 @@ def main():
     assert all(v == 30 for v in cont.values()), cont
     classificar(dias)
     temas(dias)
+    videos = [it for d in dias for it in d['itens'] if 'falas' in it]
+    for k, it in enumerate(videos[2:]):
+        it['foto'] = RODIZIO[k % len(RODIZIO)]
+    for it in videos[:2]:
+        it['foto'] = RODIZIO[0]
+    achados = [it for it in videos if it['titulo'] in PRIMEIRA_PESSOA]
+    assert len(achados) == len(PRIMEIRA_PESSOA), [it['titulo'] for it in achados]
+    for it in achados:
+        it['foto'] = JALECO
     pecas = [p for d in dias for p in artes_do_dia(d)]
     conta = {}
     for d in dias:

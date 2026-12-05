@@ -55,3 +55,20 @@ def etapas_carrossel(tec, total):
     capa, miolo, fim = CAR[tec]
     n = total - 2
     return [capa] + [miolo[i * len(miolo) // n] for i in range(n)] + [fim]
+
+
+# origem de cada peca (dor, desejo ou objecao). Os Reels do mes 1 herdam do arquivo .md; o resto e classificacao sugerida.
+def _o(dor, desejo, objecao):
+    r = _d(dor, 'Dor')
+    r.update(_d(desejo, 'Desejo'))
+    r.update(_d(objecao, 'Objeção'))
+    return r
+
+
+ORIGEM = _o(
+    # dor
+    'Abertura C1 C2 C3 C7 20/12 27/12 07/01 11/01 12/01 14/01 16/01 23/01 25/01 06/01 13/01 15/01 27/01 17/01 08/02 09/02 18/02',
+    # desejo
+    'C4 C6 C8 13/12 03/01 05/01 09/01 19/01 04/02 08/01 20/01 29/01 10/01 06/02 13/02 15/02 16/02 20/02 01/03 06/03 05/02 12/02 17/02 19/02 03/03 07/02 14/02',
+    # objecao
+    'C5 18/01 21/01 26/01 28/01 30/01 01/02 02/02 22/01 03/02 24/01 31/01 11/02 22/02 23/02 25/02 27/02 02/03 04/03 10/02 24/02 26/02 05/03 21/02 28/02')
