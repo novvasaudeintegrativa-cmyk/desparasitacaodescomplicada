@@ -358,7 +358,7 @@ def documento_luis(por):
             ''.join('<div class="f"><span>%s</span><div>%s</div></div>' % (e(t), e(fa)) for t, fa in falas), extra))
     corpo = ('''<h1>Luís, seus<br>30 vídeos</h1>
 <p>Luís, o objetivo deste primeiro mês é <b>fazer o Instagram, o TikTok e o YouTube Shorts crescerem</b> com conteúdo útil, sem vender nada. O que precisamos de você é constância: um vídeo para cada dia. <b>A gravação será em 3 lotes, 10 vídeos por dia</b>, para não pesar na sua rotina.</p>
-<div class="acoes"><a class="btn" href="calendario.html">Ver o calendário</a> <button type="button" class="btn" onclick="window.print()">Gerar PDF</button> <a class="btn sec" href="roteiros-30-dias-luis.pdf" download>Baixar PDF pronto</a><p class="dica">Em "Gerar PDF", escolha o destino <b>Salvar como PDF</b> na janela de impressão.</p></div>
+<div class="acoes"><button type="button" class="btn" onclick="window.print()">Gerar PDF</button> <a class="btn sec" href="roteiros-30-dias-luis.pdf" download>Baixar PDF pronto</a><p class="dica">Em "Gerar PDF", escolha o destino <b>Salvar como PDF</b> na janela de impressão.</p></div>
 <h2>Onde os vídeos vão aparecer</h2>
 <p>No <b>Instagram</b>, no <b>TikTok</b> e no <b>YouTube Shorts</b>. Você grava uma vez só e a equipe publica. Por isso, não cite o nome de uma rede na fala: diga "segue o perfil" e "escreve nos comentários".</p>
 <h2>Para combinarmos antes de começar</h2>
