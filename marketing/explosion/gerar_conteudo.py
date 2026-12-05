@@ -96,16 +96,16 @@ CARROS = {
 STORIES = {
     '09/12': ('Convite para o carrossel: comece aqui', ['Se você chegou agora, seja bem-vinda.', 'Fiz um post explicando o que você vai encontrar aqui no perfil.', 'Passa lá, e comenta a sua dúvida.'], 'Comece aqui'),
     '11/12': ('O que anotar antes da consulta', ['Você vai a uma consulta e na hora esquece o que queria falar?', 'Coloquei no post de hoje o que vale anotar antes.', 'Salva para a próxima.'], 'Anote antes da consulta'),
-    '13/12': ('Bastidor e caixinha de perguntas', ['Hoje quero te mostrar um pouco de onde eu preparo esses conteúdos.', 'E quero ouvir você: qual é a sua maior dúvida sobre saúde intestinal?', 'Escreve na caixinha aqui embaixo.'], 'Qual é a sua dúvida?'),
+    '13/12': ('Bastidor e sua pergunta', ['Hoje quero te mostrar um pouco de onde eu preparo esses conteúdos.', 'E quero ouvir você: qual é a sua maior dúvida sobre saúde intestinal?', 'Escreve aqui nos comentários.'], 'Qual é a sua dúvida?'),
     '16/12': ('FODMAPs em linguagem simples', ['Já ouviu falar em FODMAPs?', 'Expliquei no post de hoje, sem complicação.', 'E um aviso: não saia cortando alimentos por conta própria.'], 'FODMAPs sem complicação'),
     '18/12': ('Uma refeição com mais atenção', ['Pensa na sua última refeição: você estava no celular?', 'No post de hoje tem um passo a passo simples de atenção.', 'Testa hoje e me conta.'], 'Refeição com atenção'),
-    '20/12': ('Respondendo a caixinha', ['Chegou esta pergunta aqui: [ler a pergunta escolhida].', '[Explicar de forma geral, em linguagem simples, sem avaliar o caso da pessoa.]', 'Para o seu caso, converse com um profissional. Pode mandar a próxima pergunta.'], 'Você perguntou'),
+    '20/12': ('Respondendo uma pergunta', ['Chegou esta pergunta aqui: [ler a pergunta escolhida].', '[Explicar de forma geral, em linguagem simples, sem avaliar o caso da pessoa.]', 'Para o seu caso, converse com um profissional. Pode mandar a próxima pergunta.'], 'Você perguntou'),
     '23/12': ('Natural também tem contraindicação', ['Se é natural, pode usar à vontade? Não.', 'No post de hoje explico por que planta também pede cuidado.', 'Envia para quem usa chá todo dia.'], 'Natural pede cuidado'),
     '25/12': ('Mensagem de Natal', ['Passando para te desejar um Natal de paz.', 'Aproveita a mesa com calma e sem culpa.', 'Um abraço meu para você e sua família.'], 'Feliz Natal'),
-    '27/12': ('Como você está depois da festa?', ['Passou o Natal. Como você está hoje?', 'Nada de castigo ou dieta radical: volta para a sua rotina com calma.', 'Responde a enquete: leve ou pesada?'], 'Leve ou pesada?'),
+    '27/12': ('Como você está depois da festa?', ['Passou o Natal. Como você está hoje?', 'Nada de castigo ou dieta radical: volta para a sua rotina com calma.', 'Me responde nos comentários: leve ou pesada?'], 'Leve ou pesada?'),
     '30/12': ('5 perguntas antes de começar', ['Ano novo e muita gente querendo começar alguma coisa.', 'Antes, faça cinco perguntas. Estão no post de hoje.', 'Salva para consultar.'], '5 perguntas'),
     '01/01': ('Mensagem de ano novo', ['Feliz ano novo.', 'Sem promessa impossível: escolhe um hábito pequeno para começar.', 'Me conta nos comentários qual vai ser o seu.'], 'Um hábito só'),
-    '03/01': ('O que você quer ver em janeiro', ['Quero montar os próximos conteúdos com você.', 'O que você quer que eu explique em janeiro?', 'Escreve na caixinha.'], 'O que você quer ver?'),
+    '03/01': ('O que você quer ver em janeiro', ['Quero montar os próximos conteúdos com você.', 'O que você quer que eu explique em janeiro?', 'Escreve nos comentários.'], 'O que você quer ver?'),
     '05/01': ('Agradecimento dos 30 dias', ['Faz um mês que estamos conversando mais por aqui, e eu quero agradecer.', 'Suas perguntas ajudam muita gente que tem a mesma dúvida.', 'Continua comigo, e envia o perfil para quem precisa dessa conversa.'], 'Obrigado'),
 }
 NO_DIA = ['20/12', '05/01']  # gravar no proprio dia
@@ -115,9 +115,9 @@ TEMPOS = ['0–7s', '7–20s', '20–30s']
 R = 'Reels'; C = 'Carrossel'; S = 'Stories'
 DIAS = [
     ('07/12', 'Seg', 1, R, 'Abertura', 'Fixar no perfil'), ('08/12', 'Ter', 1, R, 'Dor 1', ''), ('09/12', 'Qua', 1, C, 'C1', 'Fixar no perfil'),
-    ('10/12', 'Qui', 1, R, 'Dor 5', ''), ('11/12', 'Sex', 1, C, 'C2', ''), ('12/12', 'Sáb', 1, R, 'Desejo 1', ''), ('13/12', 'Dom', 1, S, '', 'Bastidor e caixinha de perguntas'),
+    ('10/12', 'Qui', 1, R, 'Dor 5', ''), ('11/12', 'Sex', 1, C, 'C2', ''), ('12/12', 'Sáb', 1, R, 'Desejo 1', ''), ('13/12', 'Dom', 1, S, '', 'Bastidor e pergunta aos seguidores'),
     ('14/12', 'Seg', 2, R, 'Desejo 14', ''), ('15/12', 'Ter', 2, R, 'Dor 4', ''), ('16/12', 'Qua', 2, C, 'C3', ''),
-    ('17/12', 'Qui', 2, R, 'Desejo 6', ''), ('18/12', 'Sex', 2, C, 'C4', ''), ('19/12', 'Sáb', 2, R, 'Desejo 15', 'Dia de gravar o 2º lote'), ('20/12', 'Dom', 2, S, '', 'Responder a caixinha em vídeo'),
+    ('17/12', 'Qui', 2, R, 'Desejo 6', ''), ('18/12', 'Sex', 2, C, 'C4', ''), ('19/12', 'Sáb', 2, R, 'Desejo 15', 'Dia de gravar o 2º lote'), ('20/12', 'Dom', 2, S, '', 'Responder uma pergunta em vídeo'),
     ('21/12', 'Seg', 3, R, 'Objeção 16', ''), ('22/12', 'Ter', 3, R, 'Objeção 17', ''), ('23/12', 'Qua', 3, C, 'C5', ''),
     ('24/12', 'Qui', 3, R, 'Desejo 5', 'Programar antes'), ('25/12', 'Sex', 3, C, 'C6', 'Programar antes'), ('26/12', 'Sáb', 3, R, 'Dor 12', 'Programar antes'), ('27/12', 'Dom', 3, S, '', 'Enquete leve'),
     ('28/12', 'Seg', 4, R, 'Dor 7', ''), ('29/12', 'Ter', 4, R, 'Desejo 19', ''), ('30/12', 'Qua', 4, C, 'C7', ''),
@@ -198,7 +198,7 @@ footer{padding:30px 0 50px;color:#a0877c;font-size:14px}
 <div class="card"><span class="num">2</span><h3>Gravar</h3><span class="tag">Luís · 10 min por vídeo</span><ul><li>Enquadrar do peito para cima, olhando para a lente.</li><li>Um bloco de fala por vez; errou, repete só o bloco.</li><li>Microfone de lapela ou celular a menos de 1 metro.</li><li>Deixar 2 segundos de silêncio no começo e no fim.</li></ul></div>
 <div class="card"><span class="num">3</span><h3>Editar</h3><span class="tag">Edição · 20 min por vídeo</span><ul><li>CapCut, 1080×1920, cortar pausas.</li><li>Legenda automática, corrigida à mão.</li><li>Título na tela nos 3 primeiros segundos.</li><li>Fixo: "Conteúdo educativo. Não substitui avaliação profissional."</li></ul></div>
 <div class="card"><span class="num">4</span><h3>Revisar</h3><span class="tag">Marketing e Luís</span><ul><li>Sem promessa de cura, resultado ou prazo.</li><li>Nada dizendo que a pessoa "tem" uma condição, sem nome de doença.</li><li>Um convite só no final: seguir, salvar, enviar ou comentar.</li><li>Casos do consultório só com autorização.</li></ul></div>
-<div class="card"><span class="num">5</span><h3>Publicar</h3><span class="tag">Marketing · 15 min por dia</span><ul><li>Instagram, TikTok e Shorts, com a legenda do roteiro. Sem marca d'água de outro app.</li><li>Sugestão de horário: entre 18h e 20h; ajustar pelos Insights.</li><li>Responder comentários e directs no mesmo dia.</li><li>Anotar envios, salvamentos e seguidores que o post trouxe.</li></ul></div>
+<div class="card"><span class="num">5</span><h3>Publicar</h3><span class="tag">Marketing · 15 min por dia</span><ul><li>Instagram, TikTok e Shorts, com a legenda do roteiro. Sem marca d'água de outro app. No TikTok, o carrossel vai no modo foto.</li><li>Sugestão de horário: entre 18h e 20h; ajustar pelos Insights.</li><li>Responder comentários e directs no mesmo dia.</li><li>Anotar envios, salvamentos e seguidores que o post trouxe.</li></ul></div>
 </div></div></section>
 
 <section id="crescer"><div class="wrap"><span class="eye">Todo domingo, 20 minutos</span><h2>O que medir para <b>crescer</b></h2>
@@ -321,7 +321,7 @@ def documento_luis(por):
             falas = [(f[0].split('·')[0].strip(), f[1]) for f in v['falas']]
         else:
             titulo, f, tela = STORIES[data]
-            tipo, legenda = 'Stories · até 30 s', ''
+            tipo, legenda = 'Vídeo curto · até 30 s', ''
             falas = list(zip(TEMPOS, f))
         quando = 'Gravar no próprio dia' if data in NO_DIA else ('Lote 1' if n <= 14 else 'Lote 2')
         linhas.append('<tr><td>%d</td><td>%s %s</td><td>%s</td><td>%s</td><td><span class="box"></span></td></tr>' % (n, dia, data, tipo.split(' ·')[0], e(titulo)))
@@ -332,8 +332,14 @@ def documento_luis(por):
             n, DIAS_SEMANA[dia], data, tipo, quando, e(titulo),
             ''.join('<div class="f"><span>%s</span><div>%s</div></div>' % (e(t), e(fa)) for t, fa in falas), extra))
     corpo = ('''<h1>Luís, seus 30 vídeos<br>de 07/12 a 05/01</h1>
-<p>Luís, o objetivo deste primeiro mês é <b>fazer o Instagram crescer</b> com conteúdo útil, sem vender nada. O que precisamos de você é constância: um vídeo para cada dia, gravados em lote para não pesar na sua rotina.</p>
+<p>Luís, o objetivo deste primeiro mês é <b>fazer o Instagram e o TikTok crescerem</b> com conteúdo útil, sem vender nada. O que precisamos de você é constância: um vídeo para cada dia, gravados em lote para não pesar na sua rotina.</p>
 <div class="acoes"><button type="button" class="btn" onclick="window.print()">Gerar PDF</button> <a class="btn sec" href="roteiros-30-dias-luis.pdf" download>Baixar PDF pronto</a><p class="dica">Em "Gerar PDF", escolha o destino <b>Salvar como PDF</b> na janela de impressão.</p></div>
+<h2>Onde os vídeos vão aparecer</h2>
+<ul><li><b>Instagram:</b> Reels e stories.</li>
+<li><b>TikTok:</b> os mesmos vídeos serão distribuídos lá também.</li>
+<li><b>YouTube Shorts:</b> os mesmos vídeos.</li>
+<li>Você grava <b>uma vez só</b>; a equipe publica em cada rede.</li>
+<li>Por isso, não cite o nome de uma rede na fala. Diga "segue o perfil" e "escreve nos comentários".</li></ul>
 <h2>O que pedimos</h2>
 <ul><li><b>Lote 1, até domingo 06/12:</b> vídeos 1 a 13 (cerca de 2 horas). Se não der tudo, grave primeiro os vídeos 1 a 4.</li>
 <li><b>Lote 2, no sábado 19/12:</b> vídeos 15 a 29 (cerca de 2 horas).</li>
@@ -341,6 +347,7 @@ def documento_luis(por):
 <li>Enviar os arquivos originais para a equipe, com o número do vídeo no nome. A equipe edita, legenda e publica.</li></ul>
 <h2>Como gravar</h2>
 <ul><li>Celular na vertical, na altura dos olhos, enquadrando do peito para cima.</li>
+<li>Grave direto na câmera do celular, não dentro do aplicativo, para o arquivo sair sem marca d'água.</li>
 <li>Luz de janela de frente, ambiente silencioso, lente limpa.</li>
 <li>Olhe para a lente. Fale um bloco por vez; se errar, repita só aquele bloco.</li>
 <li>Espere 2 segundos antes de começar e depois de terminar.</li>
