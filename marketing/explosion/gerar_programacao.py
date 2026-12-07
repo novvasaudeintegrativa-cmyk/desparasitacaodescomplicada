@@ -414,6 +414,28 @@ def roteiros_luis(dias, fase):
     return n
 
 
+def dados_meses(dias):
+    """arquivos de dados usados pelos botoes de mes da central (equipe) e do calendario do Luis"""
+    def grava(nome, var, obj):
+        js = 'var %s=%s;\n' % (var, json.dumps(obj, ensure_ascii=False).replace('</', '<\\/'))
+        io.open(os.path.join(ROOT, 'calendario', nome), 'w', encoding='utf-8', newline='\n').write(js)
+    campos = ('tipo', 'nome', 'titulo', 'redes', 'tecnica', 'origem', 'ref', 'falas', 'laminas', 'apoio', 'legenda')
+    grava('dados-meses.js', 'MESES', {str(m): [{'n': d['n'], 'itens': [{k: it[k] for k in campos if k in it} for it in d['itens']]}
+                                              for d in dias if d['fase'] == m] for m in (2, 3)})
+    # para o Luis: so os videos, sem tecnica, funil ou origem
+    sigla = {'IG Reels': 'IG', 'IG Stories': 'IG', 'TikTok': 'TT', 'YouTube Shorts': 'YT'}
+    luis = {}
+    for m in (2, 3):
+        lista = []
+        for i, d in enumerate([x for x in dias if x['fase'] == m], 1):
+            v = next(it for it in d['itens'] if 'falas' in it)
+            car = next((it['titulo'] for it in d['itens'] if it['tipo'] == 'carrossel'), '')
+            lista.append({'n': d['n'], 'v': i, 'principal': v['tipo'] == 'reels', 'titulo': v['titulo'], 'tela': v['titulo'].replace('Chamada: ', ''),
+                          'falas': v['falas'], 'redes': [sigla[r] for r in v['redes']], 'quando': 'Lote %d' % v['lote'], 'carrossel': car})
+        luis[str(m)] = lista
+    grava('dados-luis.js', 'MESES_LUIS', luis)
+
+
 def pagina(dias):
     modelo = io.open(os.path.join(AQUI, 'programacao_modelo.html'), encoding='utf-8').read()
     publico = [{k: v for k, v in d.items() if k != 'iso'} for d in dias]
@@ -467,6 +489,7 @@ def main():
         else:
             render(pecas)
     planilhas(dias)
+    dados_meses(dias)
     for fase in (2, 3):
         print('roteiros mes', fase, roteiros_luis(dias, fase), 'videos')
     pagina(dias)
