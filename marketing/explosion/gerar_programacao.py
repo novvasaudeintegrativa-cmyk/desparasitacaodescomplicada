@@ -35,13 +35,13 @@ def leg(*partes):
 
 def video(titulo, falas, legenda, redes, curto):
     ig = 'IG Stories' if curto else 'IG Reels'
-    return {'tipo': 'curto' if curto else 'reels', 'nome': 'Vídeo curto' if curto else 'Reels', 'formato': '1080×1920',
+    return {'tipo': 'curto' if curto else 'reels', 'nome': 'Story' if curto else 'Reels', 'formato': '1080×1920',
             'hora': '19:00' if curto else '18:00', 'redes': [ig] + redes, 'titulo': titulo,
             'falas': [list(x) for x in zip(T30 if curto else T50, falas)], 'legenda': legenda}
 
 
 def carrossel(titulo, laminas, legenda):
-    return {'tipo': 'carrossel', 'nome': 'Carrossel', 'formato': '1080×1440', 'hora': '12:00', 'redes': ['IG Feed', 'TikTok (fotos)'],
+    return {'tipo': 'carrossel', 'nome': 'Feed · carrossel', 'formato': '1080×1440', 'hora': '12:00', 'redes': ['IG Feed', 'TikTok (fotos)'],
             'titulo': titulo, 'laminas': laminas, 'legenda': legenda}
 
 
@@ -377,6 +377,9 @@ def render(pecas):
 
 
 # ------------------------------------------------------------------ planilhas, roteiros e pagina
+CANAL = {'IG Reels': 'Reels', 'IG Stories': 'Story', 'IG Feed': 'Feed', 'TikTok': 'TikTok', 'TikTok (fotos)': 'TikTok', 'YouTube Shorts': 'Shorts'}
+
+
 def planilhas(dias):
     for mes in (1, 2, 3):
         with io.open(os.path.join(ARTES, 'programacao-mes-%d.csv' % mes), 'w', encoding='utf-8-sig', newline='') as f:
@@ -385,7 +388,7 @@ def planilhas(dias):
             for d in [x for x in dias if x['fase'] == mes]:
                 for it in d['itens']:
                     w.writerow([d['n'], it['hora'], FASES[d['fase']], it['nome'], it['formato'].replace('×', 'x'),
-                                ', '.join(it['redes']), it['titulo'], ' | '.join(os.path.basename(a) for a in it['artes']), it['legenda'],
+                                ', '.join(CANAL[r] for r in it['redes']), it['titulo'], ' | '.join(os.path.basename(a) for a in it['artes']), it['legenda'],
                                 'A gravar' if 'falas' in it else '', it.get('lote', ''), it['funil'], it['tecnica'], it['origem'], it['ref'] or 'sugerida', it['frase']])
 
 
@@ -399,11 +402,11 @@ def roteiros_luis(dias, fase):
             n += 1
             if (n - 1) % 10 == 0:
                 blocos.append('<h2>Lote %d · vídeos %d a %d</h2>' % ((n - 1) // 10 + 1, n, n + 9))
-            redes = ' · '.join(it['redes']).replace('IG ', 'Instagram ')
+            redes = ' · '.join(CANAL[r] for r in it['redes'])
             blocos.append('<div class="v"><div class="top"><span>Vídeo %d · dia %d</span><span>%s</span></div><h3>%s</h3>%s<div class="x">Publica em: <b>%s</b></div></div>' % (
-                n, d['n'], 'Principal · até 50 s' if it['tipo'] == 'reels' else 'Curto · até 30 s', e(it['titulo']),
+                n, d['n'], 'Reels · até 50 s' if it['tipo'] == 'reels' else 'Story · até 30 s', e(it['titulo']),
                 ''.join('<div class="f"><span>%s</span><div>%s</div></div>' % (t, e(x)) for t, x in it['falas']), redes))
-    corpo = ('<h1>Luís, seus vídeos<br>do mês %d</h1><p>Fase: <b>%s</b>. Os vídeos vão para Instagram, TikTok e YouTube Shorts, conforme indicado em cada um. '
+    corpo = ('<h1>Luís, seus vídeos<br>do mês %d</h1><p>Fase: <b>%s</b>. Os vídeos vão para Reels, Story, TikTok e Shorts, conforme indicado em cada um. '
              'São <b>3 lotes de gravação, 10 vídeos por dia</b>. Grave direto na câmera do celular, na vertical (1080×1920). Pode falar com as suas palavras, sem prometer cura, resultado ou prazo. '
              'Aviso na tela: "%s"</p><button class="btn" onclick="window.print()">Gerar PDF</button><p style="font-size:14px">Na janela de impressão, escolha <b>Salvar como PDF</b>.</p>%s'
              % (fase, FASES[fase], AVISO, ''.join(blocos)))

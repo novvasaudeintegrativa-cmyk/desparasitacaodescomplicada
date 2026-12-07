@@ -25,7 +25,7 @@ button.on,button:hover,a.b:hover{background:#c4441b;border-color:#c4441b;color:#
 .ev{all:unset;box-sizing:border-box;display:block;cursor:pointer;border-radius:9px;padding:6px 8px;font-size:12px;line-height:1.25;color:#fff;overflow-wrap:break-word}
 .ev:hover,.ev:focus-visible{outline:2px solid #2b1d17}
 .ev b{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;opacity:.92}
-.reels{background:#c4441b}.curto{background:#6a50b8}.carrossel{background:#17756a}.feed{background:#8a6400}
+.reels{background:#c4441b}.curto{background:#6a50b8}.carrossel,.feed{background:#17756a}
 .ev.ok{opacity:.45}.ev.ok b:after{content:" ✓"}
 dialog{border:0;border-radius:22px;padding:0;width:min(1000px,96vw);max-height:92vh;margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.3);color:inherit;background:#fffaf6}
 dialog::backdrop{background:rgba(43,29,23,.55)}
@@ -74,13 +74,12 @@ label{font-size:14px;font-weight:600;display:flex;gap:6px;align-items:center}
 @media(max-width:860px){.cal{display:block;border:0;background:none}.day.out{display:none}.day{min-height:0;background:#fff;border:1px solid #f2d9ca;border-radius:14px;margin-bottom:9px;padding:10px}.ev{font-size:14.5px;padding:10px 12px}.cards{grid-template-columns:1fr 1fr}}
 </style><link rel="icon" type="image/svg+xml" href="../imgs/marca/favicon.svg"></head><body><main><div class="marca" style="display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#f08a62,#e0603a 55%,#c4441b);border-radius:18px;padding:15px 22px;margin-bottom:20px;-webkit-print-color-adjust:exact;print-color-adjust:exact"><img src="../imgs/marca/icone.svg" alt="" style="height:46px"><img src="../imgs/marca/logo-texto.svg" alt="Desparasitação Descomplicada" style="height:43px"></div>
 <h1>Programação de <b>3 meses</b>, dia a dia</h1>
-<p class="sub"><b>Material de revisão da equipe.</b> 90 dias de conteúdo, com a etapa do funil e a técnica de copy de cada peça. Toque em uma publicação para ver a prévia no Instagram, a arte, a legenda e o roteiro. Carrosséis e feeds em 1080×1440; capas de Reels, TikTok e vídeos curtos em 1080×1920. Os vídeos podem ser anexados depois.</p>
+<p class="sub"><b>Material de revisão da equipe.</b> 90 dias de conteúdo, com a etapa do funil e a técnica de copy de cada peça. Toque em uma publicação para ver a prévia no Instagram, a arte, a legenda e o roteiro. Carrosséis e feeds em 1080×1440; capas de Reels e Story em 1080×1920. Os vídeos podem ser anexados depois.</p>
 <div class="tools"><a class="b" href="funil.html">Funil</a><a class="b" href="roteiros-luis.html">Roteiros do mês 1</a><a class="b" href="roteiros-luis-mes2.html">Roteiros do mês 2</a><a class="b" href="roteiros-luis-mes3.html">Roteiros do mês 3</a><a class="b" href="diario-7-dias.html">Diário de 7 dias</a></div>
 <div class="cards" id="stats"></div>
 <div class="tools" id="meses"></div>
-<div class="tools" id="tipos"></div>
 <div class="tools" id="canais"></div>
-<div class="leg-cn">Onde cada publicação sai:<span class="cn cR">Reels</span><span class="cn cS">Story</span><span class="cn cF">Feed</span> (Instagram)<span class="cn cT">TikTok</span><span class="cn cY">YouTube Shorts</span></div>
+<div class="leg-cn">Onde cada publicação sai:<span class="cn cR">Reels</span><span class="cn cS">Story</span><span class="cn cF">Feed</span> (Instagram)<span class="cn cT">TikTok</span><span class="cn cY">Shorts</span></div>
 <div class="tools"><label>Técnica <select id="tec"></select></label><label>Origem <select id="ori"></select></label></div>
 <div id="cals"></div>
 </main>
@@ -91,8 +90,8 @@ var $=function(i){return document.getElementById(i)};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var st={};try{st=JSON.parse(localStorage.getItem('programacao')||'{}')}catch(e){}
 function save(){try{localStorage.setItem('programacao',JSON.stringify(st))}catch(e){}}
-var mesSel='1',tipoSel='',canSel='',tecSel='',oriSel='',atual=0,foco=0;
-var CANAIS={'IG Reels':['cR','Reels'],'IG Stories':['cS','Story'],'IG Feed':['cF','Feed'],'TikTok':['cT','TikTok'],'TikTok (fotos)':['cT','TikTok fotos'],'YouTube Shorts':['cY','YouTube Shorts']};
+var mesSel='1',canSel='',tecSel='',oriSel='',atual=0,foco=0;
+var CANAIS={'IG Reels':['cR','Reels'],'IG Stories':['cS','Story'],'IG Feed':['cF','Feed'],'TikTok':['cT','TikTok'],'TikTok (fotos)':['cT','TikTok'],'YouTube Shorts':['cY','Shorts']};
 function canais(it){var s=el('span');it.redes.forEach(function(r){var c=CANAIS[r];s.appendChild(el('span','cn '+c[0],c[1]))});return s}
 function chave(d,it,s){return 'd'+d.n+'|'+it.tipo+'|'+s}
 function stats(){var s=$('stats');s.textContent='';var t=0,p=0,v=0,va=0,a=0,ap=0;D.dias.forEach(function(d){d.itens.forEach(function(it){t++;if(st[chave(d,it,'r')])ap++;if(st[chave(d,it,'p')])p++;if(it.falas){v++;if(st[chave(d,it,'v')])va++}a+=it.artes.length})});
@@ -101,13 +100,12 @@ function botoes(box,lista,sel,fn){box.textContent='';lista.forEach(function(x){v
 function barras(){
  botoes($('meses'),[['1','Mês 1'],['2','Mês 2'],['3','Mês 3'],['','Todos']],mesSel,function(m){mesSel=m;barras();desenhar()});
  if(mesSel){$('meses').appendChild(el('span','sep'));var a=el('a','b','Baixar planilha do mês (CSV)');a.href='artes/programacao-mes-'+mesSel+'.csv';a.setAttribute('download','');$('meses').appendChild(a)}
- botoes($('tipos'),[['','Tudo'],['reels','Vídeos principais'],['curto','Vídeos curtos'],['carrossel','Carrosséis'],['feed','Posts únicos']],tipoSel,function(t){tipoSel=t;barras();desenhar()});
- botoes($('canais'),[['','Todos os canais'],['IG Reels','Instagram Reels'],['IG Stories','Instagram Stories'],['IG Feed','Instagram Feed'],['TikTok','TikTok'],['YouTube Shorts','YouTube Shorts']],canSel,function(c){canSel=c;barras();desenhar()})}
+ botoes($('canais'),[['','Tudo'],['IG Reels','Reels'],['IG Stories','Story'],['IG Feed','Feed'],['TikTok','TikTok'],['YouTube Shorts','Shorts']],canSel,function(c){canSel=c;barras();desenhar()})}
 function desenhar(){var box=$('cals');box.textContent='';
  ['1','2','3'].filter(function(m){return!mesSel||m===mesSel}).forEach(function(m){
   var s=el('section','mes');s.appendChild(el('h2',null,'Mês '+m+' · '+D.fases[m]+' · '+D.funil[m][0]+' de funil'));s.appendChild(el('p','obj',D.funil[m][1]));var c=el('div','cal'),q0=0;
   D.dias.forEach(function(d,idx){if(String(d.fase)!==m)return;q0++;var q=el('div','day'),h=el('div','dn');h.appendChild(el('span',null,'Dia '+d.n));h.appendChild(el('small',null,'Semana '+Math.ceil(q0/7)));q.appendChild(h);
-   d.itens.forEach(function(it,k){if(tipoSel&&it.tipo!==tipoSel)return;if(tecSel&&it.tecnica!==tecSel)return;if(oriSel&&it.origem!==oriSel)return;if(canSel&&!it.redes.some(function(r){return r.indexOf(canSel)===0}))return;var b=el('button','ev '+it.tipo+(st[chave(d,it,'p')]?' ok':''));b.type='button';b.appendChild(el('b',null,it.hora+' · '+it.nome));b.appendChild(document.createTextNode(it.titulo));b.appendChild(canais(it));var tg=el('span');tg.appendChild(el('span','tg',it.funil));tg.appendChild(el('span','tg',it.tecnica));tg.appendChild(el('span','tg '+({Dor:'oDo',Desejo:'oDe'}[it.origem]||'oO'),it.ref||it.origem));b.appendChild(tg);b.onclick=function(){abrir(idx,k)};q.appendChild(b)});
+   d.itens.forEach(function(it,k){if(tecSel&&it.tecnica!==tecSel)return;if(oriSel&&it.origem!==oriSel)return;if(canSel&&!it.redes.some(function(r){return r.indexOf(canSel)===0}))return;var b=el('button','ev '+it.tipo+(st[chave(d,it,'p')]?' ok':''));b.type='button';b.appendChild(el('b',null,it.hora+' · '+it.nome));b.appendChild(document.createTextNode(it.titulo));b.appendChild(canais(it));var tg=el('span');tg.appendChild(el('span','tg',it.funil));tg.appendChild(el('span','tg',it.tecnica));tg.appendChild(el('span','tg '+({Dor:'oDo',Desejo:'oDe'}[it.origem]||'oO'),it.ref||it.origem));b.appendChild(tg);b.onclick=function(){abrir(idx,k)};q.appendChild(b)});
    c.appendChild(q)});
   for(var j=q0;j%7;j++)c.appendChild(el('div','day out'));
   s.appendChild(c);box.appendChild(s)})}

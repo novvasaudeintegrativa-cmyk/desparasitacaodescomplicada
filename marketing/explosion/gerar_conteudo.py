@@ -193,9 +193,9 @@ body.m2 .so1,body.m3 .so1{display:none}body.m1 #painel{display:none}
 <div id="painel"></div>
 
 <section id="redes" class="so1"><div class="wrap"><span class="eye">Equipe de marketing</span><h2>Distribuição <b>por rede</b></h2><div class="grid">
-<div class="card"><h3>Instagram</h3><p>Os 17 vídeos principais como Reels e os 13 curtos nos stories.</p></div>
+<div class="card"><h3>Instagram</h3><p>17 Reels e 13 Story.</p></div>
 <div class="card"><h3>TikTok</h3><p>Os 30 vídeos.</p></div>
-<div class="card"><h3>YouTube Shorts</h3><p>22 vídeos. Os 8 que chamam para um carrossel ficam fora, porque o carrossel não existe lá.</p></div></div></div></section>
+<div class="card"><h3>Shorts</h3><p>22 vídeos. Os 8 que chamam para um carrossel ficam fora, porque o carrossel não existe lá.</p></div></div></div></section>
 
 <section id="base" class="so1"><div class="wrap"><span class="eye">Preparação</span><h2>Antes do <b>dia 1</b></h2><div class="grid">
 <div class="card"><h3>Perfil</h3><ul><li>Nome: Luís Manoel · Terapeuta Naturopata.</li><li>Bio em 3 linhas: "Saúde intestinal em linguagem simples", "O que observar e quais cuidados ter", "Conteúdo educativo".</li><li>Um link só na bio.</li><li>Destaques: Comece aqui, Dúvidas, Bastidores, Cuidados.</li></ul></div>
@@ -216,7 +216,7 @@ body.m2 .so1,body.m3 .so1{display:none}body.m1 #painel{display:none}
 </div></div></section>
 
 <section id="mlabs"><div class="wrap"><span class="eye">Distribuição</span><h2>Publicação pela <b>mLabs</b></h2>
-<p class="lead">Um só lugar para agendar Instagram, TikTok e YouTube Shorts. Assinatura a fazer.</p><div class="grid">
+<p class="lead">Um só lugar para agendar Instagram, TikTok e Shorts. Assinatura a fazer.</p><div class="grid">
 <div class="card"><h3>Assinar</h3><ul><li>Teste grátis de 7 dias, sem cartão.</li><li>R$ 29,90 por mês por marca: valor equivalente do plano anual (anúncio do site). Conferir o valor mensal e o total antes de pagar.</li><li>Caixa de entrada com automações é um adicional pago.</li></ul></div>
 <div class="card"><h3>Conectar as contas</h3><ul><li>Instagram em conta profissional.</li><li>TikTok e canal do YouTube do Luís.</li><li>O Luís autoriza a conexão. Não enviar senha por mensagem.</li></ul></div>
 <div class="card"><h3>Testar nos 7 dias</h3><ul><li>Um Reels, um carrossel e um story agendados.</li><li>O TikTok publicou sozinho, no horário?</li><li>O vídeo saiu como Short (vertical, até 60 s)?</li><li>Story com enquete ou caixinha: se não der para agendar, publicar pelo celular.</li></ul></div>
@@ -272,12 +272,12 @@ function item(r){
  function paint(){var v=store[r.id]||0;st.className='st s'+v;st.textContent=NOMES[v]}
  m.onclick=function(){store[r.id]=((store[r.id]||0)+1)%3;save();paint()};paint();
  return d}
-var DIA={};D.dias.forEach(function(x,n){DIA['Stories '+x[0]]='Vídeo curto · dia '+(n+1)});
+var DIA={};D.dias.forEach(function(x,n){DIA['Stories '+x[0]]='Story · dia '+(n+1)});
 var tipo='',lista=$('lista');
 function render(){var q=$('q').value.toLowerCase(),t=$('tec').value;lista.textContent='';
  var f=D.r.filter(function(r){return(!tipo||r.tipo===tipo)&&(!t||r.tec===t)&&(!q||JSON.stringify(r).toLowerCase().indexOf(q)>-1)});
  f.forEach(function(r){lista.appendChild(item(r))});$('cont').textContent=f.length+' roteiros'}
-[['','Todos'],['Abertura','Abertura'],['Dor','Dores'],['Desejo','Desejos'],['Objeção','Objeções'],['Modelos','10 modelos'],['Stories','Stories']].forEach(function(x,i){var b=el('button',i?'':'on',x[1]);b.type='button';
+[['','Todos'],['Abertura','Abertura'],['Dor','Dores'],['Desejo','Desejos'],['Objeção','Objeções'],['Modelos','10 modelos'],['Stories','Story']].forEach(function(x,i){var b=el('button',i?'':'on',x[1]);b.type='button';
  b.onclick=function(){tipo=x[0];[].forEach.call($('tipos').children,function(c){c.className=''});b.className='on';render()};$('tipos').appendChild(b)});
 D.r.map(function(r){return r.tec}).filter(function(v,i,a){return a.indexOf(v)===i}).forEach(function(t){var o=el('option',null,t);o.value=t;$('tec').appendChild(o)});
 $('q').oninput=render;$('tec').onchange=render;render();
@@ -293,7 +293,7 @@ D.semanas.forEach(function(w,i){var box=el('div');box.style.marginTop='30px';
  box.appendChild(el('span','tag',w[0]+' · '+w[1]));var h=el('h3',null,w[2]);h.style.marginTop='8px';box.appendChild(h);box.appendChild(el('p','mu',w[3]));
  var g=el('div','grid');g.style.gridTemplateColumns='repeat(auto-fill,minmax(240px,1fr))';
  D.dias.forEach(function(x,n){if(x[2]!==i+1)return;var c=el('div','card');c.style.padding='16px';
-  c.appendChild(el('span','tag'+'','Dia '+(n+1)));var f=el('h4',null,x[3]);c.appendChild(f);
+  c.appendChild(el('span','tag'+'','Dia '+(n+1)));var f=el('h4',null,x[3]==='Carrossel'?'Feed · carrossel':x[3]==='Stories'?'Story':x[3]);c.appendChild(f);
   if(x[3]==='Reels')c.appendChild(botao(x[4]));
   else if(x[3]==='Carrossel'){var b=el('button','rbtn',D.carros[x[4]][0]);b.type='button';b.onclick=function(){abrirC(x[4])};c.appendChild(b)}
   if(x[3]!=='Reels'){c.appendChild(botao('Stories '+x[0]))}
@@ -322,7 +322,7 @@ var INFO={
  medir:[['Visitas à página','Se o convite leva até a página'],['Cliques no botão','Se a página convence'],['Vendas por origem','Qual rede e qual vídeo vendem'],['Dúvidas no WhatsApp','Que objeção ainda falta responder']],
  passa:'No fim do mês, comparar vendas por origem e decidir o que repetir.',
  semanas:['Apresentar o método','Mostrar por dentro','Responder objeções','Convite direto']}};
-var CANAL={'IG Reels':'Reels','IG Stories':'Story','IG Feed':'Feed','TikTok':'TikTok','TikTok (fotos)':'TikTok fotos','YouTube Shorts':'YouTube Shorts'};
+var CANAL={'IG Reels':'Reels','IG Stories':'Story','IG Feed':'Feed','TikTok':'TikTok','TikTok (fotos)':'TikTok','YouTube Shorts':'Shorts'};
 function secao(eye,titulo,forte){var s=el('section'),w=el('div','wrap');s.appendChild(w);w.appendChild(el('span','eye',eye));var h=el('h2',null,titulo);h.appendChild(el('b',null,forte));w.appendChild(h);return [s,w]}
 function cartao(titulo,texto,tag){var c=el('div','card');if(tag)c.appendChild(el('span','tag',tag));c.appendChild(el('h3',null,titulo));if(texto)c.appendChild(el('p','mu',texto));return c}
 function grade(min){var g=el('div','grid');g.style.gridTemplateColumns='repeat(auto-fill,minmax('+min+'px,1fr))';return g}
@@ -340,9 +340,9 @@ function montar(m){var p=$('painel'),x=INFO[m],dias=MESES[m];p.textContent='';
  var g=grade(230);g.appendChild(cartao(x.mistura,'Proporção do conteúdo no mês.','Mistura'));g.appendChild(cartao(x.chamada,'É o pedido no final das publicações.','Chamada'));w.appendChild(g);p.appendChild(topo);
  var n={};dias.forEach(function(d){d.itens.forEach(function(it){it.redes.forEach(function(r){n[r]=(n[r]||0)+1})})});
  var s=secao('Equipe de marketing','Distribuição ','por rede'),gr=grade(230);
- gr.appendChild(cartao('Instagram',n['IG Reels']+' Reels, '+n['IG Stories']+' stories e '+n['IG Feed']+' publicações no feed.'));
+ gr.appendChild(cartao('Instagram',n['IG Reels']+' Reels, '+n['IG Stories']+' Story e '+n['IG Feed']+' Feed.'));
  gr.appendChild(cartao('TikTok',n['TikTok']+' vídeos e '+n['TikTok (fotos)']+' carrosséis em modo foto.'));
- gr.appendChild(cartao('YouTube Shorts',n['YouTube Shorts']+' vídeos.'));s[1].appendChild(gr);p.appendChild(s[0]);
+ gr.appendChild(cartao('Shorts',n['YouTube Shorts']+' vídeos.'));s[1].appendChild(gr);p.appendChild(s[0]);
  s=secao('Preparação','Antes do ','dia '+dias[0].n);var c=el('div','card'),ul=el('ul');c.style.marginTop='18px';x.antes.forEach(function(t){ul.appendChild(el('li',null,t))});c.appendChild(ul);s[1].appendChild(c);p.appendChild(s[0]);
  s=secao('Calendário','A estrutura do ','mês '+m);s[1].appendChild(el('p','lead','Toque no conteúdo para abrir o roteiro, as lâminas e a legenda. Marque cada dia publicado.'));
  var prog=el('p','mu');prog.style.marginTop='8px';s[1].appendChild(prog);
@@ -396,8 +396,8 @@ def redes(fmt):
 
 
 def onde(fmt):
-    ig = 'Instagram Reels' if fmt == R else 'Instagram Stories'
-    return ' · '.join([ig, 'TikTok'] + (['YouTube Shorts'] if 'YT' in redes(fmt) else []))
+    ig = 'Reels' if fmt == R else 'Story'
+    return ' · '.join([ig, 'TikTok'] + (['Shorts'] if 'YT' in redes(fmt) else []))
 
 
 def documento_luis(por):
@@ -406,14 +406,14 @@ def documento_luis(por):
     for n, (data, dia, sem, fmt, ref, obs) in enumerate(DIAS, 1):
         if fmt == R:
             x = por[ref]; v = x.get('g', x)
-            tipo, titulo, tela, legenda = 'Vídeo principal · até 50 s', x['titulo'], x['titulo'], v['legenda']
+            tipo, titulo, tela, legenda = 'Reels · até 50 s', x['titulo'], x['titulo'], v['legenda']
             falas = [(f[0].split('·')[0].strip(), f[1]) for f in v['falas']]
         else:
             titulo, f, tela = STORIES[data]
-            tipo, legenda = 'Vídeo curto · até 30 s', ''
+            tipo, legenda = 'Story · até 30 s', ''
             falas = list(zip(TEMPOS, f))
         quando = LOTE(n)
-        linhas.append('<tr><td>%d</td><td>%s</td><td>%s</td><td>%s</td><td><span class="box"></span></td></tr>' % (n, tipo.split(' ·')[0].replace('Vídeo ', '').capitalize(), e(titulo), ' · '.join(redes(fmt))))
+        linhas.append('<tr><td>%d</td><td>%s</td><td>%s</td><td>%s</td><td><span class="box"></span></td></tr>' % (n, tipo.split(' ·')[0], e(titulo), onde(fmt)))
         extra = 'Publica em: <b>%s</b><br>Texto na tela: <b>%s</b>' % (onde(fmt), e(tela))
         if (n - 1) % 10 == 0:
             blocos.append('<h2>%s · vídeos %d a %d</h2>' % (LOTE(n), n, n + 9))
@@ -421,10 +421,10 @@ def documento_luis(por):
             n, tipo, quando, e(titulo),
             ''.join('<div class="f"><span>%s</span><div>%s</div></div>' % (e(t), e(fa)) for t, fa in falas), extra))
     corpo = ('''<h1>Luís, seus<br>30 vídeos</h1>
-<p>Luís, o objetivo deste primeiro mês é <b>fazer o Instagram, o TikTok e o YouTube Shorts crescerem</b> com conteúdo útil, sem vender nada. O que precisamos de você é constância: um vídeo para cada dia. <b>A gravação será em 3 lotes, 10 vídeos por dia</b>, para não pesar na sua rotina.</p>
+<p>Luís, o objetivo deste primeiro mês é <b>fazer o Instagram, o TikTok e o Shorts crescerem</b> com conteúdo útil, sem vender nada. O que precisamos de você é constância: um vídeo para cada dia. <b>A gravação será em 3 lotes, 10 vídeos por dia</b>, para não pesar na sua rotina.</p>
 <div class="acoes"><button type="button" class="btn" onclick="window.print()">Gerar PDF</button> <a class="btn sec" href="roteiros-30-dias-luis.pdf" download>Baixar PDF pronto</a><p class="dica">Em "Gerar PDF", escolha o destino <b>Salvar como PDF</b> na janela de impressão.</p></div>
 <h2>Onde os vídeos vão aparecer</h2>
-<p>No <b>Instagram</b>, no <b>TikTok</b> e no <b>YouTube Shorts</b>. Você grava uma vez só e a equipe publica. Por isso, não cite o nome de uma rede na fala: diga "segue o perfil" e "escreve nos comentários".</p>
+<p>No <b>Instagram</b>, no <b>TikTok</b> e no <b>Shorts</b>. Você grava uma vez só e a equipe publica. Por isso, não cite o nome de uma rede na fala: diga "segue o perfil" e "escreve nos comentários".</p>
 <h2>Para combinarmos antes de começar</h2>
 <ul><li>Se você quer aprovar cada vídeo editado antes de ele ser publicado.</li>
 <li>Quem responde os comentários e as mensagens no Instagram, no TikTok e no YouTube.</li>
@@ -447,7 +447,7 @@ def documento_luis(por):
 <li>Não dizer que a pessoa "tem" uma condição, nem avaliar caso individual.</li>
 <li>Frases como "muita gente me conta" ou "no consultório" só ficam se forem verdade para você. Se não forem, ajuste.</li>
 <li>Aviso na tela em todos os vídeos: "Conteúdo educativo. Não substitui avaliação profissional."</li></ul>
-<h2 class="pb">Sua lista de controle</h2><p>IG = Instagram · TT = TikTok · YT = YouTube Shorts</p>
+<h2 class="pb">Sua lista de controle</h2><p>Reels e Story são do Instagram. Shorts é do YouTube.</p>
 <table><tr><th>Dia</th><th>Tipo</th><th>Vídeo</th><th>Redes</th><th>Feito</th></tr>''' + ''.join(linhas) + '''</table>
 <h2 class="pb">Os roteiros</h2>''' + ''.join(blocos))
     page = ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -522,7 +522,7 @@ def main():
     for d in DIAS:
         if d[3] != R:
             titulo, f, tela = STORIES[d[0]]
-            r.append({'id': 'Stories ' + d[0], 'tipo': 'Stories', 'tec': 'Stories', 'titulo': titulo, 'tema': 'Texto na tela: ' + tela,
+            r.append({'id': 'Stories ' + d[0], 'tipo': 'Stories', 'tec': 'Story', 'titulo': titulo, 'tema': 'Texto na tela: ' + tela,
                       'falas': [[a, b] for a, b in zip(TEMPOS, f)], 'legenda': 'Conteúdo educativo. Não substitui avaliação profissional.', 'live': False})
     documento_luis(por)
     calendario(por)

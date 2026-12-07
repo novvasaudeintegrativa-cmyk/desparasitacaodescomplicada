@@ -39,7 +39,7 @@ button.on,button:hover,a.b:hover{background:#c4441b;border-color:#c4441b;color:#
 .ev b{display:block;font-size:11px;font-weight:800;opacity:.9;text-transform:uppercase;letter-spacing:.03em}
 .nets{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
 .n{font-size:10px;font-weight:700;border-radius:5px;padding:1px 5px;background:#fff;color:#2b1d17}
-.n.IG{color:#b4236f}.n.TT{background:#111;color:#fff}.n.YT{background:#e02424;color:#fff}
+.n.R{color:#b4236f}.n.S{color:#b45309}.n.TT{background:#111;color:#fff}.n.YT{background:#e02424;color:#fff}
 .ev.done{opacity:.55}.ev .ok{position:absolute;top:5px;right:6px;background:#fff;color:#1d6b35;border-radius:20px;font-size:10px;font-weight:800;padding:1px 6px}
 .ev.dim{opacity:.15}
 dialog{border:0;border-radius:22px;padding:0;width:min(640px,94vw);max-height:90vh;margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.3);color:inherit}
@@ -66,16 +66,17 @@ dialog::backdrop{background:rgba(43,29,23,.55)}
 </style><link rel="icon" type="image/svg+xml" href="../imgs/marca/favicon.svg"></head><body><main><div class="marca" style="display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#f08a62,#e0603a 55%,#c4441b);border-radius:18px;padding:15px 22px;margin-bottom:20px;-webkit-print-color-adjust:exact;print-color-adjust:exact"><img src="../imgs/marca/icone.svg" alt="" style="height:46px"><img src="../imgs/marca/logo-texto.svg" alt="Desparasitação Descomplicada" style="height:43px"></div>
 <div class="meses" id="meses" role="group" aria-label="Escolher o mês"></div>
 <h1>Calendário de vídeos · <b id="titMes">Mês 1</b></h1>
-<p class="sub">Luís, a gravação é em <b>3 lotes, 10 vídeos por dia</b>. Cada quadro é um dia de publicação. Toque no vídeo para ler o roteiro. Os vídeos vão para Instagram, TikTok e YouTube Shorts, conforme as etiquetas.</p>
+<p class="sub">Luís, a gravação é em <b>3 lotes, 10 vídeos por dia</b>. Cada quadro é um dia de publicação. Toque no vídeo para ler o roteiro. As etiquetas mostram onde cada um sai: Reels, Story, Feed, TikTok e Shorts.</p>
 <div class="cards">
  <div class="stat"><b>30</b><span>vídeos, um por dia</span></div>
- <div class="stat"><b id="cIG">0</b><span>no Instagram</span></div>
- <div class="stat"><b id="cTT">0</b><span>no TikTok</span></div>
- <div class="stat"><b id="cYT">0</b><span>no YouTube Shorts</span></div>
+ <div class="stat"><b id="cR">0</b><span>Reels</span></div>
+ <div class="stat"><b id="cS">0</b><span>Story</span></div>
+ <div class="stat"><b id="cTT">0</b><span>TikTok</span></div>
+ <div class="stat"><b id="cYT">0</b><span>Shorts</span></div>
  <div class="stat"><b id="cG">0</b><span>já gravados</span><div class="bar"><i id="bG"></i></div></div>
 </div>
 <div class="tools" id="filtros"></div>
-<div class="leg"><span><i style="background:#c4441b"></i>Vídeo principal (até 50 s)</span><span><i style="background:#5f45ad"></i>Vídeo curto (até 30 s)</span><span><i style="background:#fff3d4;border:1px solid #e9c46a"></i>Início de um lote de gravação</span><span><i style="background:#e3f1f0;border:1px dashed #57a8a0"></i>Carrossel (a equipe faz)</span><span>IG = Instagram · TT = TikTok · YT = YouTube Shorts</span></div>
+<div class="leg"><span><i style="background:#c4441b"></i>Reels (até 50 s)</span><span><i style="background:#5f45ad"></i>Story (até 30 s)</span><span><i style="background:#fff3d4;border:1px solid #e9c46a"></i>Início de um lote de gravação</span><span><i style="background:#e3f1f0;border:1px dashed #57a8a0"></i>Feed: carrossel (a equipe faz)</span></div>
 <div class="cal" id="cal"></div>
 </main>
 <dialog id="dlg"><div class="mh" id="mh"><span id="mt"></span><h2 id="mn"></h2><div class="nets" id="mr"></div></div><div class="mb"><div id="mf"></div><div class="x" id="mx"></div><div class="acts"><button type="button" id="ms"></button><button type="button" id="mc">Copiar roteiro</button><span class="sep"></span><button type="button" id="mz">Fechar</button></div></div></dialog>
@@ -88,9 +89,10 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 var st={};try{st=JSON.parse(localStorage.getItem('calendario')||'{}')}catch(e){}
 function save(){try{localStorage.setItem('calendario',JSON.stringify(st))}catch(e){}}
 var NOMES=['A gravar','Gravado','Publicado'];
-var REDE={IG:'Instagram',TT:'TikTok',YT:'YouTube Shorts'};
+var REDE={R:'Reels',S:'Story',TT:'TikTok',YT:'Shorts'};
+function canais(v){return v.redes.map(function(r){return r==='IG'?(v.principal?'R':'S'):r})}
 var filtro='',atual=null;
-function redes(v){var d=el('div','nets');v.redes.forEach(function(r){d.appendChild(el('span','n '+r,r))});return d}
+function redes(v){var d=el('div','nets');canais(v).forEach(function(r){d.appendChild(el('span','n '+r,REDE[r]))});return d}
 function chip(cls,topo,texto){var e=el('div','ev '+cls);e.appendChild(el('b',null,topo));e.appendChild(document.createTextNode(texto));return e}
 function ch(v){return mes===1?v.v:mes+':'+v.v}
 function desenhar(){
@@ -101,20 +103,20 @@ function desenhar(){
   var s=st[ch(v)]||0,b=el('button','ev '+(v.principal?'r':'s')+(s===2?' done':'')+(filtro&&!bate(v)?' dim':''));b.type='button';
   b.appendChild(el('b',null,'Vídeo '+v.v));b.appendChild(document.createTextNode(v.titulo));b.appendChild(redes(v));
   if(s)b.appendChild(el('span','ok',NOMES[s]));b.onclick=function(){abrir(v)};c.appendChild(b);
-  if(v.carrossel)c.appendChild(chip('c','Carrossel',v.carrossel));
+  if(v.carrossel)c.appendChild(chip('c'+(['R','S','YT'].indexOf(filtro)>-1?' dim':''),'Feed · carrossel',v.carrossel));
   cal.appendChild(c)});
  for(var j=D.dias.length;j%7;j++)cal.appendChild(el('div','day out'));
- ['IG','TT','YT'].forEach(function(r){$('c'+r).textContent=D.dias.filter(function(v){return v.redes.indexOf(r)>-1}).length});
+ ['R','S','TT','YT'].forEach(function(r){$('c'+r).textContent=D.dias.filter(function(v){return canais(v).indexOf(r)>-1}).length});
  var gr=D.dias.filter(function(v){return st[ch(v)]>0}).length;$('cG').textContent=gr+' de 30';$('bG').style.width=(gr/30*100)+'%';
 }
-function bate(v){if(filtro.charAt(0)==='l')return v.quando==='Lote '+filtro.charAt(1);if(filtro==='p')return v.principal;if(filtro==='c')return !v.principal;return v.redes.indexOf(filtro)>-1}
-[['','Tudo'],['l1','Lote 1'],['l2','Lote 2'],['l3','Lote 3'],['p','Vídeos principais'],['c','Vídeos curtos'],['YT','Vão para o Shorts']].forEach(function(x,i){var b=el('button',i?'':'on',x[1]);b.type='button';b.onclick=function(){filtro=x[0];[].forEach.call($('filtros').querySelectorAll('button[type=button]'),function(o){o.className=''});b.className='on';desenhar()};$('filtros').appendChild(b)});
+function bate(v){if(filtro.charAt(0)==='l')return v.quando==='Lote '+filtro.charAt(1);return canais(v).indexOf(filtro)>-1}
+[['','Tudo'],['l1','Lote 1'],['l2','Lote 2'],['l3','Lote 3'],['R','Reels'],['S','Story'],['F','Feed'],['TT','TikTok'],['YT','Shorts']].forEach(function(x,i){var b=el('button',i?'':'on',x[1]);b.type='button';b.onclick=function(){filtro=x[0];[].forEach.call($('filtros').querySelectorAll('button[type=button]'),function(o){o.className=''});b.className='on';desenhar()};$('filtros').appendChild(b)});
 $('filtros').appendChild(el('span','sep'));
 var a=el('a','b','Roteiros completos');a.id='rot';a.href='roteiros-luis.html';$('filtros').appendChild(a);
 var p=el('a','b','Imprimir ou salvar PDF');p.href='#';p.onclick=function(e){e.preventDefault();window.print()};$('filtros').appendChild(p);
 function pintar(){$('ms').textContent='Situação: '+NOMES[st[ch(atual)]||0]+' (toque para mudar)'}
 function abrir(v){atual=v;$('mh').className='mh '+(v.principal?'r':'s');$('mt').textContent='Vídeo '+v.v+' de 30 · dia '+v.n+' · '+v.quando;$('mn').textContent=v.titulo;
- var r=$('mr');r.textContent='';v.redes.forEach(function(x){r.appendChild(el('span','n '+x,REDE[x]))});
+ var r=$('mr');r.textContent='';canais(v).forEach(function(x){r.appendChild(el('span','n '+x,REDE[x]))});
  var f=$('mf');f.textContent='';v.falas.forEach(function(l){var d=el('div','f');d.appendChild(el('span',null,l[0]));d.appendChild(el('div',null,l[1]));f.appendChild(d)});
  $('mx').textContent='Texto na tela: '+v.tela+'. Aviso fixo: Conteúdo educativo. Não substitui avaliação profissional.';
  $('mc').textContent='Copiar roteiro';pintar();$('dlg').showModal();$('dlg').scrollTop=0}
