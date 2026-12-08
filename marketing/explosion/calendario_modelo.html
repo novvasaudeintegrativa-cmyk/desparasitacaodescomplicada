@@ -66,9 +66,9 @@ dialog::backdrop{background:rgba(43,29,23,.55)}
 </style><link rel="icon" type="image/svg+xml" href="../imgs/marca/favicon.svg"></head><body><main><div class="marca" style="display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#f08a62,#e0603a 55%,#c4441b);border-radius:18px;padding:15px 22px;margin-bottom:20px;-webkit-print-color-adjust:exact;print-color-adjust:exact"><img src="../imgs/marca/icone.svg" alt="" style="height:46px"><img src="../imgs/marca/logo-texto.svg" alt="Desparasitação Descomplicada" style="height:43px"></div>
 <div class="meses" id="meses" role="group" aria-label="Escolher o mês"></div>
 <h1>Calendário de vídeos · <b id="titMes">Mês 1</b></h1>
-<p class="sub">Luís, a gravação é em <b>3 lotes, 10 vídeos por dia</b>. Cada quadro é um dia de publicação. Toque no vídeo para ler o roteiro. As etiquetas mostram onde cada um sai: Reels, Story, Feed, TikTok e Shorts.</p>
+<p class="sub">Luís, a gravação é em <b>2 lotes por mês, até 7 vídeos por dia</b>. Dia de carrossel ou de Feed não tem vídeo. Cada quadro é um dia de publicação. Toque no vídeo para ler o roteiro. As etiquetas mostram onde cada um sai: Reels, Story, Feed, TikTok e Shorts.</p>
 <div class="cards">
- <div class="stat"><b>30</b><span>vídeos, um por dia</span></div>
+ <div class="stat"><b id="cV">0</b><span>vídeos no mês</span></div>
  <div class="stat"><b id="cR">0</b><span>Reels</span></div>
  <div class="stat"><b id="cS">0</b><span>Story</span></div>
  <div class="stat"><b id="cTT">0</b><span>TikTok</span></div>
@@ -76,7 +76,7 @@ dialog::backdrop{background:rgba(43,29,23,.55)}
  <div class="stat"><b id="cG">0</b><span>já gravados</span><div class="bar"><i id="bG"></i></div></div>
 </div>
 <div class="tools" id="filtros"></div>
-<div class="leg"><span><i style="background:#c4441b"></i>Reels (até 50 s)</span><span><i style="background:#5f45ad"></i>Story (até 30 s)</span><span><i style="background:#fff3d4;border:1px solid #e9c46a"></i>Início de um lote de gravação</span><span><i style="background:#e3f1f0;border:1px dashed #57a8a0"></i>Feed: carrossel (a equipe faz)</span></div>
+<div class="leg"><span><i style="background:#c4441b"></i>Reels (até 50 s)</span><span><i style="background:#5f45ad"></i>Story (até 30 s)</span><span><i style="background:#fff3d4;border:1px solid #e9c46a"></i>Início de um lote de gravação</span><span><i style="background:#e3f1f0;border:1px dashed #57a8a0"></i>Feed: carrossel ou post (a equipe faz)</span></div>
 <div class="cal" id="cal"></div>
 </main>
 <dialog id="dlg"><div class="mh" id="mh"><span id="mt"></span><h2 id="mn"></h2><div class="nets" id="mr"></div></div><div class="mb"><div id="mf"></div><div class="x" id="mx"></div><div class="acts"><button type="button" id="ms"></button><button type="button" id="mc">Copiar roteiro</button><span class="sep"></span><button type="button" id="mz">Fechar</button></div></div></dialog>
@@ -94,28 +94,32 @@ function canais(v){return v.redes.map(function(r){return r==='IG'?(v.principal?'
 var filtro='',atual=null;
 function redes(v){var d=el('div','nets');canais(v).forEach(function(r){d.appendChild(el('span','n '+r,REDE[r]))});return d}
 function chip(cls,topo,texto){var e=el('div','ev '+cls);e.appendChild(el('b',null,topo));e.appendChild(document.createTextNode(texto));return e}
-function ch(v){return mes===1?v.v:mes+':'+v.v}
+function noMes(v){return (v.n-1)%30+1}
+function ch(v){return mes===1?v.n:mes+':'+noMes(v)}
+function videos(){return D.dias.filter(function(v){return v.v})}
 function desenhar(){
  var cal=$('cal');cal.textContent='';
  D.dias.forEach(function(v,i){
-  var c=el('div','day'),n=el('div','dn');n.appendChild(el('span',null,'Dia '+v.n));n.appendChild(el('small',null,'Semana '+((mes-1)*4+Math.min(4,Math.ceil(v.v/7)))));c.appendChild(n);
-  var g=D.gravar[v.v];if(g)c.appendChild(chip('g','Gravação',g));
-  var s=st[ch(v)]||0,b=el('button','ev '+(v.principal?'r':'s')+(s===2?' done':'')+(filtro&&!bate(v)?' dim':''));b.type='button';
-  b.appendChild(el('b',null,'Vídeo '+v.v));b.appendChild(document.createTextNode(v.titulo));b.appendChild(redes(v));
-  if(s)b.appendChild(el('span','ok',NOMES[s]));b.onclick=function(){abrir(v)};c.appendChild(b);
-  if(v.carrossel)c.appendChild(chip('c'+(['R','S','YT'].indexOf(filtro)>-1?' dim':''),'Feed · carrossel',v.carrossel));
+  var c=el('div','day'),n=el('div','dn');n.appendChild(el('span',null,'Dia '+v.n));n.appendChild(el('small',null,'Semana '+((mes-1)*4+Math.min(4,Math.ceil(noMes(v)/7)))));c.appendChild(n);
+  if(v.v){if(v.v%7===1)c.appendChild(chip('g','Gravação',v.quando+': vídeos '+v.v+' a '+Math.min(v.v+6,videos().length)));
+   var s=st[ch(v)]||0,b=el('button','ev '+(v.principal?'r':'s')+(s===2?' done':'')+(filtro&&!bate(v)?' dim':''));b.type='button';
+   b.appendChild(el('b',null,'Vídeo '+v.v));b.appendChild(document.createTextNode(v.titulo));b.appendChild(redes(v));
+   if(s)b.appendChild(el('span','ok',NOMES[s]));b.onclick=function(){abrir(v)};c.appendChild(b)}
+  var apaga=filtro&&filtro!=='F'&&filtro!=='TT'?' dim':'';
+  if(v.carrossel)c.appendChild(chip('c'+apaga,'Feed · carrossel',v.carrossel));
+  if(v.feed)c.appendChild(chip('c'+(filtro&&filtro!=='F'?' dim':''),'Feed',v.feed));
   cal.appendChild(c)});
  for(var j=D.dias.length;j%7;j++)cal.appendChild(el('div','day out'));
- ['R','S','TT','YT'].forEach(function(r){$('c'+r).textContent=D.dias.filter(function(v){return canais(v).indexOf(r)>-1}).length});
- var gr=D.dias.filter(function(v){return st[ch(v)]>0}).length;$('cG').textContent=gr+' de 30';$('bG').style.width=(gr/30*100)+'%';
+ ['R','S','TT','YT'].forEach(function(r){$('c'+r).textContent=videos().filter(function(v){return canais(v).indexOf(r)>-1}).length});
+ var t=videos().length,gr=videos().filter(function(v){return st[ch(v)]>0}).length;$('cV').textContent=t;$('cG').textContent=gr+' de '+t;$('bG').style.width=(gr/t*100)+'%';
 }
 function bate(v){if(filtro.charAt(0)==='l')return v.quando==='Lote '+filtro.charAt(1);return canais(v).indexOf(filtro)>-1}
-[['','Tudo'],['l1','Lote 1'],['l2','Lote 2'],['l3','Lote 3'],['R','Reels'],['S','Story'],['F','Feed'],['TT','TikTok'],['YT','Shorts']].forEach(function(x,i){var b=el('button',i?'':'on',x[1]);b.type='button';b.onclick=function(){filtro=x[0];[].forEach.call($('filtros').querySelectorAll('button[type=button]'),function(o){o.className=''});b.className='on';desenhar()};$('filtros').appendChild(b)});
+[['','Tudo'],['l1','Lote 1'],['l2','Lote 2'],['R','Reels'],['S','Story'],['F','Feed'],['TT','TikTok'],['YT','Shorts']].forEach(function(x,i){var b=el('button',i?'':'on',x[1]);b.type='button';b.onclick=function(){filtro=x[0];[].forEach.call($('filtros').querySelectorAll('button[type=button]'),function(o){o.className=''});b.className='on';desenhar()};$('filtros').appendChild(b)});
 $('filtros').appendChild(el('span','sep'));
 var a=el('a','b','Roteiros completos');a.id='rot';a.href='roteiros-luis.html';$('filtros').appendChild(a);
 var p=el('a','b','Imprimir ou salvar PDF');p.href='#';p.onclick=function(e){e.preventDefault();window.print()};$('filtros').appendChild(p);
 function pintar(){$('ms').textContent='Situação: '+NOMES[st[ch(atual)]||0]+' (toque para mudar)'}
-function abrir(v){atual=v;$('mh').className='mh '+(v.principal?'r':'s');$('mt').textContent='Vídeo '+v.v+' de 30 · dia '+v.n+' · '+v.quando;$('mn').textContent=v.titulo;
+function abrir(v){atual=v;$('mh').className='mh '+(v.principal?'r':'s');$('mt').textContent='Vídeo '+v.v+' de '+videos().length+' · dia '+v.n+' · '+v.quando;$('mn').textContent=v.titulo;
  var r=$('mr');r.textContent='';canais(v).forEach(function(x){r.appendChild(el('span','n '+x,REDE[x]))});
  var f=$('mf');f.textContent='';v.falas.forEach(function(l){var d=el('div','f');d.appendChild(el('span',null,l[0]));d.appendChild(el('div',null,l[1]));f.appendChild(d)});
  $('mx').textContent='Texto na tela: '+v.tela+'. Aviso fixo: Conteúdo educativo. Não substitui avaliação profissional.';
@@ -124,7 +128,6 @@ $('ms').onclick=function(){var k=ch(atual);st[k]=((st[k]||0)+1)%3;save();pintar(
 $('mc').onclick=function(){var b=this,t=atual.titulo+'\n\n'+atual.falas.map(function(l){return l[0]+'\n'+l[1]}).join('\n\n');navigator.clipboard.writeText(t).then(function(){b.textContent='Copiado'},function(){b.textContent='Não foi possível copiar'})};
 $('mz').onclick=function(){$('dlg').close()};
 $('dlg').onclick=function(e){if(e.target===this)this.close()};
-M1.forEach(function(v){v.v=v.n});
 function trocar(m){mes=m;D.dias=m===1?M1:MESES_LUIS[m];$('titMes').textContent='Mês '+m;$('rot').href='roteiros-luis'+(m===1?'':'-mes'+m)+'.html';
  [].forEach.call($('meses').children,function(b,i){b.className=i===m-1?'on':'';b.setAttribute('aria-pressed',i===m-1)});desenhar()}
 [1,2,3].forEach(function(m){var b=el('button',null,'Mês '+m);b.type='button';b.onclick=function(){history.replaceState(null,'','#mes'+m);trocar(m)};$('meses').appendChild(b)});

@@ -71,13 +71,13 @@ def mes1():
             v = video(x['titulo'], [f[1] for f in falas], leg(legenda), ['TikTok', 'YouTube Shorts'], False)
             v['falas'] = [[f[0].split('·')[0].strip() or T50[-1], g[1]] for f, g in zip(x['falas'], falas)]
             itens.append(v)
-        else:
+        elif fmt == G1['C']:
+            # dia de carrossel ou de feed nao tem video
+            ct, lam = G1['CARROS'][ref]
+            itens.append(carrossel(ct, lam, leg(ct + '. Salve e envie para quem precisa ver.')))
+        elif data not in M.FEEDS1:
             titulo, f, tela = G1['STORIES'][data]
-            eh_car = fmt == G1['C']
-            itens.append(video(titulo, f, leg(titulo + '.'), ['TikTok'] + ([] if eh_car else ['YouTube Shorts']), True))
-            if eh_car:
-                ct, lam = G1['CARROS'][ref]
-                itens.append(carrossel(ct, lam, leg(ct + '. Salve e envie para quem precisa ver.')))
+            itens.append(video(titulo, f, leg(titulo + '.'), ['TikTok', 'YouTube Shorts'], True))
         if data in M.FEEDS1:
             t, a, l = M.FEEDS1[data]
             itens.append(feed(t, a, leg(l)))
@@ -86,31 +86,35 @@ def mes1():
 
 
 def meses23():
+    """carrossel terca, quinta e sabado; video segunda, quarta e sexta; feed domingo. A ordem do conteudo e mantida."""
     dias = []
+    quando = lambda k: datetime.datetime.strptime(k + '/2027', '%d/%m/%Y')
     for fase, ini, fim, reels, car, sun in M.PERIODOS:
+        videos = [k for k in sorted(reels, key=quando) if k not in M.VIRA_CARROSSEL and k not in M.VIRA_FEED]
+        cars = {k: v[:2] for k, v in car.items()}
+        cars.update({k: v for k, v in M.VIRA_CARROSSEL.items() if k in reels})
+        feeds = dict(sun)
+        feeds.update({k: v for k, v in M.VIRA_FEED.items() if k in reels})
+        filas = {'video': videos, 'carrossel': sorted(cars, key=quando), 'feed': sorted(feeds, key=quando)}
         d, ultimo = datetime.date.fromisoformat(ini), datetime.date.fromisoformat(fim)
-        usados = set()
         while d <= ultimo:
-            k, w = d.strftime('%d/%m'), d.weekday()
-            itens = []
-            if w in (0, 1, 3, 5):
+            w = d.weekday()
+            tipo = 'video' if w in (0, 2, 4) else 'feed' if w == 6 else 'carrossel'
+            k = filas[tipo].pop(0)
+            if tipo == 'video':
                 titulo, falas, legenda = reels[k]
-                itens.append(video(titulo, falas + [M.CHAMADA[fase]], leg(legenda, M.CHAMADA[fase]), ['TikTok', 'YouTube Shorts'], False))
-            elif w in (2, 4):
-                titulo, lam, falas = car[k]
+                it = video(titulo, falas + [M.CHAMADA[fase]], leg(legenda, M.CHAMADA[fase]), ['TikTok', 'YouTube Shorts'], False)
+            elif tipo == 'carrossel':
+                titulo, lam = cars[k]
                 lam = lam + [('Comente GUIA para receber o diário de 7 dias.' if fase == 2 else 'Link na bio para conhecer o método.')]
-                itens.append(video('Chamada: ' + titulo, falas, leg(titulo + '.', M.CHAMADA[fase]), ['TikTok'], True))
-                itens.append(carrossel(titulo, lam, leg(titulo + '. Salve para consultar depois.', M.CHAMADA[fase])))
+                it = carrossel(titulo, lam, leg(titulo + '. Salve para consultar depois.', M.CHAMADA[fase]))
             else:
-                titulo, apoio, falas = sun[k]
-                itens.append(video(titulo, falas, leg(titulo + '.'), ['TikTok', 'YouTube Shorts'], True))
-                itens.append(feed(titulo, apoio, leg(titulo + '. ' + apoio, M.CHAMADA[fase])))
-            usados.add(k)
-            dias.append({'iso': d.isoformat(), 'fase': fase, 'itens': itens})
+                titulo, apoio = feeds[k][:2]
+                it = feed(titulo, apoio, leg(titulo + '. ' + apoio, M.CHAMADA[fase]))
+            it['chave'] = k
+            dias.append({'iso': d.isoformat(), 'fase': fase, 'itens': [it]})
             d += datetime.timedelta(days=1)
-        sobra = (set(reels) | set(car) | set(sun)) - usados
-        faltam = len(reels) + len(car) + len(sun) - len(usados)
-        assert not sobra and not faltam, (fase, sobra, faltam)
+        assert not any(filas.values()), (fase, filas)
     return dias
 
 
@@ -123,6 +127,8 @@ def classificar(dias):
         fmt, r = ref.get(k, ('', '')) if d['fase'] == 1 else ('', '')
         for it in d['itens']:
             it['funil'] = T.FUNIL[d['fase']]
+            # chave das tabelas de tecnica: data original do conteudo (o Story de 06/01 usa a de 05/01)
+            k = it.pop('chave', None) or ('05/01' if d['fase'] == 1 and k == '06/01' else k)
             if it['tipo'] == 'reels' and d['fase'] == 1:
                 if r == 'Abertura':
                     tec, et = T.IH, T.V4[T.IH]
@@ -220,8 +226,8 @@ RODIZIO = [('recorte', 'LuisManoel_2.png', ''), ('fundo', 'LuisManoel_4.jpeg', '
            ('recorte', 'LuisManoel_5.png', ''), ('fundo', 'LuisManoel_9.jpeg', '50% 0')]
 # dias com foto e quebra de titulo escolhidas
 CAPAS_FIXAS = {
-    1: (('fundo', 'LuisManoel_10.jpeg', '50% 0'), 'Quem fala', 'com você aqui'),
-    2: (('fundo', 'LuisManoel_9.jpeg', '50% 0'), 'Barriga estufada', 'virou rotina?'),
+    2: (('fundo', 'LuisManoel_10.jpeg', '50% 0'), 'Quem fala', 'com você aqui'),
+    4: (('fundo', 'LuisManoel_9.jpeg', '50% 0'), 'Barriga estufada', 'virou rotina?'),
 }
 # videos em que o Luis fala de si: sempre a foto de jaleco sem fundo
 JALECO = ('recorte', 'LuisManoel_3.webp', '')
@@ -284,6 +290,10 @@ RECORTE_TEMA = {
 }
 
 
+# capas com foto de fundo: o mesmo tom claro e forte dos carrosseis
+MASCARA_CAPA = 'linear-gradient(180deg,#000 0,rgba(0,0,0,.6) 9%,transparent 20%,transparent 47%,rgba(0,0,0,.8) 61%,#000 70%)'
+
+
 def capa(foto, tema, antes, destaque):
     tipo, arquivo, pos = foto
     uri, w, h = preparar(tipo, arquivo)
@@ -298,11 +308,11 @@ def capa(foto, tema, antes, destaque):
             '<div style="font-weight:400;font-size:23px;margin-top:8px">%s</div></div>' % (t['linha'], AVISO))
     # texto dentro da area central 1080x1440, que e o recorte mostrado na grade do perfil
     if tipo == 'fundo':
-        return ('<div class="art" style="height:1920px;background:#1c0f09;color:%s">'
+        return ('<div class="art" style="height:1920px;background:%s;color:%s">'
                 '<div style="position:absolute;inset:0;background:url(%s) %s/cover no-repeat"></div>'
-                '<div style="position:absolute;inset:0;background:linear-gradient(180deg,%s)"></div>%s'
+                '<div style="position:absolute;inset:0;background:%s;-webkit-mask-image:%s"></div>%s'
                 '<div style="position:absolute;left:80px;right:80px;bottom:270px;display:flex;flex-direction:column;gap:28px">%s%s</div></div>'
-                % (t['texto'], uri, pos, t['veu'], selo, texto, nome))
+                % (fundo_tema(tema), t['texto'], uri, pos, fundo_tema(tema), MASCARA_CAPA, selo, texto, nome))
     r = RECORTE_TEMA[tema]
     return ('<div class="art" style="height:1920px;background:%s;color:%s">'
             '<div class="ring" style="width:900px;height:900px;right:-330px;top:560px;border-color:%s"></div>'
@@ -315,36 +325,47 @@ def capa(foto, tema, antes, destaque):
 
 # ---------------- artes com imagem (aprovadas uma a uma): imagem inteira, sombra em cima e embaixo
 # carrossel: slides alternam com e sem imagem. {dia: {slide: (foto do Luis, enquadramento)}}
-FOTOS_CARROSSEL = {3: {1: ('LuisManoel_10.jpeg', '50% 0'), 3: ('LuisManoel_4.jpeg', '50% 0'), 5: ('LuisManoel_7.jpeg', '50% 0')}}
+FOTOS_CARROSSEL = {1: {1: ('LuisManoel_10.jpeg', '50% 0'), 3: ('LuisManoel_4.jpeg', '50% 0'), 5: ('LuisManoel_7.jpeg', '50% 0')}}
 # post de feed com ilustracao: {dia: (arquivo em imgs/ilustracoes, titulo com a quebra escolhida)}
-ILUSTRACOES = {21: ('dia-021.jpg', 'Saiu da rotina?<br>Volte com calma')}
-SOMBRA_FOTO = ('linear-gradient(180deg,rgba(122,42,12,.92) 0,rgba(130,46,14,.6) 10%,rgba(150,55,20,0) 21%,'
-               'rgba(143,47,16,0) 47%,rgba(143,47,16,.76) 61%,rgba(143,47,16,.96) 74%,#7a2609 100%)')
-SOMBRA_ILUSTRA = ('linear-gradient(180deg,#7a2a0c 0,#7e2c0e 9.7%,rgba(150,55,20,.45) 13%,rgba(160,60,24,0) 18%,'
-                  'rgba(143,47,16,0) 57%,rgba(143,47,16,.78) 68%,rgba(143,47,16,.96) 80%,#7a2609 100%)')
+ILUSTRACOES = {20: ('saiu-da-rotina.jpg', 'Saiu da rotina?<br>Volte com calma')}
+# a sombra e o proprio fundo do slide de texto (mesmo tom, claro e forte), revelado em cima e embaixo
+MASCARA_FOTO = 'linear-gradient(180deg,#000 0,rgba(0,0,0,.8) 9%,transparent 22%,transparent 42%,rgba(0,0,0,.78) 55%,#000 67%)'
+MASCARA_ILUSTRA = 'linear-gradient(180deg,#000 0,#000 10%,rgba(0,0,0,.45) 14%,transparent 19%,transparent 56%,rgba(0,0,0,.8) 67%,#000 77%)'
 RODAPE = ('<div class="foot"><div class="who">Luís Manoel<span>Terapeuta naturopata integrativo</span></div>'
           '<div class="aviso">%s</div></div>' % AVISO)
 
 
-def slide_foto(i, total, foto, pos, corpo):
+def fundo_tema(tema):
+    a, b, c = CORES[tema][:3]
+    return ('radial-gradient(900px 700px at 100%% 0,rgba(255,255,255,.28),transparent 60%%),'
+            'linear-gradient(165deg,%s,%s 55%%,%s)' % (a, b, c))
+
+
+def com_imagem(tema, img, mascara, topo, corpo):
+    ac, esc = CORES[tema][3:]
+    return ('<div class="art %s" style="height:1440px;--a:%s;--k:%s;background:%s">%s'
+            '<div style="position:absolute;inset:0;background:%s;-webkit-mask-image:%s"></div>'
+            '<div class="ring" style="width:520px;height:520px;left:-220px;bottom:120px"></div>'
+            '<div class="top" style="position:absolute;left:90px;right:90px;top:70px">%s</div>'
+            '<div style="position:absolute;left:90px;right:90px;bottom:100px;display:flex;flex-direction:column;gap:30px">%s%s</div></div>'
+            % (tema, ac, esc, fundo_tema(tema), img, fundo_tema(tema), mascara, topo, corpo, RODAPE))
+
+
+def logo_tema(tema):
+    return MK.lockup('#17432f' if tema == 'verde' else '#ffffff')
+
+
+def slide_foto(tema, i, total, foto, pos, corpo):
     uri = pathlib.Path(ROOT, 'imgs', 'luis-manoel', foto).as_uri()
-    return ('<div class="art" style="height:1440px;background:#7a2609;--a:#e6f7b8;--k:#6a2306">'
-            '<img src="%s" style="position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover;object-position:%s">'
-            '<div style="position:absolute;inset:0;background:%s"></div>'
-            '<div class="top" style="position:absolute;left:90px;right:90px;top:70px">%s<span class="num">%d/%d</span></div>'
-            '<div style="position:absolute;left:90px;right:90px;bottom:70px;display:flex;flex-direction:column;gap:30px">%s%s</div></div>'
-            % (uri, pos, SOMBRA_FOTO, MK.lockup('#ffffff'), i, total, corpo, RODAPE))
+    img = ('<img src="%s" style="position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover;object-position:%s">' % (uri, pos))
+    return com_imagem(tema, img, MASCARA_FOTO, '%s<span class="num">%d/%d</span>' % (logo_tema(tema), i, total), corpo)
 
 
-def feed_ilustrado(arquivo, titulo, apoio):
+def feed_ilustrado(tema, arquivo, titulo, apoio):
     uri = pathlib.Path(ROOT, 'imgs', 'ilustracoes', arquivo).as_uri()
-    return ('<div class="art" style="height:1440px;background:#8f2f10">'
-            '<img src="%s" style="position:absolute;left:0;top:140px;width:100%%;height:1300px;object-fit:cover;object-position:28%% 50%%">'
-            '<div style="position:absolute;inset:0;background:%s"></div>'
-            '<div style="position:absolute;left:90px;top:70px">%s</div>'
-            '<div style="position:absolute;left:90px;right:90px;bottom:70px;display:flex;flex-direction:column;gap:24px;text-shadow:0 3px 18px rgba(60,16,0,.55)">'
-            '<div class="t" style="font-size:86px">%s</div><div class="sub" style="font-size:40px">%s</div>%s</div></div>'
-            % (uri, SOMBRA_ILUSTRA, MK.lockup('#ffffff'), titulo, html.escape(apoio, quote=False), RODAPE))
+    img = ('<img src="%s" style="position:absolute;left:0;top:140px;width:100%%;height:1300px;object-fit:cover;object-position:28%% 50%%">' % uri)
+    corpo = '<div class="t" style="font-size:86px">%s</div><div class="sub" style="font-size:40px">%s</div>' % (titulo, html.escape(apoio, quote=False))
+    return com_imagem(tema, img, MASCARA_ILUSTRA, logo_tema(tema), corpo)
 
 
 def artes_do_dia(d):
@@ -374,14 +395,14 @@ def artes_do_dia(d):
                                  '<div class="sub" style="font-size:40px">%s</div><div class="go">Arraste →</div>' % (e(it['titulo']), e(texto)))
                     else:
                         corpo = '<div class="kick">%s</div><div class="t" style="font-size:70px">%s</div>' % (e(it['titulo']), e(texto))
-                    arte = slide_foto(i, total, foto, pos, corpo)
+                    arte = slide_foto(it['tema'], i, total, foto, pos, corpo)
                 out.append((nome, 1440, arte))
         elif it['tipo'] == 'feed':
             nome = '%s/%s_feed.jpg' % (pasta, iso)
             it['artes'] = [nome]
             if d['n'] in ILUSTRACOES:
                 arquivo, titulo = ILUSTRACOES[d['n']]
-                arte = feed_ilustrado(arquivo, titulo, it['apoio'])
+                arte = feed_ilustrado(it['tema'], arquivo, titulo, it['apoio'])
             else:
                 arte = peca(it['tema'], 1440, 'Saúde intestinal', '', '%s<div class="sub">%s</div>' % (tit(it['titulo'], 112), e(it['apoio'])))
             out.append((nome, 1440, arte))
@@ -429,14 +450,20 @@ def render(pecas):
 CANAL = {'IG Reels': 'Reels', 'IG Stories': 'Story', 'IG Feed': 'Feed', 'TikTok': 'TikTok', 'TikTok (fotos)': 'TikTok', 'YouTube Shorts': 'Shorts'}
 
 
+def rotulo(d):
+    """'Ter 08/12': so nos materiais da equipe (os do Luis nao levam data)"""
+    x = datetime.date.fromisoformat(d['iso'])
+    return '%s %s' % (SEM[x.weekday()], x.strftime('%d/%m'))
+
+
 def planilhas(dias):
     for mes in (1, 2, 3):
         with io.open(os.path.join(ARTES, 'programacao-mes-%d.csv' % mes), 'w', encoding='utf-8-sig', newline='') as f:
             w = csv.writer(f, delimiter=';')
-            w.writerow(['Dia', 'Hora sugerida', 'Fase', 'Tipo', 'Formato', 'Redes', 'Título', 'Arquivos de arte', 'Legenda', 'Vídeo', 'Lote de gravação', 'Funil', 'Técnica', 'Origem', 'Referência', 'Frase do público'])
+            w.writerow(['Data', 'Dia', 'Hora sugerida', 'Fase', 'Tipo', 'Formato', 'Redes', 'Título', 'Arquivos de arte', 'Legenda', 'Vídeo', 'Lote de gravação', 'Funil', 'Técnica', 'Origem', 'Referência', 'Frase do público'])
             for d in [x for x in dias if x['fase'] == mes]:
                 for it in d['itens']:
-                    w.writerow([d['n'], it['hora'], FASES[d['fase']], it['nome'], it['formato'].replace('×', 'x'),
+                    w.writerow([rotulo(d), d['n'], it['hora'], FASES[d['fase']], it['nome'], it['formato'].replace('×', 'x'),
                                 ', '.join(CANAL[r] for r in it['redes']), it['titulo'], ' | '.join(it['artes']), it['legenda'],
                                 'A gravar' if 'falas' in it else '', it.get('lote', ''), it['funil'], it['tecnica'], it['origem'], it['ref'] or 'sugerida', it['frase']])
 
@@ -444,19 +471,20 @@ def planilhas(dias):
 def roteiros_luis(dias, fase):
     e = lambda t: html.escape(t, quote=False)
     blocos, n = [], 0
+    total = sum('falas' in it for d in dias if d['fase'] == fase for it in d['itens'])
     for d in [x for x in dias if x['fase'] == fase]:
         for it in d['itens']:
             if 'falas' not in it:
                 continue
             n += 1
-            if (n - 1) % 10 == 0:
-                blocos.append('<h2>Lote %d · vídeos %d a %d</h2>' % ((n - 1) // 10 + 1, n, n + 9))
+            if (n - 1) % 7 == 0:
+                blocos.append('<h2>Lote %d · vídeos %d a %d</h2>' % (it['lote'], n, min(n + 6, total)))
             redes = ' · '.join(CANAL[r] for r in it['redes'])
             blocos.append('<div class="v"><div class="top"><span>Vídeo %d · dia %d</span><span>%s</span></div><h3>%s</h3>%s<div class="x">Publica em: <b>%s</b></div></div>' % (
                 n, d['n'], 'Reels · até 50 s' if it['tipo'] == 'reels' else 'Story · até 30 s', e(it['titulo']),
                 ''.join('<div class="f"><span>%s</span><div>%s</div></div>' % (t, e(x)) for t, x in it['falas']), redes))
     corpo = ('<h1>Luís, seus vídeos<br>do mês %d</h1><p>Fase: <b>%s</b>. Os vídeos vão para Reels, Story, TikTok e Shorts, conforme indicado em cada um. '
-             'São <b>3 lotes de gravação, 10 vídeos por dia</b>. Grave direto na câmera do celular, na vertical (1080×1920). Pode falar com as suas palavras, sem prometer cura, resultado ou prazo. '
+             'São <b>2 lotes de gravação, até 7 vídeos por dia</b>. Nos dias de carrossel ou de Feed não há vídeo. Grave direto na câmera do celular, na vertical (1080×1920). Pode falar com as suas palavras, sem prometer cura, resultado ou prazo. '
              'Aviso na tela: "%s"</p><button class="btn" onclick="window.print()">Gerar PDF</button><p style="font-size:14px">Na janela de impressão, escolha <b>Salvar como PDF</b>.</p>%s'
              % (fase, FASES[fase], AVISO, ''.join(blocos)))
     pagina = ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">'
@@ -472,25 +500,31 @@ def dados_meses(dias):
         js = 'var %s=%s;\n' % (var, json.dumps(obj, ensure_ascii=False).replace('</', '<\\/'))
         io.open(os.path.join(ROOT, 'calendario', nome), 'w', encoding='utf-8', newline='\n').write(js)
     campos = ('tipo', 'nome', 'titulo', 'redes', 'tecnica', 'origem', 'ref', 'falas', 'laminas', 'apoio', 'legenda')
-    grava('dados-meses.js', 'MESES', {str(m): [{'n': d['n'], 'itens': [{k: it[k] for k in campos if k in it} for it in d['itens']]}
+    grava('dados-meses.js', 'MESES', {str(m): [{'n': d['n'], 'data': rotulo(d), 'itens': [{k: it[k] for k in campos if k in it} for it in d['itens']]}
                                               for d in dias if d['fase'] == m] for m in (2, 3)})
     # para o Luis: so os videos, sem tecnica, funil ou origem
     sigla = {'IG Reels': 'IG', 'IG Stories': 'IG', 'TikTok': 'TT', 'YouTube Shorts': 'YT'}
     luis = {}
     for m in (2, 3):
         lista = []
-        for i, d in enumerate([x for x in dias if x['fase'] == m], 1):
-            v = next(it for it in d['itens'] if 'falas' in it)
+        n = 0
+        for d in [x for x in dias if x['fase'] == m]:
+            v = next((it for it in d['itens'] if 'falas' in it), None)
             car = next((it['titulo'] for it in d['itens'] if it['tipo'] == 'carrossel'), '')
-            lista.append({'n': d['n'], 'v': i, 'principal': v['tipo'] == 'reels', 'titulo': v['titulo'], 'tela': v['titulo'].replace('Chamada: ', ''),
-                          'falas': v['falas'], 'redes': [sigla[r] for r in v['redes']], 'quando': 'Lote %d' % v['lote'], 'carrossel': car})
+            fd = next((it['titulo'] for it in d['itens'] if it['tipo'] == 'feed'), '')
+            dia = {'n': d['n'], 'carrossel': car, 'feed': fd}
+            if v:
+                n += 1
+                dia.update({'v': n, 'principal': v['tipo'] == 'reels', 'titulo': v['titulo'], 'tela': v['titulo'],
+                            'falas': v['falas'], 'redes': [sigla[r] for r in v['redes']], 'quando': 'Lote %d' % v['lote']})
+            lista.append(dia)
         luis[str(m)] = lista
     grava('dados-luis.js', 'MESES_LUIS', luis)
 
 
 def pagina(dias):
     modelo = io.open(os.path.join(AQUI, 'programacao_modelo.html'), encoding='utf-8').read()
-    publico = [{k: v for k, v in d.items() if k != 'iso'} for d in dias]
+    publico = [dict({k: v for k, v in d.items() if k != 'iso'}, data=rotulo(d), iso=d['iso']) for d in dias]
     js = json.dumps({'dias': publico, 'fases': {str(k): v for k, v in FASES.items()},
                      'funil': {str(k): [T.FUNIL[k], T.OBJETIVO[k]] for k in FASES}}, ensure_ascii=False).replace('</', '<\\/')
     io.open(os.path.join(ROOT, 'calendario', 'programacao.html'), 'w', encoding='utf-8', newline='\n').write(modelo.replace('__DATA__', js))
@@ -513,8 +547,8 @@ def main():
         for it in d['itens']:
             if 'falas' in it:
                 cont[d['fase']] = cont.get(d['fase'], 0) + 1
-                it['lote'] = (cont[d['fase']] - 1) // 10 + 1
-    assert all(v == 30 for v in cont.values()), cont
+                it['lote'] = (cont[d['fase']] - 1) // 7 + 1
+    assert cont == {1: 13, 2: 13, 3: 12}, cont
     classificar(dias)
     temas(dias)
     videos = [it for d in dias for it in d['itens'] if 'falas' in it]

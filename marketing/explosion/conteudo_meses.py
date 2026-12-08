@@ -107,7 +107,21 @@ def _sem(fim):
 
 
 PERIODOS = [
-    (2, '2027-01-06', '2027-02-04', REELS2, CAR2, SUN2),
-    (3, '2027-02-05', '2027-03-06', REELS3, CAR3, SUN3),
+    (2, '2027-01-07', '2027-02-05', REELS2, CAR2, SUN2),
+    (3, '2027-02-06', '2027-03-07', REELS3, CAR3, SUN3),
 ]
 CHAMADA = {2: G, 3: L}
+
+# roteiros de video que viram carrossel (3 por semana): data do roteiro -> (titulo, laminas)
+VIRA_CARROSSEL = {
+    '12/01': ('Comum não é o mesmo que saudável', ['Comum e saudável são a mesma coisa?', 'Não. Muita gente sentir algo parecido só mostra que é frequente.', 'Frequente não quer dizer bom.', 'Também não quer dizer grave.', 'Quem responde é a observação somada à avaliação de um profissional.']),
+    '18/01': ('Um passo isolado não é cuidado completo', ['Um passo isolado resolve o cuidado?', 'Chá sem olhar a alimentação deixa uma ponta solta.', 'Alimentação sem olhar a higiene, também.', 'Higiene sem olhar a rotina, também.', 'Cuidar é olhar o conjunto, no seu ritmo, com quem possa avaliar o seu caso.']),
+    '23/01': ('Quem precisa de avaliação antes', ['Algumas pessoas não devem começar nada sem avaliação.', 'Gestantes e quem amamenta.', 'Crianças e idosos.', 'Quem usa remédio contínuo.', 'Quem tem uma condição de saúde.', 'Está nessa lista? Converse primeiro com quem acompanha você.']),
+    '25/01': ('Três perguntas antes do chá', ['Antes de tomar qualquer chá, três perguntas.', 'Sei o nome certo da planta?', 'Ela combina com o que eu já uso?', 'Por quanto tempo posso usar?', 'Não sabe responder? É hora de perguntar, não de tomar.']),
+    '06/02': ('Comendo na rua', ['Vai comer na rua? Três lembretes.', 'Água por perto.', 'Atenção à procedência do que você come.', 'Mãos limpas antes das refeições.', 'Se passar mal de verdade, procure atendimento.']),
+    '09/02': ('Saiu da rotina? Retome com calma', ['Saiu da rotina? Sem castigo.', 'Retome a água.', 'Retome o sono.', 'Volte às refeições simples, sem radicalismo.', 'Apareceu sinal de alerta? Atendimento primeiro.']),
+    '23/02': ('Tem de graça na internet?', ['"Isso não tem de graça na internet?"', 'Muita informação solta tem.', 'O difícil é saber a ordem.', 'E saber o que conferir e quais os cuidados.', 'No método essas partes estão organizadas em um só lugar.']),
+    '25/02': ('Isso substitui o médico?', ['Substitui o médico? Não.', 'É um conteúdo educativo.', 'Ele ajuda você a entender o assunto.', 'E a conversar melhor com quem avalia o seu caso.', 'Remédio e tratamento só com o profissional que acompanha você.']),
+}
+# roteiro de video que vira post de feed: data -> (titulo da arte, apoio, None)
+VIRA_FEED = {'22/02': ('Não entende nada do assunto? Tudo bem', 'O conteúdo começa do básico e usa palavras simples.', None)}
