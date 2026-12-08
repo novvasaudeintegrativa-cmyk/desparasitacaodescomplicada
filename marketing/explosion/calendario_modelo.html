@@ -100,7 +100,7 @@ function videos(){return D.dias.filter(function(v){return v.v})}
 function desenhar(){
  var cal=$('cal');cal.textContent='';
  D.dias.forEach(function(v,i){
-  var c=el('div','day'),n=el('div','dn');n.appendChild(el('span',null,'Dia '+v.n));n.appendChild(el('small',null,'Semana '+((mes-1)*4+Math.min(4,Math.ceil(noMes(v)/7)))));c.appendChild(n);
+  var c=el('div','day'),n=el('div','dn');n.appendChild(el('span',null,v.data));n.appendChild(el('small',null,'Semana '+((mes-1)*4+Math.min(4,Math.ceil(noMes(v)/7)))));c.appendChild(n);
   if(v.v){if(v.v%7===1)c.appendChild(chip('g','Gravação',v.quando+': vídeos '+v.v+' a '+Math.min(v.v+6,videos().length)));
    var s=st[ch(v)]||0,b=el('button','ev '+(v.principal?'r':'s')+(s===2?' done':'')+(filtro&&!bate(v)?' dim':''));b.type='button';
    b.appendChild(el('b',null,'Vídeo '+v.v));b.appendChild(document.createTextNode(v.titulo));b.appendChild(redes(v));
@@ -119,7 +119,7 @@ $('filtros').appendChild(el('span','sep'));
 var a=el('a','b','Roteiros completos');a.id='rot';a.href='roteiros-luis.html';$('filtros').appendChild(a);
 var p=el('a','b','Imprimir ou salvar PDF');p.href='#';p.onclick=function(e){e.preventDefault();window.print()};$('filtros').appendChild(p);
 function pintar(){$('ms').textContent='Situação: '+NOMES[st[ch(atual)]||0]+' (toque para mudar)'}
-function abrir(v){atual=v;$('mh').className='mh '+(v.principal?'r':'s');$('mt').textContent='Vídeo '+v.v+' de '+videos().length+' · dia '+v.n+' · '+v.quando;$('mn').textContent=v.titulo;
+function abrir(v){atual=v;$('mh').className='mh '+(v.principal?'r':'s');$('mt').textContent='Vídeo '+v.v+' de '+videos().length+' · posta '+v.data+' · '+v.quando;$('mn').textContent=v.titulo;
  var r=$('mr');r.textContent='';canais(v).forEach(function(x){r.appendChild(el('span','n '+x,REDE[x]))});
  var f=$('mf');f.textContent='';v.falas.forEach(function(l){var d=el('div','f');d.appendChild(el('span',null,l[0]));d.appendChild(el('div',null,l[1]));f.appendChild(d)});
  $('mx').textContent='Texto na tela: '+v.tela+'. Aviso fixo: Conteúdo educativo. Não substitui avaliação profissional.';

@@ -408,7 +408,7 @@ h3{font-size:20px;margin:6px 0 4px;line-height:1.3}
 .x{font-size:14.5px;color:#6d5a52;margin-top:8px;background:#fdf1e9;border-radius:10px;padding:8px 12px}
 .pb{break-before:page}
 @page{size:A4;margin:12mm}
-@media print{body{font-size:11pt;line-height:1.4}main{padding:0;max-width:none}.acoes{display:none}h1{font-size:26px}h2{font-size:19px;margin:18px 0 6px}h3{font-size:16px}.v{margin-top:10px;padding:11px 14px}.f{padding:4px 0}.x{font-size:12.5px;margin-top:5px;padding:6px 10px}table{font-size:12.5px}td,th{padding:3.5px 6px}}
+@media print{body{font-size:11pt;line-height:1.4}main{padding:0;max-width:none}.acoes{display:none}h1{font-size:26px}h2{font-size:19px;margin:18px 0 6px}h3{font-size:16px}.v{margin-top:10px;padding:11px 14px}.f{padding:4px 0}.x{font-size:12.5px;margin-top:5px;padding:6px 10px}table{font-size:12.5px}td,th{padding:3.5px 6px}li{margin-top:2px}ul{margin-top:4px}p{margin-top:5px}h2{margin:13px 0 4px}}
 @media(max-width:560px){.f{grid-template-columns:1fr;gap:0}}'''
 
 
@@ -418,6 +418,23 @@ COM_STORY = {'06/01'}
 
 def tem_video(d):
     return d[3] == R or d[0] in COM_STORY
+
+
+# lotes que abrem e fecham no toque; na impressao e no PDF saem sempre abertos
+LOTE_CSS = """
+details.lote{margin-top:14px}details.lote>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fdeee3;color:#c4441b;border-radius:16px;padding:16px 20px;font-weight:700;font-size:20px;break-after:avoid}
+details.lote>summary::-webkit-details-marker{display:none}details.lote>summary::after{content:"Abrir";font-size:13px;background:#c4441b;color:#fff;border-radius:30px;padding:5px 14px;white-space:nowrap}
+details.lote[open]>summary::after{content:"Fechar"}
+@media print{details.lote::details-content{content-visibility:visible;display:block}details.lote>summary{background:none;padding:0;font-size:15pt;margin-top:14px}details.lote>summary::after{display:none}}"""
+LOTE_JS = """<script>
+var antes=[];
+addEventListener('beforeprint',function(){antes=[].map.call(document.querySelectorAll('details.lote'),function(d){var a=d.open;d.open=true;return a})});
+addEventListener('afterprint',function(){[].forEach.call(document.querySelectorAll('details.lote'),function(d,i){d.open=antes[i]})});
+</script>"""
+
+
+def abre_lote(titulo, primeiro):
+    return ('' if primeiro else '</details>') + '<details class="lote"><summary>%s</summary>' % titulo
 
 
 def redes(fmt):
@@ -447,12 +464,12 @@ def documento_luis(por):
             tipo, legenda = 'Story · até 30 s', ''
             falas = list(zip(TEMPOS, f))
         quando = LOTE(k)
-        linhas.append('<tr><td>%d</td><td>%d</td><td>%s</td><td>%s</td><td>%s</td><td><span class="box"></span></td></tr>' % (k, n, tipo.split(' ·')[0], e(titulo), onde(fmt)))
+        linhas.append('<tr><td>%d</td><td><b>%s</b></td><td>%s</td><td>%s</td><td>%s</td><td><span class="box"></span></td></tr>' % (k, dia + ' ' + data, tipo.split(' ·')[0], e(titulo), onde(fmt)))
         extra = 'Publica em: <b>%s</b><br>Texto na tela: <b>%s</b>' % (onde(fmt), e(tela))
         if (k - 1) % 7 == 0:
-            blocos.append('<h2>%s · vídeos %d a %d</h2>' % (LOTE(k), k, min(k + 6, total)))
-        blocos.append('<div class="v"><div class="top"><span>Vídeo %d · dia %d</span><span>%s · %s</span></div><h3>%s</h3>%s<div class="x">%s</div></div>' % (
-            k, n, tipo, quando, e(titulo),
+            blocos.append(abre_lote('%s · vídeos %d a %d' % (LOTE(k), k, min(k + 6, total)), k == 1))
+        blocos.append('<div class="v"><div class="top"><span>Vídeo %d · posta %s</span><span>%s · %s</span></div><h3>%s</h3>%s<div class="x">%s</div></div>' % (
+            k, dia.lower() + ' ' + data, tipo, quando, e(titulo),
             ''.join('<div class="f"><span>%s</span><div>%s</div></div>' % (e(t), e(fa)) for t, fa in falas), extra))
     corpo = ('''<h1>Luís, seus<br>13 vídeos</h1>
 <p>Luís, o objetivo deste primeiro mês é <b>fazer o Instagram, o TikTok e o Shorts crescerem</b> com conteúdo útil, sem vender nada. O que precisamos de você é constância: os vídeos nos dias combinados. <b>A gravação será em 2 lotes: 7 vídeos no primeiro dia e 6 no segundo</b>, para não pesar na sua rotina. Nos dias de carrossel ou de Feed não há vídeo.</p>
@@ -481,12 +498,12 @@ def documento_luis(por):
 <li>Frases como "muita gente me conta" ou "no consultório" só ficam se forem verdade para você. Se não forem, ajuste.</li>
 <li>Aviso na tela em todos os vídeos: "Conteúdo educativo. Não substitui avaliação profissional."</li></ul>
 <h2 class="pb">Sua lista de controle</h2><p>Reels e Story são do Instagram. Shorts é do YouTube.</p>
-<table><tr><th>Vídeo nº</th><th>Dia</th><th>Tipo</th><th>Vídeo</th><th>Redes</th><th>Feito</th></tr>''' + ''.join(linhas) + '''</table>
-<h2 class="pb">Os roteiros</h2>''' + ''.join(blocos))
+<table><tr><th>Vídeo nº</th><th>Posta em</th><th>Tipo</th><th>Vídeo</th><th>Redes</th><th>Feito</th></tr>''' + ''.join(linhas) + '''</table>
+<h2 class="pb">Os roteiros</h2><p class="acoes dica">Toque no lote para abrir os roteiros e toque de novo para fechar.</p>''' + ''.join(blocos) + '</details>' + LOTE_JS)
     page = ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta name="robots" content="noindex,nofollow"><title>Luís Manoel · Roteiros do mês 1</title>'
             '<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">'
-            '<style>' + DOC_CSS + '</style>' + MK.FAVICON + '</head><body><main>' + MK.FAIXA + corpo + '</main></body></html>\n')
+            '<style>' + DOC_CSS + LOTE_CSS + '</style>' + MK.FAVICON + '</head><body><main>' + MK.FAIXA + corpo + '</main></body></html>\n')
     io.open(os.path.join(ROOT, 'calendario', 'roteiros-luis.html'), 'w', encoding='utf-8', newline='\n').write(page)
     chrome = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
     if os.path.exists(chrome):
@@ -514,7 +531,7 @@ def documento_luis(por):
 def calendario(por):
     dias, k = [], 0
     for n, (data, dia, sem, fmt, ref, obs) in enumerate(DIAS, 1):
-        d = {'n': n, 'carrossel': CARROS[ref][0] if fmt == C else '', 'feed': M.FEEDS1.get(data, ('',))[0]}
+        d = {'n': n, 'data': dia + ' ' + data, 'carrossel': CARROS[ref][0] if fmt == C else '', 'feed': M.FEEDS1.get(data, ('',))[0]}
         if tem_video(DIAS[n - 1]):
             k += 1
             if fmt == R:

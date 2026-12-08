@@ -225,6 +225,9 @@ RODIZIO = [('recorte', 'LuisManoel_2.png', ''), ('fundo', 'LuisManoel_4.jpeg', '
            ('recorte', 'LuisManoel_6.png', ''), ('fundo', 'LuisManoel_10.jpeg', '50% 0'),
            ('recorte', 'LuisManoel_5.png', ''), ('fundo', 'LuisManoel_9.jpeg', '50% 0')]
 # dias com foto e quebra de titulo escolhidas
+# capas de video do mes 1: so jaleco, alternando em pe (4, 9, 10) e sentado (5, 7)
+CAPAS_INTEIRAS = {d: 'recortes/LuisManoel_%d.png' % f for d, f in
+                  zip((2, 4, 7, 9, 11, 14, 16, 18, 21, 23, 25, 28, 30), (10, 7, 4, 5, 9, 7, 10, 5, 4, 7, 9, 5, 10))}
 CAPAS_FIXAS = {
     2: (('fundo', 'LuisManoel_10.jpeg', '50% 0'), 'Quem fala', 'com você aqui'),
     4: (('fundo', 'LuisManoel_9.jpeg', '50% 0'), 'Barriga estufada', 'virou rotina?'),
@@ -248,7 +251,7 @@ def preparar(tipo, arquivo):
             im.putalpha(im.getchannel('A').point(lambda v: 0 if v < 70 else v))
             im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 200 else 0).getbbox())
             k = 960.0 / im.width
-            nome = os.path.splitext(arquivo)[0] + '_r.png'
+            nome = os.path.splitext(os.path.basename(arquivo))[0] + '_r.png'
         else:
             im = im.convert('RGB')
             k = min(1.0, 1920.0 / im.height)
@@ -296,7 +299,7 @@ MASCARA_CAPA = 'linear-gradient(180deg,#000 0,rgba(0,0,0,.6) 9%,transparent 20%,
 
 def capa(foto, tema, antes, destaque):
     tipo, arquivo, pos = foto
-    uri, w, h = preparar(tipo, arquivo)
+    uri, w, h = preparar('fundo' if tipo == 'fundo' else 'recorte', arquivo)
     t = FOTO_TEMA[tema]
     titulo = antes + ' ' + destaque
     selo = ('<div style="position:absolute;top:276px;left:70px;display:flex;background:%s;border-radius:99px;padding:18px 36px 18px 28px">%s</div>'
@@ -314,22 +317,45 @@ def capa(foto, tema, antes, destaque):
                 '<div style="position:absolute;left:80px;right:80px;bottom:270px;display:flex;flex-direction:column;gap:28px">%s%s</div></div>'
                 % (fundo_tema(tema), t['texto'], uri, pos, fundo_tema(tema), MASCARA_CAPA, selo, texto, nome))
     r = RECORTE_TEMA[tema]
+    # inteiro: Luis de jaleco, a figura toda ate a borda de baixo, com a sombra do tema sob o nome
+    if tipo == 'inteiro':
+        larg = min(1080, round((1180 if len(titulo) > 38 else 1230) * w / h))
+        img = ('<img src="%s" style="position:absolute;left:%dpx;bottom:0;width:%dpx;-webkit-mask-image:'
+               'linear-gradient(180deg,#000 0,#000 540px,rgba(0,0,0,.55) 670px,rgba(0,0,0,.22) 770px,rgba(0,0,0,.1) 100%%)">' % (uri, (1080 - larg) // 2, larg))
+    else:
+        img = ('<img src="%s" style="position:absolute;left:%dpx;top:720px;width:%dpx;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 330px,rgba(0,0,0,.7) 480px,rgba(0,0,0,.25) 630px,transparent 750px)">'
+               % (uri, (1080 - w) // 2, w))
     return ('<div class="art" style="height:1920px;background:%s;color:%s">'
             '<div class="ring" style="width:900px;height:900px;right:-330px;top:560px;border-color:%s"></div>'
             '<div class="ring" style="width:560px;height:560px;left:-250px;top:940px;border-color:%s"></div>'
-            '<img src="%s" style="position:absolute;left:%dpx;top:720px;width:%dpx;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 330px,rgba(0,0,0,.7) 480px,rgba(0,0,0,.25) 630px,transparent 750px)">%s'
+            '%s%s'
             '<div class="mid" style="position:absolute;left:80px;right:70px;top:414px;height:292px;justify-content:flex-start">%s</div>'
             '<div style="position:absolute;left:80px;right:80px;top:1450px">%s</div></div>'
-            % (r['fundo'], t['texto'], r['aro'], r['aro'], uri, (1080 - w) // 2, w, selo, texto, nome))
+            % (r['fundo'], t['texto'], r['aro'], r['aro'], img, selo, texto, nome))
 
 
 # ---------------- artes com imagem (aprovadas uma a uma): imagem inteira, sombra em cima e embaixo
-# carrossel: slides alternam com e sem imagem. {dia: {slide: (foto do Luis, enquadramento)}}
-FOTOS_CARROSSEL = {1: {1: ('LuisManoel_10.jpeg', '50% 0'), 3: ('LuisManoel_4.jpeg', '50% 0'), 5: ('LuisManoel_7.jpeg', '50% 0')}}
+# carrossel: slides alternam com e sem imagem.
+# {dia: {slide: (foto do Luis de jaleco sem fundo, topo da cabeca, onde a sombra de baixo comeca e fecha)}}
+# o corpo aparece inteiro ate a borda de baixo, com a sombra do tema por cima
+RECORTES_CARROSSEL = {1: {1: ('recortes/LuisManoel_10.png', 175, 600, 850),    # em pe
+                          3: ('recortes/LuisManoel_7.png', 200, 930, 1110),   # sentado
+                          5: ('recortes/LuisManoel_4.png', 175, 880, 1080)}}   # em pe, corpo inteiro
+# slides de carrossel com ilustracao: {dia: slides}; arquivos imgs/ilustracoes/diaNNN-S.jpg
+ILUSTRA_CARROSSEL = {3: (1, 3, 5, 7), 5: (1, 3, 5, 7)}
+# topo da imagem: o primeiro slide tem mais texto, entao sobe um pouco; os demais descem para o rosto ficar abaixo da logo
+MASCARA_CAPA_SLIDE = 'linear-gradient(180deg,#000 0,#000 4%,rgba(0,0,0,.6) 9%,transparent 16%,transparent 52%,rgba(0,0,0,.8) 63%,#000 74%)'
+MASCARA_SLIDE = 'linear-gradient(180deg,#000 0,#000 10%,rgba(0,0,0,.5) 13.5%,transparent 19%,transparent 55%,rgba(0,0,0,.8) 65%,#000 76%)'
+# fotos realistas: {(dia, slide): topo em px}; negativo sobe a foto para o objeto principal nao ficar sob o texto
+FOTO_TOPO = {(3, 1): 120, (3, 3): 100, (3, 5): 100, (3, 7): 130, (5, 1): 20, (5, 3): -60, (5, 5): 60, (5, 7): -110}
+_SOMBRA_TOPO = 'linear-gradient(180deg,#000 0,#000 144px,rgba(0,0,0,.5) 190px,transparent 260px,'
+MASCARA_FOTO_CAPA = _SOMBRA_TOPO + 'transparent 52%,rgba(0,0,0,.8) 63%,#000 74%)'
+MASCARA_FOTO = _SOMBRA_TOPO + 'transparent 55%,rgba(0,0,0,.8) 65%,#000 76%)'
+# fotos em que o objeto principal fica baixo: menores, centradas, com as bordas sumindo no fundo
+FOTO_REDUZIDA = {(3, 3): (860, 150), (3, 7): (880, 150), (5, 1): (850, 90), (5, 5): (860, 140)}
 # post de feed com ilustracao: {dia: (arquivo em imgs/ilustracoes, titulo com a quebra escolhida)}
 ILUSTRACOES = {20: ('saiu-da-rotina.jpg', 'Saiu da rotina?<br>Volte com calma')}
 # a sombra e o proprio fundo do slide de texto (mesmo tom, claro e forte), revelado em cima e embaixo
-MASCARA_FOTO = 'linear-gradient(180deg,#000 0,rgba(0,0,0,.8) 9%,transparent 22%,transparent 42%,rgba(0,0,0,.78) 55%,#000 67%)'
 MASCARA_ILUSTRA = 'linear-gradient(180deg,#000 0,#000 10%,rgba(0,0,0,.45) 14%,transparent 19%,transparent 56%,rgba(0,0,0,.8) 67%,#000 77%)'
 RODAPE = ('<div class="foot"><div class="who">Luís Manoel<span>Terapeuta naturopata integrativo</span></div>'
           '<div class="aviso">%s</div></div>' % AVISO)
@@ -355,10 +381,38 @@ def logo_tema(tema):
     return MK.lockup('#17432f' if tema == 'verde' else '#ffffff')
 
 
-def slide_foto(tema, i, total, foto, pos, corpo):
-    uri = pathlib.Path(ROOT, 'imgs', 'luis-manoel', foto).as_uri()
-    img = ('<img src="%s" style="position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover;object-position:%s">' % (uri, pos))
-    return com_imagem(tema, img, MASCARA_FOTO, '%s<span class="num">%d/%d</span>' % (logo_tema(tema), i, total), corpo)
+def slide_recorte(tema, i, total, arquivo, topo, ini, fim, corpo):
+    """Luis recortado, por inteiro, sobre o fundo do slide de texto, com a sombra do tema embaixo"""
+    uri, w, h = preparar('recorte', arquivo)
+    largura = min(1080, round((1440 - topo) * w / h))
+    mascara = 'linear-gradient(180deg,transparent %dpx,rgba(0,0,0,.8) %dpx,rgba(0,0,0,.93) 100%%)' % (ini, fim)
+    ac, esc = CORES[tema][3:]
+    return ('<div class="art %s" style="height:1440px;--a:%s;--k:%s;background:%s">'
+            '<div class="ring" style="width:820px;height:820px;right:-300px;top:-260px"></div>'
+            '<img src="%s" style="position:absolute;left:%dpx;top:%dpx;width:%dpx">'
+            '<div style="position:absolute;inset:0;background:%s;-webkit-mask-image:%s"></div>'
+            '<div class="ring" style="width:520px;height:520px;left:-220px;bottom:120px"></div>'
+            '<div class="top" style="position:absolute;left:90px;right:90px;top:70px">%s<span class="num">%d/%d</span></div>'
+            '<div style="position:absolute;left:90px;right:90px;bottom:100px;display:flex;flex-direction:column;gap:30px">%s%s</div></div>'
+            % (tema, ac, esc, fundo_tema(tema), uri, (1080 - largura) // 2, topo, largura, fundo_tema(tema), mascara,
+               logo_tema(tema), i, total, corpo, RODAPE))
+
+
+def slide_ilustrado(tema, dia, i, total, corpo):
+    uri = pathlib.Path(ROOT, 'imgs', 'ilustracoes', 'dia%03d-%d.jpg' % (dia, i)).as_uri()
+    if (dia, i) in FOTO_TOPO:
+        topo, mascara, altura = FOTO_TOPO[(dia, i)], MASCARA_FOTO_CAPA if i == 1 else MASCARA_FOTO, 1433
+    else:
+        topo, mascara = (50, MASCARA_CAPA_SLIDE) if i == 1 else (140, MASCARA_SLIDE)
+        altura = 1440 - topo
+    img = ('<img src="%s" style="position:absolute;left:0;top:%dpx;width:100%%;height:%dpx;object-fit:cover;object-position:50%% 0">'
+           % (uri, topo, altura))
+    if (dia, i) in FOTO_REDUZIDA:
+        w, topo = FOTO_REDUZIDA[(dia, i)]
+        bordas = 'linear-gradient(90deg,transparent 0,#000 17%,#000 83%,transparent),linear-gradient(180deg,transparent 0,#000 9%)'
+        img = ('<img src="%s" style="position:absolute;left:%dpx;top:%dpx;width:%dpx;height:%dpx;'
+               '-webkit-mask-image:%s;-webkit-mask-composite:source-in">' % (uri, (1080 - w) // 2, topo, w, round(w * 1920 / 1447), bordas))
+    return com_imagem(tema, img, mascara, '%s<span class="num">%d/%d</span>' % (logo_tema(tema), i, total), corpo)
 
 
 def feed_ilustrado(tema, arquivo, titulo, apoio):
@@ -366,6 +420,19 @@ def feed_ilustrado(tema, arquivo, titulo, apoio):
     img = ('<img src="%s" style="position:absolute;left:0;top:140px;width:100%%;height:1300px;object-fit:cover;object-position:28%% 50%%">' % uri)
     corpo = '<div class="t" style="font-size:86px">%s</div><div class="sub" style="font-size:40px">%s</div>' % (titulo, html.escape(apoio, quote=False))
     return com_imagem(tema, img, MASCARA_ILUSTRA, logo_tema(tema), corpo)
+
+
+# post de feed com foto reduzida: {dia: (arquivo, titulo, largura, topo)}
+FEED_FOTO = {6: ('dia006-feed.jpg', 'Qual é a sua maior dúvida<br>sobre saúde intestinal?', 860, 110)}
+
+
+def feed_foto(tema, arquivo, titulo, apoio, w, topo):
+    uri = pathlib.Path(ROOT, 'imgs', 'ilustracoes', arquivo).as_uri()
+    bordas = 'linear-gradient(90deg,transparent 0,#000 17%,#000 83%,transparent),linear-gradient(180deg,transparent 0,#000 9%)'
+    img = ('<img src="%s" style="position:absolute;left:%dpx;top:%dpx;width:%dpx;height:%dpx;'
+           '-webkit-mask-image:%s;-webkit-mask-composite:source-in">' % (uri, (1080 - w) // 2, topo, w, round(w * 1920 / 1447), bordas))
+    corpo = '<div class="t" style="font-size:68px">%s</div><div class="sub" style="font-size:36px">%s</div>' % (titulo, html.escape(apoio, quote=False))
+    return com_imagem(tema, img, MASCARA_FOTO, logo_tema(tema), corpo)
 
 
 def artes_do_dia(d):
@@ -388,19 +455,30 @@ def artes_do_dia(d):
                 nome = '%s/%s_carrossel_%02d.jpg' % (pasta, iso, i)
                 it['artes'].append(nome)
                 arte = peca(it['tema'], 1440, 'Saúde intestinal', '%d/%d' % (i, total), corpo)
-                if i in FOTOS_CARROSSEL.get(d['n'], {}):
-                    foto, pos = FOTOS_CARROSSEL[d['n']][i]
+                if i in RECORTES_CARROSSEL.get(d['n'], {}):
                     if i == 1:
                         corpo = ('<div class="kick">Carrossel</div><div class="t" style="font-size:80px">%s</div>'
                                  '<div class="sub" style="font-size:40px">%s</div><div class="go">Arraste →</div>' % (e(it['titulo']), e(texto)))
                     else:
                         corpo = '<div class="kick">%s</div><div class="t" style="font-size:70px">%s</div>' % (e(it['titulo']), e(texto))
-                    arte = slide_foto(it['tema'], i, total, foto, pos, corpo)
+                    arte = slide_recorte(it['tema'], i, total, *RECORTES_CARROSSEL[d['n']][i], corpo)
+                if i in ILUSTRA_CARROSSEL.get(d['n'], ()):
+                    if i == 1:
+                        corpo = ('<div class="kick">Carrossel</div><div class="t" style="font-size:68px">%s</div>'
+                                 '<div class="sub" style="font-size:38px">%s</div><div class="go">Arraste →</div>' % (e(it['titulo']), e(texto)))
+                    elif i == total:
+                        corpo = '<div class="t" style="font-size:74px">%s</div><div class="go">Salve e envie</div>' % e(texto)
+                    else:
+                        corpo = '<div class="kick">%s</div><div class="t" style="font-size:62px">%s</div>' % (e(it['titulo']), e(texto))
+                    arte = slide_ilustrado(it['tema'], d['n'], i, total, corpo)
                 out.append((nome, 1440, arte))
         elif it['tipo'] == 'feed':
             nome = '%s/%s_feed.jpg' % (pasta, iso)
             it['artes'] = [nome]
-            if d['n'] in ILUSTRACOES:
+            if d['n'] in FEED_FOTO:
+                arquivo, titulo, w, topo = FEED_FOTO[d['n']]
+                arte = feed_foto(it['tema'], arquivo, titulo, it['apoio'], w, topo)
+            elif d['n'] in ILUSTRACOES:
                 arquivo, titulo = ILUSTRACOES[d['n']]
                 arte = feed_ilustrado(it['tema'], arquivo, titulo, it['apoio'])
             else:
@@ -414,6 +492,8 @@ def artes_do_dia(d):
                 foto, antes, destaque = CAPAS_FIXAS[d['n']]
             else:
                 foto, (antes, destaque) = it['foto'], partir(limpo)
+            if it['tipo'] in ('reels', 'curto') and d['n'] in CAPAS_INTEIRAS:
+                foto = ('inteiro', CAPAS_INTEIRAS[d['n']], '')
             out.append((nome, 1920, capa(foto, it['tema'], antes, destaque)))
     return out
 
@@ -478,18 +558,18 @@ def roteiros_luis(dias, fase):
                 continue
             n += 1
             if (n - 1) % 7 == 0:
-                blocos.append('<h2>Lote %d · vídeos %d a %d</h2>' % (it['lote'], n, min(n + 6, total)))
+                blocos.append(G1['abre_lote']('Lote %d · vídeos %d a %d' % (it['lote'], n, min(n + 6, total)), n == 1))
             redes = ' · '.join(CANAL[r] for r in it['redes'])
-            blocos.append('<div class="v"><div class="top"><span>Vídeo %d · dia %d</span><span>%s</span></div><h3>%s</h3>%s<div class="x">Publica em: <b>%s</b></div></div>' % (
-                n, d['n'], 'Reels · até 50 s' if it['tipo'] == 'reels' else 'Story · até 30 s', e(it['titulo']),
+            blocos.append('<div class="v"><div class="top"><span>Vídeo %d · posta %s</span><span>%s</span></div><h3>%s</h3>%s<div class="x">Publica em: <b>%s</b></div></div>' % (
+                n, rotulo(d).lower(), 'Reels · até 50 s' if it['tipo'] == 'reels' else 'Story · até 30 s', e(it['titulo']),
                 ''.join('<div class="f"><span>%s</span><div>%s</div></div>' % (t, e(x)) for t, x in it['falas']), redes))
     corpo = ('<h1>Luís, seus vídeos<br>do mês %d</h1><p>Fase: <b>%s</b>. Os vídeos vão para Reels, Story, TikTok e Shorts, conforme indicado em cada um. '
              'São <b>2 lotes de gravação, até 7 vídeos por dia</b>. Nos dias de carrossel ou de Feed não há vídeo. Grave direto na câmera do celular, na vertical (1080×1920). Pode falar com as suas palavras, sem prometer cura, resultado ou prazo. '
-             'Aviso na tela: "%s"</p><button class="btn" onclick="window.print()">Gerar PDF</button><p style="font-size:14px">Na janela de impressão, escolha <b>Salvar como PDF</b>.</p>%s'
-             % (fase, FASES[fase], AVISO, ''.join(blocos)))
+             'Aviso na tela: "%s"</p><button class="btn" onclick="window.print()">Gerar PDF</button><p style="font-size:14px">Na janela de impressão, escolha <b>Salvar como PDF</b>. O PDF sai completo.</p><p class="acoes dica">Toque no lote para abrir os roteiros e toque de novo para fechar.</p>%s</details>%s'
+             % (fase, FASES[fase], AVISO, ''.join(blocos), G1['LOTE_JS']))
     pagina = ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">'
               '<title>Desparasitação Descomplicada · Roteiros do mês %d</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet"><style>'
-              % fase + G1['DOC_CSS'] + '</style>' + MK.FAVICON + '</head><body><main>' + MK.FAIXA + corpo + '</main></body></html>\n')
+              % fase + G1['DOC_CSS'] + G1['LOTE_CSS'] + '</style>' + MK.FAVICON + '</head><body><main>' + MK.FAIXA + corpo + '</main></body></html>\n')
     io.open(os.path.join(ROOT, 'calendario', 'roteiros-luis-mes%d.html' % fase), 'w', encoding='utf-8', newline='\n').write(pagina)
     return n
 
@@ -512,7 +592,7 @@ def dados_meses(dias):
             v = next((it for it in d['itens'] if 'falas' in it), None)
             car = next((it['titulo'] for it in d['itens'] if it['tipo'] == 'carrossel'), '')
             fd = next((it['titulo'] for it in d['itens'] if it['tipo'] == 'feed'), '')
-            dia = {'n': d['n'], 'carrossel': car, 'feed': fd}
+            dia = {'n': d['n'], 'data': rotulo(d), 'carrossel': car, 'feed': fd}
             if v:
                 n += 1
                 dia.update({'v': n, 'principal': v['tipo'] == 'reels', 'titulo': v['titulo'], 'tela': v['titulo'],
