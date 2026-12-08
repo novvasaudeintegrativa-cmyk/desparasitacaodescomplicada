@@ -225,9 +225,10 @@ RODIZIO = [('recorte', 'LuisManoel_2.png', ''), ('fundo', 'LuisManoel_4.jpeg', '
            ('recorte', 'LuisManoel_6.png', ''), ('fundo', 'LuisManoel_10.jpeg', '50% 0'),
            ('recorte', 'LuisManoel_5.png', ''), ('fundo', 'LuisManoel_9.jpeg', '50% 0')]
 # dias com foto e quebra de titulo escolhidas
-# capas de video do mes 1: so jaleco, alternando em pe (4, 9, 10) e sentado (5, 7)
-CAPAS_INTEIRAS = {d: 'recortes/LuisManoel_%d.png' % f for d, f in
-                  zip((2, 4, 7, 9, 11, 14, 16, 18, 21, 23, 25, 28, 30), (10, 7, 4, 5, 9, 7, 10, 5, 4, 7, 9, 5, 10))}
+# capas de video do mes 1: Luis de jaleco GRANDE, foto do consultorio em tela cheia
+# cabeca em cada original: (centro x, topo, largura), em pixels da foto
+CABECA = {10: (1508, 645, 785), 4: (1475, 590, 650), 5: (1282, 1337, 720), 9: (1410, 714, 810), 11: (2360, 375, 725)}
+CAPAS_GRANDES = dict(zip((2, 4, 7, 9, 11, 14, 16, 18, 21, 23, 25, 28, 30), (10, 5, 4, 11, 9, 5, 10, 11, 4, 5, 9, 11, 10)))
 CAPAS_FIXAS = {
     2: (('fundo', 'LuisManoel_10.jpeg', '50% 0'), 'Quem fala', 'com você aqui'),
     4: (('fundo', 'LuisManoel_9.jpeg', '50% 0'), 'Barriga estufada', 'virou rotina?'),
@@ -261,6 +262,24 @@ def preparar(tipo, arquivo):
         im.save(destino, quality=92)
         _PRONTAS[arquivo] = (pathlib.Path(destino).as_uri(), im.width, im.height)
     return _PRONTAS[arquivo]
+
+
+def foto_grande(n):
+    """enquadra o original em 1080x1920 com a cabeca grande no alto; nunca amplia a foto"""
+    chave = 'grande%d' % n
+    if chave not in _PRONTAS:
+        from PIL import Image, ImageOps
+        im = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'imgs', 'luis-manoel', 'LuisManoel_%d.jpeg' % n))).convert('RGB')
+        cx, topo, largura = CABECA[n]
+        k = max(470.0 / largura, 1080.0 / im.width, 1920.0 / im.height)
+        assert k <= 1, (n, k)
+        im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+        x = min(max(round(cx * k - 540), 0), im.width - 1080)
+        y = min(max(round(topo * k - 400), 0), im.height - 1920)
+        destino = os.path.join(tempfile.mkdtemp(), chave + '.jpg')
+        im.crop((x, y, x + 1080, y + 1920)).save(destino, quality=93)
+        _PRONTAS[chave] = (pathlib.Path(destino).as_uri(), 1080, 1920)
+    return _PRONTAS[chave]
 
 
 def partir(titulo):
@@ -299,7 +318,7 @@ MASCARA_CAPA = 'linear-gradient(180deg,#000 0,rgba(0,0,0,.6) 9%,transparent 20%,
 
 def capa(foto, tema, antes, destaque):
     tipo, arquivo, pos = foto
-    uri, w, h = preparar('fundo' if tipo == 'fundo' else 'recorte', arquivo)
+    uri, w, h = foto_grande(arquivo) if tipo == 'grande' else preparar(tipo, arquivo)
     t = FOTO_TEMA[tema]
     titulo = antes + ' ' + destaque
     selo = ('<div style="position:absolute;top:276px;left:70px;display:flex;background:%s;border-radius:99px;padding:18px 36px 18px 28px">%s</div>'
@@ -310,21 +329,15 @@ def capa(foto, tema, antes, destaque):
             '<div style="font-weight:400;font-size:30px">Terapeuta naturopata integrativo</div>'
             '<div style="font-weight:400;font-size:23px;margin-top:8px">%s</div></div>' % (t['linha'], AVISO))
     # texto dentro da area central 1080x1440, que e o recorte mostrado na grade do perfil
-    if tipo == 'fundo':
+    if tipo in ('fundo', 'grande'):
         return ('<div class="art" style="height:1920px;background:%s;color:%s">'
                 '<div style="position:absolute;inset:0;background:url(%s) %s/cover no-repeat"></div>'
                 '<div style="position:absolute;inset:0;background:%s;-webkit-mask-image:%s"></div>%s'
                 '<div style="position:absolute;left:80px;right:80px;bottom:270px;display:flex;flex-direction:column;gap:28px">%s%s</div></div>'
                 % (fundo_tema(tema), t['texto'], uri, pos, fundo_tema(tema), MASCARA_CAPA, selo, texto, nome))
     r = RECORTE_TEMA[tema]
-    # inteiro: Luis de jaleco, a figura toda ate a borda de baixo, com a sombra do tema sob o nome
-    if tipo == 'inteiro':
-        larg = min(1080, round((1180 if len(titulo) > 38 else 1230) * w / h))
-        img = ('<img src="%s" style="position:absolute;left:%dpx;bottom:0;width:%dpx;-webkit-mask-image:'
-               'linear-gradient(180deg,#000 0,#000 540px,rgba(0,0,0,.55) 670px,rgba(0,0,0,.22) 770px,rgba(0,0,0,.1) 100%%)">' % (uri, (1080 - larg) // 2, larg))
-    else:
-        img = ('<img src="%s" style="position:absolute;left:%dpx;top:720px;width:%dpx;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 330px,rgba(0,0,0,.7) 480px,rgba(0,0,0,.25) 630px,transparent 750px)">'
-               % (uri, (1080 - w) // 2, w))
+    img = ('<img src="%s" style="position:absolute;left:%dpx;top:720px;width:%dpx;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 330px,rgba(0,0,0,.7) 480px,rgba(0,0,0,.25) 630px,transparent 750px)">'
+           % (uri, (1080 - w) // 2, w))
     return ('<div class="art" style="height:1920px;background:%s;color:%s">'
             '<div class="ring" style="width:900px;height:900px;right:-330px;top:560px;border-color:%s"></div>'
             '<div class="ring" style="width:560px;height:560px;left:-250px;top:940px;border-color:%s"></div>'
@@ -492,8 +505,8 @@ def artes_do_dia(d):
                 foto, antes, destaque = CAPAS_FIXAS[d['n']]
             else:
                 foto, (antes, destaque) = it['foto'], partir(limpo)
-            if it['tipo'] in ('reels', 'curto') and d['n'] in CAPAS_INTEIRAS:
-                foto = ('inteiro', CAPAS_INTEIRAS[d['n']], '')
+            if it['tipo'] in ('reels', 'curto') and d['n'] in CAPAS_GRANDES:
+                foto = ('grande', CAPAS_GRANDES[d['n']], '50% 0')
             out.append((nome, 1920, capa(foto, it['tema'], antes, destaque)))
     return out
 
