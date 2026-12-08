@@ -110,7 +110,7 @@ function desenhar(){var box=$('cals');box.textContent='';
   for(var j=q0;j%7;j++)c.appendChild(el('div','day out'));
   s.appendChild(c);box.appendChild(s)})}
 function copiar(t,b){var o=b.textContent;navigator.clipboard.writeText(t).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent=o},1400)},function(){b.textContent='Não foi possível copiar'})}
-function baixar(lista){lista.forEach(function(a,i){setTimeout(function(){var l=el('a');l.href='artes/'+a;l.download=a.split('/')[1];document.body.appendChild(l);l.click();l.remove()},i*350)})}
+function baixar(lista){lista.forEach(function(a,i){setTimeout(function(){var l=el('a');l.href='artes/'+a;l.download=a.split('/').pop();document.body.appendChild(l);l.click();l.remove()},i*350)})}
 function previa(it){var g=el('div','ig'),legenda=it.legenda,usuario='terapeutaluismanoel';
  function topo(sub){var h=el('div','hd');h.appendChild(el('span','av','LM'));var n=el('div',null,usuario);if(sub)n.appendChild(el('small',null,sub));h.appendChild(n);return h}
  function img(a){var im=el('img');im.src='artes/'+a;im.alt='Arte: '+it.titulo;return im}

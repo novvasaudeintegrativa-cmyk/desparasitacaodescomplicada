@@ -313,10 +313,45 @@ def capa(foto, tema, antes, destaque):
             % (r['fundo'], t['texto'], r['aro'], r['aro'], uri, (1080 - w) // 2, w, selo, texto, nome))
 
 
+# ---------------- artes com imagem (aprovadas uma a uma): imagem inteira, sombra em cima e embaixo
+# carrossel: slides alternam com e sem imagem. {dia: {slide: (foto do Luis, enquadramento)}}
+FOTOS_CARROSSEL = {3: {1: ('LuisManoel_10.jpeg', '50% 0'), 3: ('LuisManoel_4.jpeg', '50% 0'), 5: ('LuisManoel_7.jpeg', '50% 0')}}
+# post de feed com ilustracao: {dia: (arquivo em imgs/ilustracoes, titulo com a quebra escolhida)}
+ILUSTRACOES = {21: ('dia-021.jpg', 'Saiu da rotina?<br>Volte com calma')}
+SOMBRA_FOTO = ('linear-gradient(180deg,rgba(122,42,12,.92) 0,rgba(130,46,14,.6) 10%,rgba(150,55,20,0) 21%,'
+               'rgba(143,47,16,0) 47%,rgba(143,47,16,.76) 61%,rgba(143,47,16,.96) 74%,#7a2609 100%)')
+SOMBRA_ILUSTRA = ('linear-gradient(180deg,#7a2a0c 0,#7e2c0e 9.7%,rgba(150,55,20,.45) 13%,rgba(160,60,24,0) 18%,'
+                  'rgba(143,47,16,0) 57%,rgba(143,47,16,.78) 68%,rgba(143,47,16,.96) 80%,#7a2609 100%)')
+RODAPE = ('<div class="foot"><div class="who">Luís Manoel<span>Terapeuta naturopata integrativo</span></div>'
+          '<div class="aviso">%s</div></div>' % AVISO)
+
+
+def slide_foto(i, total, foto, pos, corpo):
+    uri = pathlib.Path(ROOT, 'imgs', 'luis-manoel', foto).as_uri()
+    return ('<div class="art" style="height:1440px;background:#7a2609;--a:#e6f7b8;--k:#6a2306">'
+            '<img src="%s" style="position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover;object-position:%s">'
+            '<div style="position:absolute;inset:0;background:%s"></div>'
+            '<div class="top" style="position:absolute;left:90px;right:90px;top:70px">%s<span class="num">%d/%d</span></div>'
+            '<div style="position:absolute;left:90px;right:90px;bottom:70px;display:flex;flex-direction:column;gap:30px">%s%s</div></div>'
+            % (uri, pos, SOMBRA_FOTO, MK.lockup('#ffffff'), i, total, corpo, RODAPE))
+
+
+def feed_ilustrado(arquivo, titulo, apoio):
+    uri = pathlib.Path(ROOT, 'imgs', 'ilustracoes', arquivo).as_uri()
+    return ('<div class="art" style="height:1440px;background:#8f2f10">'
+            '<img src="%s" style="position:absolute;left:0;top:140px;width:100%%;height:1300px;object-fit:cover;object-position:28%% 50%%">'
+            '<div style="position:absolute;inset:0;background:%s"></div>'
+            '<div style="position:absolute;left:90px;top:70px">%s</div>'
+            '<div style="position:absolute;left:90px;right:90px;bottom:70px;display:flex;flex-direction:column;gap:24px;text-shadow:0 3px 18px rgba(60,16,0,.55)">'
+            '<div class="t" style="font-size:86px">%s</div><div class="sub" style="font-size:40px">%s</div>%s</div></div>'
+            % (uri, SOMBRA_ILUSTRA, MK.lockup('#ffffff'), titulo, html.escape(apoio, quote=False), RODAPE))
+
+
 def artes_do_dia(d):
     """preenche item['artes'] e devolve a lista (caminho, altura, html)"""
     out = []
-    mes, iso = 'mes-%d' % d['fase'], 'dia-%03d' % d['n']
+    # mes-N/semana-1 a 4; cada mes tem 30 dias, os dias 29 e 30 ficam na semana 4
+    pasta, iso = 'mes-%d/semana-%d' % (d['fase'], min((d['n'] - 1) % 30 // 7 + 1, 4)), 'dia-%03d' % d['n']
     for it in d['itens']:
         e = lambda t: html.escape(t, quote=False)
         if it['tipo'] == 'carrossel':
@@ -329,15 +364,29 @@ def artes_do_dia(d):
                     corpo = '<div class="card">%s</div><div class="go">Salve e envie</div>' % tit(texto, 90)
                 else:
                     corpo = '<div class="kick">%s</div><div class="card">%s</div>' % (e(it['titulo']), tit(texto, 90))
-                nome = '%s/%s_carrossel_%02d.jpg' % (mes, iso, i)
+                nome = '%s/%s_carrossel_%02d.jpg' % (pasta, iso, i)
                 it['artes'].append(nome)
-                out.append((nome, 1440, peca(it['tema'], 1440, 'Saúde intestinal', '%d/%d' % (i, total), corpo)))
+                arte = peca(it['tema'], 1440, 'Saúde intestinal', '%d/%d' % (i, total), corpo)
+                if i in FOTOS_CARROSSEL.get(d['n'], {}):
+                    foto, pos = FOTOS_CARROSSEL[d['n']][i]
+                    if i == 1:
+                        corpo = ('<div class="kick">Carrossel</div><div class="t" style="font-size:80px">%s</div>'
+                                 '<div class="sub" style="font-size:40px">%s</div><div class="go">Arraste →</div>' % (e(it['titulo']), e(texto)))
+                    else:
+                        corpo = '<div class="kick">%s</div><div class="t" style="font-size:70px">%s</div>' % (e(it['titulo']), e(texto))
+                    arte = slide_foto(i, total, foto, pos, corpo)
+                out.append((nome, 1440, arte))
         elif it['tipo'] == 'feed':
-            nome = '%s/%s_feed.jpg' % (mes, iso)
+            nome = '%s/%s_feed.jpg' % (pasta, iso)
             it['artes'] = [nome]
-            out.append((nome, 1440, peca(it['tema'], 1440, 'Saúde intestinal', '', '%s<div class="sub">%s</div>' % (tit(it['titulo'], 112), e(it['apoio'])))))
+            if d['n'] in ILUSTRACOES:
+                arquivo, titulo = ILUSTRACOES[d['n']]
+                arte = feed_ilustrado(arquivo, titulo, it['apoio'])
+            else:
+                arte = peca(it['tema'], 1440, 'Saúde intestinal', '', '%s<div class="sub">%s</div>' % (tit(it['titulo'], 112), e(it['apoio'])))
+            out.append((nome, 1440, arte))
         else:
-            nome = '%s/%s_capa_%s.jpg' % (mes, iso, it['tipo'])
+            nome = '%s/%s_capa_%s.jpg' % (pasta, iso, it['tipo'])
             it['artes'] = [nome]
             limpo = it['titulo'].replace('Chamada: ', '')
             if it['tipo'] == 'reels' and d['n'] in CAPAS_FIXAS:
@@ -388,7 +437,7 @@ def planilhas(dias):
             for d in [x for x in dias if x['fase'] == mes]:
                 for it in d['itens']:
                     w.writerow([d['n'], it['hora'], FASES[d['fase']], it['nome'], it['formato'].replace('×', 'x'),
-                                ', '.join(CANAL[r] for r in it['redes']), it['titulo'], ' | '.join(os.path.basename(a) for a in it['artes']), it['legenda'],
+                                ', '.join(CANAL[r] for r in it['redes']), it['titulo'], ' | '.join(it['artes']), it['legenda'],
                                 'A gravar' if 'falas' in it else '', it.get('lote', ''), it['funil'], it['tecnica'], it['origem'], it['ref'] or 'sugerida', it['frase']])
 
 
