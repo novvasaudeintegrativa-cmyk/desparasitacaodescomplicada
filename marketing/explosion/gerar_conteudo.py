@@ -90,7 +90,7 @@ CARROS = {
     'C4': ('Uma refeição com mais atenção', ['Como foi a sua última refeição?', 'Sentar e deixar o celular de lado.', 'Mastigar com calma.', 'Variar o prato: folhas, legumes, fontes de fibra.', 'Beber água ao longo do dia.', 'Notar como se sente depois e anotar.', 'Salve para testar hoje.']),
     'C5': ('Natural também tem contraindicação', ['Se é natural, pode à vontade?', 'Planta é ativa no corpo.', 'Existe quantidade e tempo de uso.', 'Pode interagir com remédios.', 'Gestantes, lactantes, crianças e quem tem condição de saúde: avaliação antes.', 'Salve e siga para mais cuidados.']),
     'C6': ('Comer fora com atenção', ['Vai comer fora? Quatro lembretes.', 'Comer devagar e saborear.', 'Servir porções que fazem sentido para você.', 'Manter água por perto.', 'Depois é vida normal: sem castigo e sem dieta radical.', 'Envie para a família.']),
-    'C7': ('5 perguntas antes de começar qualquer cuidado', ['Antes de começar algo novo, pergunte:', 'Quem está me orientando?', 'Há contraindicação para mim?', 'Preciso de avaliação antes?', 'O que devo observar?', 'Quando devo parar e procurar atendimento?', 'Salve as 5 perguntas.']),
+    'C7': ('Onde estão as fibras no seu prato', ['Fibra: você sabe onde ela está?', 'Fibra é a parte dos vegetais que o corpo não digere por completo.', 'Está em frutas, verduras, legumes, feijões e grãos integrais.', 'Aumente aos poucos: muita de uma vez pode causar gases e estufamento.', 'Beba água ao longo do dia.', 'Se você tem restrição ou condição de saúde, converse antes com um profissional.', 'Salve para a próxima compra.']),
     'C8': ('Uma rotina pequena para começar', ['Recomeçar sem promessa impossível.', 'Escolha um hábito só.', 'Água: deixe visível.', 'Refeição: um momento sem tela.', 'Sono: um horário para desacelerar.', 'Anote por 7 dias e ajuste.', 'Siga para acompanhar.']),
 }
 
@@ -422,6 +422,8 @@ def tem_video(d):
 
 # lotes que abrem e fecham no toque; na impressao e no PDF saem sempre abertos
 LOTE_CSS = """
+.meses{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}.meses a{flex:1;min-width:92px;text-align:center;text-decoration:none;font-weight:700;border-radius:40px;padding:11px 14px;background:#fdeee3;color:#c4441b}.meses a.atual{background:#c4441b;color:#fff}
+@media print{.meses{display:none}}
 details.lote{margin-top:14px}details.lote>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fdeee3;color:#c4441b;border-radius:16px;padding:16px 20px;font-weight:700;font-size:20px;break-after:avoid}
 details.lote>summary::-webkit-details-marker{display:none}details.lote>summary::after{content:"Abrir";font-size:13px;background:#c4441b;color:#fff;border-radius:30px;padding:5px 14px;white-space:nowrap}
 details.lote[open]>summary::after{content:"Fechar"}
@@ -431,6 +433,12 @@ var antes=[];
 addEventListener('beforeprint',function(){antes=[].map.call(document.querySelectorAll('details.lote'),function(d){var a=d.open;d.open=true;return a})});
 addEventListener('afterprint',function(){[].forEach.call(document.querySelectorAll('details.lote'),function(d,i){d.open=antes[i]})});
 </script>"""
+
+
+def menu_meses(atual):
+    return '<nav class="meses">%s</nav>' % ''.join(
+        '<a href="%s"%s>Mês %d</a>' % (arq, ' class="atual" aria-current="page"' if m == atual else '', m)
+        for m, arq in ((1, 'roteiros-luis.html'), (2, 'roteiros-luis-mes2.html'), (3, 'roteiros-luis-mes3.html')))
 
 
 def abre_lote(titulo, primeiro):
@@ -503,7 +511,7 @@ def documento_luis(por):
     page = ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta name="robots" content="noindex,nofollow"><title>Luís Manoel · Roteiros do mês 1</title>'
             '<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">'
-            '<style>' + DOC_CSS + LOTE_CSS + '</style>' + MK.FAVICON + '</head><body><main>' + MK.FAIXA + corpo + '</main></body></html>\n')
+            '<style>' + DOC_CSS + LOTE_CSS + '</style>' + MK.FAVICON + '</head><body><main>' + MK.FAIXA + menu_meses(1) + corpo + '</main></body></html>\n')
     io.open(os.path.join(ROOT, 'calendario', 'roteiros-luis.html'), 'w', encoding='utf-8', newline='\n').write(page)
     chrome = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
     if os.path.exists(chrome):

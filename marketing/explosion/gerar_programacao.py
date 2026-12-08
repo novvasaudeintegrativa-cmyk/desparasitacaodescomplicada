@@ -563,13 +563,13 @@ def roteiros_luis(dias, fase):
             blocos.append('<div class="v"><div class="top"><span>Vídeo %d · posta %s</span><span>%s</span></div><h3>%s</h3>%s<div class="x">Publica em: <b>%s</b></div></div>' % (
                 n, rotulo(d).lower(), 'Reels · até 50 s' if it['tipo'] == 'reels' else 'Story · até 30 s', e(it['titulo']),
                 ''.join('<div class="f"><span>%s</span><div>%s</div></div>' % (t, e(x)) for t, x in it['falas']), redes))
-    corpo = ('<h1>Luís, seus vídeos<br>do mês %d</h1><p>Fase: <b>%s</b>. Os vídeos vão para Reels, Story, TikTok e Shorts, conforme indicado em cada um. '
+    corpo = ('<h1>Luís, seus vídeos<br>do mês %d</h1><p>Os vídeos vão para Reels, Story, TikTok e Shorts, conforme indicado em cada um. '
              'São <b>2 lotes de gravação, até 7 vídeos por dia</b>. Nos dias de carrossel ou de Feed não há vídeo. Grave direto na câmera do celular, na vertical (1080×1920). Pode falar com as suas palavras, sem prometer cura, resultado ou prazo. '
              'Aviso na tela: "%s"</p><button class="btn" onclick="window.print()">Gerar PDF</button><p style="font-size:14px">Na janela de impressão, escolha <b>Salvar como PDF</b>. O PDF sai completo.</p><p class="acoes dica">Toque no lote para abrir os roteiros e toque de novo para fechar.</p>%s</details>%s'
-             % (fase, FASES[fase], AVISO, ''.join(blocos), G1['LOTE_JS']))
+             % (fase, AVISO, ''.join(blocos), G1['LOTE_JS']))
     pagina = ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">'
               '<title>Desparasitação Descomplicada · Roteiros do mês %d</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet"><style>'
-              % fase + G1['DOC_CSS'] + G1['LOTE_CSS'] + '</style>' + MK.FAVICON + '</head><body><main>' + MK.FAIXA + corpo + '</main></body></html>\n')
+              % fase + G1['DOC_CSS'] + G1['LOTE_CSS'] + '</style>' + MK.FAVICON + '</head><body><main>' + MK.FAIXA + G1['menu_meses'](fase) + corpo + '</main></body></html>\n')
     io.open(os.path.join(ROOT, 'calendario', 'roteiros-luis-mes%d.html' % fase), 'w', encoding='utf-8', newline='\n').write(pagina)
     return n
 
