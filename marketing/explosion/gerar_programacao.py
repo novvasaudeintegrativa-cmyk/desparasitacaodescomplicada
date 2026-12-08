@@ -560,8 +560,8 @@ def roteiros_luis(dias, fase):
             if (n - 1) % 7 == 0:
                 blocos.append(G1['abre_lote']('Lote %d · vídeos %d a %d' % (it['lote'], n, min(n + 6, total)), n == 1))
             redes = ' · '.join(CANAL[r] for r in it['redes'])
-            blocos.append('<div class="v"><div class="top"><span>Vídeo %d · posta %s</span><span>%s</span></div><h3>%s</h3>%s<div class="x">Publica em: <b>%s</b></div></div>' % (
-                n, rotulo(d).lower(), 'Reels · até 50 s' if it['tipo'] == 'reels' else 'Story · até 30 s', e(it['titulo']),
+            blocos.append('<div class="v"><div class="top"><span>Vídeo %d</span><span>%s</span></div><h3>%s</h3>%s<div class="x">Publica em: <b>%s</b></div></div>' % (
+                n, 'Reels · até 50 s' if it['tipo'] == 'reels' else 'Story · até 30 s', e(it['titulo']),
                 ''.join('<div class="f"><span>%s</span><div>%s</div></div>' % (t, e(x)) for t, x in it['falas']), redes))
     corpo = ('<h1>Luís, seus vídeos<br>do mês %d</h1><p>Os vídeos vão para Reels, Story, TikTok e Shorts, conforme indicado em cada um. '
              'São <b>2 lotes de gravação, até 7 vídeos por dia</b>. Nos dias de carrossel ou de Feed não há vídeo. Grave direto na câmera do celular, na vertical (1080×1920). Pode falar com as suas palavras, sem prometer cura, resultado ou prazo. '

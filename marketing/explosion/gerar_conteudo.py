@@ -472,12 +472,12 @@ def documento_luis(por):
             tipo, legenda = 'Story · até 30 s', ''
             falas = list(zip(TEMPOS, f))
         quando = LOTE(k)
-        linhas.append('<tr><td>%d</td><td><b>%s</b></td><td>%s</td><td>%s</td><td>%s</td><td><span class="box"></span></td></tr>' % (k, dia + ' ' + data, tipo.split(' ·')[0], e(titulo), onde(fmt)))
+        linhas.append('<tr><td>%d</td><td>%s</td><td>%s</td><td>%s</td><td><span class="box"></span></td></tr>' % (k, tipo.split(' ·')[0], e(titulo), onde(fmt)))
         extra = 'Publica em: <b>%s</b><br>Texto na tela: <b>%s</b>' % (onde(fmt), e(tela))
         if (k - 1) % 7 == 0:
             blocos.append(abre_lote('%s · vídeos %d a %d' % (LOTE(k), k, min(k + 6, total)), k == 1))
-        blocos.append('<div class="v"><div class="top"><span>Vídeo %d · posta %s</span><span>%s · %s</span></div><h3>%s</h3>%s<div class="x">%s</div></div>' % (
-            k, dia.lower() + ' ' + data, tipo, quando, e(titulo),
+        blocos.append('<div class="v"><div class="top"><span>Vídeo %d</span><span>%s · %s</span></div><h3>%s</h3>%s<div class="x">%s</div></div>' % (
+            k, tipo, quando, e(titulo),
             ''.join('<div class="f"><span>%s</span><div>%s</div></div>' % (e(t), e(fa)) for t, fa in falas), extra))
     corpo = ('''<h1>Luís, seus<br>13 vídeos</h1>
 <p>Luís, o objetivo deste primeiro mês é <b>fazer o Instagram, o TikTok e o Shorts crescerem</b> com conteúdo útil, sem vender nada. O que precisamos de você é constância: os vídeos nos dias combinados. <b>A gravação será em 2 lotes: 7 vídeos no primeiro dia e 6 no segundo</b>, para não pesar na sua rotina. Nos dias de carrossel ou de Feed não há vídeo.</p>
@@ -506,7 +506,7 @@ def documento_luis(por):
 <li>Frases como "muita gente me conta" ou "no consultório" só ficam se forem verdade para você. Se não forem, ajuste.</li>
 <li>Aviso na tela em todos os vídeos: "Conteúdo educativo. Não substitui avaliação profissional."</li></ul>
 <h2 class="pb">Sua lista de controle</h2><p>Reels e Story são do Instagram. Shorts é do YouTube.</p>
-<table><tr><th>Vídeo nº</th><th>Posta em</th><th>Tipo</th><th>Vídeo</th><th>Redes</th><th>Feito</th></tr>''' + ''.join(linhas) + '''</table>
+<table><tr><th>Vídeo nº</th><th>Tipo</th><th>Vídeo</th><th>Redes</th><th>Feito</th></tr>''' + ''.join(linhas) + '''</table>
 <h2 class="pb">Os roteiros</h2><p class="acoes dica">Toque no lote para abrir os roteiros e toque de novo para fechar.</p>''' + ''.join(blocos) + '</details>' + LOTE_JS)
     page = ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta name="robots" content="noindex,nofollow"><title>Luís Manoel · Roteiros do mês 1</title>'
