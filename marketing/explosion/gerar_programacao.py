@@ -355,17 +355,19 @@ RECORTES_CARROSSEL = {1: {1: ('recortes/LuisManoel_10.png', 175, 600, 850),    #
                           3: ('recortes/LuisManoel_7.png', 200, 930, 1110),   # sentado
                           5: ('recortes/LuisManoel_4.png', 175, 880, 1080)}}   # em pe, corpo inteiro
 # slides de carrossel com ilustracao: {dia: slides}; arquivos imgs/ilustracoes/diaNNN-S.jpg
-ILUSTRA_CARROSSEL = {3: (1, 3, 5, 7), 5: (1, 3, 5, 7)}
+ILUSTRA_CARROSSEL = {3: (1, 3, 5, 7), 5: (1, 3, 5, 7), 8: (1, 3, 5), 10: (1, 3, 5, 7), 12: (1, 3, 5)}
 # topo da imagem: o primeiro slide tem mais texto, entao sobe um pouco; os demais descem para o rosto ficar abaixo da logo
 MASCARA_CAPA_SLIDE = 'linear-gradient(180deg,#000 0,#000 4%,rgba(0,0,0,.6) 9%,transparent 16%,transparent 52%,rgba(0,0,0,.8) 63%,#000 74%)'
 MASCARA_SLIDE = 'linear-gradient(180deg,#000 0,#000 10%,rgba(0,0,0,.5) 13.5%,transparent 19%,transparent 55%,rgba(0,0,0,.8) 65%,#000 76%)'
 # fotos realistas: {(dia, slide): topo em px}; negativo sobe a foto para o objeto principal nao ficar sob o texto
-FOTO_TOPO = {(3, 1): 120, (3, 3): 100, (3, 5): 100, (3, 7): 130, (5, 1): 20, (5, 3): -60, (5, 5): 60, (5, 7): -110}
+FOTO_TOPO = {(3, 1): 120, (3, 3): 100, (3, 5): 100, (3, 7): 130, (5, 1): 20, (5, 3): -60, (5, 5): 60, (5, 7): -110,
+            (8, 1): 120, (8, 5): 130, (10, 5): 70, (12, 3): 120}
 _SOMBRA_TOPO = 'linear-gradient(180deg,#000 0,#000 144px,rgba(0,0,0,.5) 190px,transparent 260px,'
 MASCARA_FOTO_CAPA = _SOMBRA_TOPO + 'transparent 52%,rgba(0,0,0,.8) 63%,#000 74%)'
 MASCARA_FOTO = _SOMBRA_TOPO + 'transparent 55%,rgba(0,0,0,.8) 65%,#000 76%)'
 # fotos em que o objeto principal fica baixo: menores, centradas, com as bordas sumindo no fundo
-FOTO_REDUZIDA = {(3, 3): (860, 150), (3, 7): (880, 150), (5, 1): (850, 90), (5, 5): (860, 140)}
+FOTO_REDUZIDA = {(3, 3): (860, 150), (3, 7): (880, 150), (5, 1): (850, 90), (5, 5): (860, 140),
+                 (8, 3): (900, 140), (10, 1): (800, 130), (10, 3): (900, 140), (10, 7): (860, 140), (12, 1): (760, 140), (12, 5): (800, 140)}
 # post de feed com ilustracao: {dia: (arquivo em imgs/ilustracoes, titulo com a quebra escolhida)}
 ILUSTRACOES = {20: ('saiu-da-rotina.jpg', 'Saiu da rotina?<br>Volte com calma')}
 # a sombra e o proprio fundo do slide de texto (mesmo tom, claro e forte), revelado em cima e embaixo
@@ -436,7 +438,8 @@ def feed_ilustrado(tema, arquivo, titulo, apoio):
 
 
 # post de feed com foto reduzida: {dia: (arquivo, titulo, largura, topo)}
-FEED_FOTO = {6: ('dia006-feed.jpg', 'Qual é a sua maior dúvida<br>sobre saúde intestinal?', 860, 110)}
+FEED_FOTO = {6: ('dia006-feed.jpg', 'Qual é a sua maior dúvida<br>sobre saúde intestinal?', 860, 110),
+             13: ('dia013-feed.jpg', 'Observar vem antes<br>de concluir', 780, 120)}
 
 
 def feed_foto(tema, arquivo, titulo, apoio, w, topo):
@@ -482,7 +485,7 @@ def artes_do_dia(d):
                     elif i == total:
                         corpo = '<div class="t" style="font-size:74px">%s</div><div class="go">Salve e envie</div>' % e(texto)
                     else:
-                        corpo = '<div class="kick">%s</div><div class="t" style="font-size:62px">%s</div>' % (e(it['titulo']), e(texto))
+                        corpo = '<div class="kick">%s</div><div class="t" style="font-size:%dpx">%s</div>' % (e(it['titulo']), 62 if len(texto) <= 60 else 54, e(texto))
                     arte = slide_ilustrado(it['tema'], d['n'], i, total, corpo)
                 out.append((nome, 1440, arte))
         elif it['tipo'] == 'feed':
