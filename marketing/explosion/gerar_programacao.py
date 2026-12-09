@@ -355,19 +355,23 @@ RECORTES_CARROSSEL = {1: {1: ('recortes/LuisManoel_10.png', 175, 600, 850),    #
                           3: ('recortes/LuisManoel_7.png', 200, 930, 1110),   # sentado
                           5: ('recortes/LuisManoel_4.png', 175, 880, 1080)}}   # em pe, corpo inteiro
 # slides de carrossel com ilustracao: {dia: slides}; arquivos imgs/ilustracoes/diaNNN-S.jpg
-ILUSTRA_CARROSSEL = {3: (1, 3, 5, 7), 5: (1, 3, 5, 7), 8: (1, 3, 5), 10: (1, 3, 5, 7), 12: (1, 3, 5)}
+ILUSTRA_CARROSSEL = {3: (1, 3, 5, 7), 5: (1, 3, 5, 7), 8: (1, 3, 5), 10: (1, 3, 5, 7), 12: (1, 3, 5),
+                    15: (1, 3, 5, 7), 17: (1, 3, 5), 19: (1, 3, 5), 22: (1, 3, 5, 7), 24: (1, 3, 5, 7), 26: (1, 3, 5, 7)}
 # topo da imagem: o primeiro slide tem mais texto, entao sobe um pouco; os demais descem para o rosto ficar abaixo da logo
 MASCARA_CAPA_SLIDE = 'linear-gradient(180deg,#000 0,#000 4%,rgba(0,0,0,.6) 9%,transparent 16%,transparent 52%,rgba(0,0,0,.8) 63%,#000 74%)'
 MASCARA_SLIDE = 'linear-gradient(180deg,#000 0,#000 10%,rgba(0,0,0,.5) 13.5%,transparent 19%,transparent 55%,rgba(0,0,0,.8) 65%,#000 76%)'
 # fotos realistas: {(dia, slide): topo em px}; negativo sobe a foto para o objeto principal nao ficar sob o texto
-FOTO_TOPO = {(3, 1): 120, (3, 3): 100, (3, 5): 100, (3, 7): 130, (5, 1): 20, (5, 3): -60, (5, 5): 60, (5, 7): -110,
-            (8, 1): 120, (8, 5): 130, (10, 5): 70, (12, 3): 120}
+FOTO_TOPO = {(3, 1): 120, (3, 3): 20, (3, 5): 100, (3, 7): -9, (5, 1): 40,
+            (5, 3): -60, (5, 5): 40, (5, 7): -110, (8, 1): 120, (8, 3): -3,
+            (8, 5): 130, (10, 1): 40, (10, 3): -3, (10, 5): 70, (10, 7): -35,
+            (12, 1): -115, (12, 3): 120, (12, 5): -83, (15, 1): 120, (15, 3): 100,
+            (15, 5): 100, (15, 7): 100, (17, 1): 120, (17, 3): 100, (17, 5): 100,
+            (19, 1): 120, (19, 3): 100, (19, 5): 100, (22, 1): 120, (22, 3): 100,
+            (22, 5): 100, (22, 7): 100, (24, 1): 120, (24, 3): 100, (24, 5): 100,
+            (24, 7): 100, (26, 1): 120, (26, 3): 100, (26, 5): 100, (26, 7): 100}
 _SOMBRA_TOPO = 'linear-gradient(180deg,#000 0,#000 144px,rgba(0,0,0,.5) 190px,transparent 260px,'
 MASCARA_FOTO_CAPA = _SOMBRA_TOPO + 'transparent 52%,rgba(0,0,0,.8) 63%,#000 74%)'
 MASCARA_FOTO = _SOMBRA_TOPO + 'transparent 55%,rgba(0,0,0,.8) 65%,#000 76%)'
-# fotos em que o objeto principal fica baixo: menores, centradas, com as bordas sumindo no fundo
-FOTO_REDUZIDA = {(3, 3): (860, 150), (3, 7): (880, 150), (5, 1): (850, 90), (5, 5): (860, 140),
-                 (8, 3): (900, 140), (10, 1): (800, 130), (10, 3): (900, 140), (10, 7): (860, 140), (12, 1): (760, 140), (12, 5): (800, 140)}
 # post de feed com ilustracao: {dia: (arquivo em imgs/ilustracoes, titulo com a quebra escolhida)}
 ILUSTRACOES = {20: ('saiu-da-rotina.jpg', 'Saiu da rotina?<br>Volte com calma')}
 # a sombra e o proprio fundo do slide de texto (mesmo tom, claro e forte), revelado em cima e embaixo
@@ -422,11 +426,6 @@ def slide_ilustrado(tema, dia, i, total, corpo):
         altura = 1440 - topo
     img = ('<img src="%s" style="position:absolute;left:0;top:%dpx;width:100%%;height:%dpx;object-fit:cover;object-position:50%% 0">'
            % (uri, topo, altura))
-    if (dia, i) in FOTO_REDUZIDA:
-        w, topo = FOTO_REDUZIDA[(dia, i)]
-        bordas = 'linear-gradient(90deg,transparent 0,#000 17%,#000 83%,transparent),linear-gradient(180deg,transparent 0,#000 9%)'
-        img = ('<img src="%s" style="position:absolute;left:%dpx;top:%dpx;width:%dpx;height:%dpx;'
-               '-webkit-mask-image:%s;-webkit-mask-composite:source-in">' % (uri, (1080 - w) // 2, topo, w, round(w * 1920 / 1447), bordas))
     return com_imagem(tema, img, mascara, '%s<span class="num">%d/%d</span>' % (logo_tema(tema), i, total), corpo)
 
 
@@ -438,15 +437,15 @@ def feed_ilustrado(tema, arquivo, titulo, apoio):
 
 
 # post de feed com foto reduzida: {dia: (arquivo, titulo, largura, topo)}
-FEED_FOTO = {6: ('dia006-feed.jpg', 'Qual é a sua maior dúvida<br>sobre saúde intestinal?', 860, 110),
-             13: ('dia013-feed.jpg', 'Observar vem antes<br>de concluir', 780, 120)}
+FEED_FOTO = {6: ('dia006-feed.jpg', 'Qual é a sua maior dúvida<br>sobre saúde intestinal?', 0, 60),
+             13: ('dia013-feed.jpg', 'Observar vem antes<br>de concluir', 0, 100),
+             20: ('dia020-feed.jpg', 'Saiu da rotina?<br>Volte com calma', 0, 130),
+             27: ('dia027-feed.jpg', 'Um hábito pequeno<br>de cada vez', 0, 60)}
 
 
 def feed_foto(tema, arquivo, titulo, apoio, w, topo):
     uri = pathlib.Path(ROOT, 'imgs', 'ilustracoes', arquivo).as_uri()
-    bordas = 'linear-gradient(90deg,transparent 0,#000 17%,#000 83%,transparent),linear-gradient(180deg,transparent 0,#000 9%)'
-    img = ('<img src="%s" style="position:absolute;left:%dpx;top:%dpx;width:%dpx;height:%dpx;'
-           '-webkit-mask-image:%s;-webkit-mask-composite:source-in">' % (uri, (1080 - w) // 2, topo, w, round(w * 1920 / 1447), bordas))
+    img = ('<img src="%s" style="position:absolute;left:0;top:%dpx;width:1080px;height:1433px;object-fit:cover;object-position:50%% 0">' % (uri, topo))
     corpo = '<div class="t" style="font-size:68px">%s</div><div class="sub" style="font-size:36px">%s</div>' % (titulo, html.escape(apoio, quote=False))
     return com_imagem(tema, img, MASCARA_FOTO, logo_tema(tema), corpo)
 
