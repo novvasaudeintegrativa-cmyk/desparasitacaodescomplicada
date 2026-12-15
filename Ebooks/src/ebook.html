@@ -138,6 +138,36 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .bl li:last-child{border:none}
 .bl li::before{content:"";width:16px;height:16px;border:2px solid var(--brand);border-radius:5px;flex:none;margin-top:3px}
 .mini{font-size:15px!important;padding:8px 14px!important}
+.stp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.stp .rd{text-align:left;padding:18px 18px 20px}
+.stp .rd .nn{margin:0 0 10px;width:46px;height:46px;font-size:20px}
+.stp .rd b{font-size:19px}
+.stp .rd p{font-size:15px;margin-top:6px}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.four .rd{text-align:left;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.four .rd .nn{margin:0;flex:none;width:48px;height:48px}
+.four .rd b{font-size:19px}
+.four .rd p{font-size:15.5px;margin-top:4px}
+.four .rd.z{background:linear-gradient(135deg,#f08a62,#e0603a 60%,#d9532c);color:#fff;border:none}
+.four .rd.z p{color:#fff}
+.four .rd.z .nn{background:#fff;color:var(--or2);box-shadow:none}
+.grp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.grp .card{padding:10px 16px;border-radius:16px}
+.col.no ul{gap:8px}
+.col.no li{font-size:14.5px}
+.grp .card b{display:flex;align-items:center;gap:8px;font-size:17px;color:var(--brand)}
+.grp .card p{margin:4px 0 0;font-size:14.5px;line-height:1.35}
+.tea{border-radius:24px;padding:22px 24px}
+.tea h3{margin:6px 0 2px;font-size:25px;line-height:1.1}
+.tea h4{margin:0 0 10px;font-size:18px;color:var(--brand)}
+.tea p{margin:0 0 8px;font-size:15.5px;line-height:1.4}
+.buy4{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.buy4 .bl{padding:14px 16px}
+.buy4 .bl h3{font-size:17px;gap:8px}
+.buy4 .bl.tall{grid-row:span 2}
+.buy4 .bl li{padding:3px 0;font-size:13.5px;break-inside:avoid}
+.buy4 .bl li::before{width:14px;height:14px}
+.buy4 .bl p{margin:0 0 8px;font-size:13px;color:var(--muted);line-height:1.3}
 </style>
 </head>
 <body>
@@ -163,7 +193,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 <section class="page cover" id="capa">
   <div class="big3">3</div>
   <span class="lg logo" style="--ih:58px;--th:50px"><img src="img/icone-branco.svg" alt=""><img src="img/texto-branco.svg" alt="Desparasitação Descomplicada"></span>
-  <div class="tag"><span>E-book</span><em>Opcional · Antes da desparasitação</em></div>
+  <div class="tag"><span>E-book</span><em>Passo zero · Antes da Fase 1</em></div>
   <div class="tt">
     <div class="kicker">Limpeza Intestinal em</div>
     <h1>3<small>dias</small></h1>
@@ -187,7 +217,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
     <span class="eyebrow">Comece por aqui</span>
     <h2>Um preparo de <b>3 dias</b> para deixar o intestino mais leve</h2>
     <p class="lead">Um preparo de 3 dias para deixar o intestino mais leve antes da desparasitação.</p>
-    <span class="eyebrow">Costuma ser indicada para quem sente</span>
+    <span class="eyebrow">Para quem tem</span>
     <div class="chips">
       <div class="chip"><svg class="i"><use href="#gut"/></svg>Inchaço abdominal</div>
       <div class="chip"><svg class="i"><use href="#cloud"/></svg>Gases e estufamento constante</div>
@@ -195,17 +225,37 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
       <div class="chip"><svg class="i"><use href="#pulse"/></svg>Sensação de barriga inchada</div>
     </div>
     <div class="note" style="margin-bottom:26px">Os sinais acima são considerados <b>sem doença diagnosticada</b>.</div>
-    <div class="banner"><div class="big">?</div><p><b>É opcional.</b> Sem esses sinais e sintomas, você pode seguir direto para o protocolo.</p></div>
+    <div class="banner"><div class="big">0</div><p><b>É o passo zero do método,</b> recomendado para todos antes da Fase 1.</p></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px;align-items:stretch">
       <div class="card" style="display:flex;flex-direction:column;justify-content:center">
         <span class="eyebrow">O objetivo</span>
-        <p style="font-size:22px;line-height:1.25;margin:8px 0 0;font-weight:500">Esvaziar e aliviar o intestino <b style="color:var(--brand)">antes</b> da fase de eliminação.</p>
+        <p style="font-size:22px;line-height:1.25;margin:8px 0 0;font-weight:500">Esvaziar e aliviar o intestino <b style="color:var(--brand)">antes</b> de começar o método.</p>
       </div>
       <div class="photo" style="height:260px"><img src="img/equilibrio.jpg" alt=""></div>
     </div>
   </div>
   <div class="foot"><span>Conteúdo educativo. Não substitui avaliação profissional.</span><b>2</b></div>
 </section>
+<!-- 2b. ONDE ENTRA -->
+<section class="page grid">
+  <div class="top"><span class="lg" style="--ih:34px;--th:29px"><img src="img/icone-laranja.svg" alt=""><img src="img/texto-laranja.svg" alt="Desparasitação Descomplicada"></span><span>Limpeza Intestinal em 3 dias</span></div>
+  <div class="pad">
+    <span class="eyebrow">O método</span>
+    <h2>Onde a limpeza entra no <b>método</b></h2>
+    <p class="lead">O método tem 3 fases, organizadas pelo calendário da lua. A limpeza é o passo zero, que prepara o intestino antes de tudo.</p>
+    <div class="four">
+      <div class="rd z"><div class="nn">0</div><div><b>Passo zero · Limpeza intestinal</b><p>3 dias antes da lua nova (este e-book).</p></div></div>
+      <div class="rd"><div class="nn">1</div><div><b>Fase 1 · Preparar o terreno</b><p>Começa no dia da lua nova.</p></div></div>
+      <div class="rd"><div class="nn">2</div><div><b>Fase 2 · Eliminar</b><p>Começa 3 dias antes da lua cheia.</p></div></div>
+      <div class="rd"><div class="nn">3</div><div><b>Fase 3 · Reconstruir</b><p>Logo depois da Fase 2.</p></div></div>
+    </div>
+    <p style="font-size:16px">Nas próximas aulas, você vê cada fase em detalhe.</p>
+    <div class="alert" style="margin-top:18px"><svg class="i"><use href="#alert"/></svg><div>Assista às próximas aulas antes de começar a limpeza. A Fase 1 começa no dia da lua nova, logo depois da limpeza, e você precisa estar com os chás, as fórmulas ou o kit da Fase 1 em mãos.</div></div>
+    <div class="photo" style="height:300px;margin-top:24px"><img src="img/equilibrio.jpg" alt=""></div>
+  </div>
+  <div class="foot"><span>Conteúdo educativo. Não substitui avaliação profissional.</span><b>3</b></div>
+</section>
+
 
 <!-- 3. CONTRAINDICACOES -->
 <section class="page grid">
@@ -221,14 +271,15 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
       <div class="citem"><svg class="i"><use href="#x"/></svg>Está com dor abdominal forte sem diagnóstico</div>
       <div class="citem"><svg class="i"><use href="#x"/></svg>Está com diarreia ou sangue nas fezes</div>
       <div class="citem"><svg class="i"><use href="#x"/></svg>Tem mais de 65 anos</div>
-      <div class="citem"><svg class="i"><use href="#x"/></svg>Tem diabetes com uso de medicação: meça a glicemia antes de fazer a limpeza</div>
+      <div class="citem"><svg class="i"><use href="#x"/></svg>Tem diabetes e usa medicação sem acompanhamento</div>
       <div class="citem"><svg class="i"><use href="#x"/></svg>Usa diurético ou remédio contínuo sem orientação</div>
       <div class="citem"><svg class="i"><use href="#x"/></svg>Tem pressão baixa com frequência</div>
       <div class="citem"><svg class="i"><use href="#x"/></svg>Está debilitado ou desnutrido</div>
     </div>
-    <div class="alert"><svg class="i"><use href="#alert"/></svg><div>Na dúvida, converse com um profissional de saúde antes de começar.</div></div>
+    <div class="alert"><svg class="i"><use href="#alert"/></svg><div>Na dúvida, converse com um profissional de saúde antes.</div></div>
+    <div class="note" style="margin-top:16px;font-size:16px"><b>Se você tem diabetes,</b> meça a glicemia antes da limpeza e durante ela.</div>
   </div>
-  <div class="foot"><span>Conteúdo educativo. Não substitui avaliação profissional.</span><b>3</b></div>
+  <div class="foot"><span>Conteúdo educativo. Não substitui avaliação profissional.</span><b>4</b></div>
 </section>
 
 <!-- 4. QUANDO COMECAR -->
@@ -238,17 +289,42 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
     <span class="eyebrow">Calendário</span>
     <h2>Quando <b>começar</b></h2>
     <p class="lead">Usamos o ciclo da lua como guia do calendário. Assim fica fácil saber quando começar cada fase.</p>
-    <div class="card" style="margin-bottom:22px"><b style="color:var(--brand)">Fase 1 · Preparar o terreno (lua nova).</b> É importante a limpeza do intestino. Siga o calendário abaixo.</div>
-    <div class="moons"><div class="moon"><span class="ph">Lua minguante</span><div class="m"><svg viewBox="-32 -32 64 64"><circle r="30" fill="#fff"/><circle r="26" fill="#e0603a"/><path d="M0 -26A26 26 0 0 0 0 26A17 26 0 0 1 0 -26Z" fill="#ffe9a8"/><circle r="26" fill="none" stroke="#e0603a" stroke-width="1.6"/></svg></div><span class="n">1</span><b>Fase 1</b><p>Começar a limpeza 3 dias antes da lua nova.</p></div><div class="moon"><span class="ph">Lua nova</span><div class="m"><svg viewBox="-32 -32 64 64"><circle r="30" fill="#fff"/><circle r="26" fill="#d9532c"/><circle cx="-9" cy="-8" r="5" fill="#c4441b" opacity=".7"/><circle cx="8" cy="7" r="7" fill="#c4441b" opacity=".6"/><circle cx="-6" cy="12" r="3.5" fill="#c4441b" opacity=".6"/><circle r="26" fill="none" stroke="#e0603a" stroke-width="1.6"/></svg></div><span class="n">2</span><b>Limpeza</b><p>Só pode comer os alimentos permitidos.</p></div><div class="moon"><span class="ph">Lua crescente</span><div class="m"><svg viewBox="-32 -32 64 64"><circle r="30" fill="#fff"/><circle r="26" fill="#e0603a"/><path d="M0 -26A26 26 0 0 1 0 26A17 26 0 0 0 0 -26Z" fill="#ffe9a8"/><circle r="26" fill="none" stroke="#e0603a" stroke-width="1.6"/></svg></div><span class="n">3</span><b>Pós 3 dias</b><p>Começar a usar as indicações terapêuticas do método.</p></div><div class="moon"><span class="ph">Lua cheia</span><div class="m"><svg viewBox="-32 -32 64 64"><circle r="30" fill="#fff"/><circle r="26" fill="#ffe9a8"/><circle cx="-8" cy="-8" r="5" fill="#f6d57a" opacity=".8"/><circle cx="9" cy="6" r="7" fill="#f6d57a" opacity=".7"/><circle cx="-5" cy="13" r="3.5" fill="#f6d57a" opacity=".7"/><circle r="26" fill="none" stroke="#e0603a" stroke-width="1.6"/></svg></div><span class="n">4</span><b>Fase 2</b><p>Explicada nas próximas aulas.</p></div></div>
+    <div class="card" style="margin-bottom:10px"><b style="color:var(--brand)">Passo zero antes da Fase 1.</b> A limpeza do intestino vem antes da Fase 1. Siga o calendário abaixo.</div>
+    <div class="stp">
+      <div class="rd"><div class="nn">1</div><b>Limpeza</b><p>Começa 3 dias antes da lua nova.</p></div>
+      <div class="rd"><div class="nn">2</div><b>Durante os 3 dias</b><p>Coma apenas os alimentos permitidos.</p></div>
+      <div class="rd"><div class="nn">3</div><b>Lua nova</b><p>Começa a Fase 1 do método.</p></div>
+    </div>
     <div class="daystrip">
       <div class="dsl">Limpeza nos 3 dias que antecedem a lua nova</div>
       <div class="dsr"><div class="dsd">Dia 1</div><i></i><div class="dsd">Dia 2</div><i></i><div class="dsd">Dia 3</div><i></i><div class="dsm"><svg viewBox="-32 -32 64 64"><circle r="30" fill="#fff"/><circle r="26" fill="#d9532c"/><circle r="26" fill="none" stroke="#e0603a" stroke-width="1.6"/></svg><span>Lua nova</span></div></div>
     </div>
-    <div class="photo" style="height:150px;margin-top:20px"><img src="img/limao.jpg" alt="" style="object-position:center 40%"></div>
-    <div class="note" style="margin-top:16px"><b>Dica:</b> a lista de alimentos permitidos do protocolo de limpeza intestinal está resumida na próxima página.</div>
+    <div class="photo" style="height:260px;margin-top:22px"><img src="img/limao.jpg" alt="" style="object-position:center 40%"></div>
+    <div class="note" style="margin-top:16px"><b>Trabalha durante a semana?</b> Veja a estratégia na próxima página.</div>
   </div>
-  <div class="foot"><span>Conteúdo educativo. Não substitui avaliação profissional.</span><b>4</b></div>
+  <div class="foot"><span>Conteúdo educativo. Não substitui avaliação profissional.</span><b>5</b></div>
 </section>
+<!-- 4b. DIA DE TRABALHO -->
+<section class="page grid">
+  <div class="top"><span class="lg" style="--ih:34px;--th:29px"><img src="img/icone-laranja.svg" alt=""><img src="img/texto-laranja.svg" alt="Desparasitação Descomplicada"></span><span>Limpeza Intestinal em 3 dias</span></div>
+  <div class="pad">
+    <span class="eyebrow">Calendário</span>
+    <h2>E se o Dia 3 cair em <b>dia de trabalho?</b></h2>
+    <p class="lead">O Dia 3 precisa ser em um dia livre, em casa, por causa do sal amargo às 14h.</p>
+    <div class="stp">
+      <div class="rd"><div class="nn">1</div><b>Encontre a lua nova</b><p>Veja em que dia da semana ela cai.</p></div>
+      <div class="rd"><div class="nn">2</div><b>Conte de trás para frente</b><p>Escolha o sábado ou domingo mais próximo <strong>antes</strong> da lua nova. Esse dia vira o seu Dia 3. Os dois dias anteriores são o Dia 1 e o Dia 2.</p></div>
+      <div class="rd"><div class="nn">3</div><b>Até a lua nova</b><p>Siga a alimentação leve do pós-limpeza e comece a Fase 1 normalmente no dia da lua nova.</p></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px;align-items:stretch">
+      <div class="card" style="background:#fff3cf;border-color:#f0c24a"><span class="eyebrow" style="color:#9a6a00">Exemplo</span><p style="margin:8px 0 0;font-size:16.5px">Lua nova na quarta-feira? Faça a limpeza na quinta, sexta e sábado da semana anterior.</p></div>
+      <div class="card" style="background:var(--red);border-color:var(--red);color:#fff"><span class="eyebrow" style="color:#fff">Aviso</span><p style="margin:8px 0 0;font-size:16.5px">O Dia 3 pode ficar, no máximo, 5 dias antes da lua nova. Se o fim de semana ficar mais longe que isso, use um dia de folga ou feriado para o Dia 3.</p></div>
+    </div>
+    <div class="photo" style="height:215px;margin-top:22px"><img src="img/limao.jpg" alt="" style="object-position:center 40%"></div>
+  </div>
+  <div class="foot"><span>Conteúdo educativo. Não substitui avaliação profissional.</span><b>6</b></div>
+</section>
+
 
 <!-- 5. REGRAS -->
 <section class="page grid">
@@ -256,37 +332,79 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
   <div class="pad">
     <span class="eyebrow">Os 3 dias</span>
     <h2>As <b>regras</b> dos 3 dias</h2>
-    <p class="lead">A ideia é dar uma pausa para o estômago e o intestino, com comida simples, leve e natural. Coma só os alimentos permitidos do protocolo.</p>
+    <p class="lead" style="margin-bottom:12px">A ideia é dar uma pausa para o estômago e o intestino, com comida simples, leve e natural. Coma apenas os alimentos permitidos do protocolo.</p>
+    <div class="alert" style="margin:0;padding:14px 20px;font-size:17px;background:#eef8f0;border-color:#9ccfa9"><svg class="i" style="color:var(--green)"><use href="#fork"/></svg><div><b>Monte o seu prato:</b> no almoço e no jantar, escolha de 3 a 4 legumes, no vapor ou refogados.</div></div>
+    <div class="grp">
+      <div class="card"><b><svg class="i"><use href="#drop"/></svg>Leves e hidratantes</b><p>Abobrinha, chuchu, maxixe, pepino.</p></div>
+      <div class="card"><b><svg class="i"><use href="#leaf"/></svg>Amargos</b><p>Alcachofra (se encontrar; se não, troque por jiló ou berinjela), berinjela, jiló, nabo, rabanete.</p></div>
+      <div class="card"><b><svg class="i"><use href="#apple"/></svg>Fibra suave</b><p>Abóbora cabotiá ou moranga, beterraba, cenoura, quiabo.</p></div>
+      <div class="card"><b><svg class="i"><use href="#cloud"/></svg>Contra gases</b><p>Alho-poró, erva-doce em bulbo, talo de salsão (só o talo).</p></div>
+    </div>
+    <div class="note" style="margin-bottom:14px;font-size:14.5px">As verduras de folha (agrião, alface, almeirão, couve e rúcula) ficam fora do prato. A couve entra só no suco natural. Brócolis e couve-flor também ficam de fora, porque costumam aumentar os gases.</div>
     <div class="two">
-      <div class="col ok">
-        <h3><svg class="i"><use href="#check"/></svg>Pode</h3>
-        <ul>
-          <li><b>Folhas verdes</b><span>à vontade.</span></li>
-          <li><b>Legumes</b><span>cozidos no vapor ou refogados: brócolis, cenoura, pepino, berinjela, tomate, couve-flor, abobrinha, vagem ou beterraba.</span></li>
-          <li><b>Frutas do lanche</b><span>abacate, coco seco, maçã, pera, kiwi. Só uma opção por lanche.</span></li>
-          <li><b>Suco natural</b><span>permitido (receita no Dia 1).</span></li>
-        </ul>
-      </div>
-      <div class="col no">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="card" style="background:#eef8f0;border-color:#cde8d3"><span class="eyebrow" style="color:var(--green)">Frutas do lanche</span><p style="margin:6px 0 0;font-size:15px">Abacate, coco seco, kiwi, maçã ou pera. Escolha uma opção por lanche. Suco natural permitido.</p></div>
+        <div class="card"><span class="eyebrow">Temperos que eu recomendo</span><p style="margin:6px 0 0;font-size:15px">Açafrão, alho fatiado, azeite de oliva extravirgem, cebolinha, coentro, colorau (urucum), manjericão, orégano, sal integral a gosto, salsinha e tomate.</p></div>
+        </div>
+      <div class="col no" style="padding:18px 20px">
         <h3><svg class="i"><use href="#x"/></svg>Fica de fora</h3>
         <ul>
-          <li><b>Proteína de origem animal</b><span>carne vermelha, carne de porco, carneiro, frango, peixe, ovos, leite e derivados.</span></li>
-          <li><b>Bebidas com cafeína</b><span>café com ou sem adoçante, chá verde, chá-mate, refrigerantes e bebidas alcoólicas.</span></li>
-          <li><b>Açúcar e refinados</b><span>doces, adoçante, pães, massas, bolos e biscoitos.</span></li>
-          <li><b>Industrializados</b><span>embutidos, enlatados, temperos prontos e molhos prontos.</span></li>
+          <li><b>Açúcar e refinados</b><span>adoçante, biscoitos, bolos, doces, massas e pães.</span></li>
+          <li><b>Bebidas com cafeína e álcool</b><span>bebidas alcoólicas, café (com ou sem adoçante), chá-mate, chá verde e refrigerantes.</span></li>
+          <li><b>Industrializados</b><span>embutidos, enlatados, molhos prontos e temperos prontos.</span></li>
+          <li><b>Proteína de origem animal</b><span>carne de porco, carne vermelha, carneiro, frango, leite e derivados, ovos e peixe.</span></li>
         </ul>
-      </div>
-    </div>
-    <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:22px;margin-top:22px;align-items:stretch">
-      <div class="photo" style="height:230px"><img src="img/temperos.jpg" alt=""></div>
-      <div class="card" style="display:flex;flex-direction:column;justify-content:center">
-        <span class="eyebrow">Temperos que eu recomendo</span>
-        <p style="margin:8px 0 0;font-size:15.5px">Açafrão, manjericão, orégano, salsinha, coentro, cebolinha, tomate, alho fatiado, colorau (urucum), azeite de oliva extravirgem e sal integral a gosto.</p>
       </div>
     </div>
   </div>
-  <div class="foot"><span>Conteúdo educativo. Não substitui avaliação profissional.</span><b>5</b></div>
+  <div class="foot"><span>Conteúdo educativo. Não substitui avaliação profissional.</span><b>7</b></div>
 </section>
+
+<!-- 5b. CHAS -->
+<section class="page grid">
+  <div class="top"><span class="lg" style="--ih:34px;--th:29px"><img src="img/icone-laranja.svg" alt=""><img src="img/texto-laranja.svg" alt="Desparasitação Descomplicada"></span><span>Limpeza Intestinal em 3 dias</span></div>
+  <div class="pad">
+    <span class="eyebrow">Os 3 dias</span>
+    <h2>Os <b>chás</b> da limpeza</h2>
+    <p class="lead">Dois chás que acompanham os 3 dias.</p>
+    <div class="two">
+      <div class="tea" style="background:#fbe3d8">
+        <span class="eyebrow">Ao levantar</span>
+        <h3>Cardo-mariano + dente-de-leão</h3>
+        <p style="color:var(--muted)">Começa junto com a limpeza, 3 dias antes da lua nova, e continua na Fase 1 (próxima aula).</p>
+        <p><b>Preparo:</b> aqueça 250 ml de água com 1 colher de chá rasa de raiz de dente-de-leão até ferver, desligue, acrescente 1 colher de chá rasa de cardo-mariano, tampe por 10 minutos e coe. 1 vez ao dia.</p>
+      </div>
+      <div class="tea" style="background:#f3e3cf">
+        <span class="eyebrow">Depois do almoço e do jantar</span>
+        <h3>Erva-doce + hortelã + camomila</h3>
+        <p style="color:var(--muted)">Para ajudar na digestão, nos gases e nas fermentações.</p>
+        <p><b>Preparo:</b> 1 colher de chá de sementes de erva-doce levemente amassadas, 1 colher de chá de hortelã e 1 colher de chá de camomila em 200 ml de água fervente. Tampe, deixe 10 minutos e coe. Tomar morno, sem açúcar.</p>
+      </div>
+    </div>
+    <div class="note" style="margin-top:18px;font-size:16px">Para gases e fermentações depois do almoço e do jantar, veja também as opções do e-book de chás.</div>
+    <div class="alert" style="margin-top:14px;padding:14px 20px;font-size:16px"><svg class="i"><use href="#alert"/></svg><div>Quem tem alergia a camomila não deve usar. Quem tem refluxo pode tirar a hortelã.</div></div>
+    <div class="photo" style="height:235px;margin-top:22px"><img src="img/temperos.jpg" alt="" style="object-position:center 60%"></div>
+  </div>
+  <div class="foot"><span>Conteúdo educativo. Não substitui avaliação profissional.</span><b>8</b></div>
+</section>
+
+<!-- 10. COMPRAS -->
+<section class="page grid">
+  <div class="top"><span class="lg" style="--ih:34px;--th:29px"><img src="img/icone-laranja.svg" alt=""><img src="img/texto-laranja.svg" alt="Desparasitação Descomplicada"></span><span>Limpeza Intestinal em 3 dias</span></div>
+  <div class="pad">
+    <span class="eyebrow">Antes de começar</span>
+    <h2>Lista de <b>compras</b> para os 3 dias</h2>
+    <p class="lead" style="margin-bottom:14px">Quantidades para 1 pessoa. Marque o que já tem em casa.</p>
+    <div class="buy4">
+      <div class="bl" style="grid-column:span 3"><h3><svg class="i"><use href="#leaf"/></svg>Legumes</h3><p>Compre só os legumes do quadro "Monte o seu prato" que você vai usar (3 a 4 por refeição).</p><ul style="columns:3;column-gap:22px"><li>Abóbora cabotiá</li><li>Abóbora moranga</li><li>Abobrinha</li><li>Alcachofra (se encontrar)</li><li>Alho-poró</li><li>Berinjela</li><li>Beterraba</li><li>Cenoura</li><li>Chuchu</li><li>Erva-doce em bulbo</li><li>Jiló</li><li>Maxixe</li><li>Nabo</li><li>Pepino</li><li>Quiabo</li><li>Rabanete</li><li>Talo de salsão</li></ul></div>
+      <div class="bl"><h3><svg class="i"><use href="#drop"/></svg>Para o suco e a água com limão</h3><ul><li>1 abacaxi grande</li><li>1 pacote de chia (150 g)</li><li>1 maço de couve (só para o suco)</li><li>1 pedaço de gengibre</li><li>1 maço de hortelã</li><li>14 limões</li><li>1 mamão formosa</li></ul></div>
+      <div class="bl"><h3><svg class="i"><use href="#apple"/></svg>Lanches</h3><p>Escolha os seus.</p><ul><li>Abacate</li><li>Cenoura baby</li><li>Coco seco</li><li>Kiwi</li><li>Maçã</li><li>Pera</li></ul></div>
+      <div class="bl"><h3><svg class="i"><use href="#fork"/></svg>Temperos, chás e outros</h3><ul><li>Açafrão</li><li>Água de coco natural</li><li>Alho</li><li>Azeite de oliva extravirgem</li><li>Camomila</li><li>Cardo-mariano</li><li>Colorau</li><li>Ervas frescas (cebolinha, coentro, manjericão, salsinha)</li><li>Raiz de dente-de-leão</li><li>Sal amargo (60 g, para 2 doses)</li><li>Sal integral</li><li>Sementes de erva-doce</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>Conteúdo educativo. Não substitui avaliação profissional.</span><b>9</b></div>
+</section>
+
 
 <!-- 6. DIA 1 -->
 <section class="page grid">
@@ -296,13 +414,14 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
     <h2>A rotina <b>completa</b></h2>
     <div class="split">
       <div class="tl">
-        <div class="row"><div class="ic"><svg class="i"><use href="#sun"/></svg></div><div class="tx"><b>Ao acordar</b><span>1 limão espremido em 200 ml de água.</span></div></div>
+        <div class="row"><div class="ic"><svg class="i"><use href="#sun"/></svg></div><div class="tx"><b>Ao acordar</b><span>1 limão espremido em 200 ml de água. Depois, o chá de cardo-mariano + dente-de-leão.</span></div></div>
         <div class="row"><div class="ic"><svg class="i"><use href="#cup"/></svg></div><div class="tx"><b>Café da manhã</b><span><strong>SUCO NATURAL</strong>, receita ao lado.</span></div></div>
-        <div class="row"><div class="ic"><svg class="i"><use href="#apple"/></svg></div><div class="tx"><b>Lanche da manhã <em>(opcional)</em></b><span>Escolha um: 50 g de abacate, 50 g de coco seco, 5 cenouras baby ou 1 fruta (maçã, kiwi ou pera).</span></div></div>
+        <div class="row"><div class="ic"><svg class="i"><use href="#apple"/></svg></div><div class="tx"><b>Lanche da manhã <em>(opcional)</em></b><span>Escolha um: 50 g de abacate, 5 cenouras baby, 50 g de coco seco ou 1 fruta (kiwi, maçã ou pera).</span></div></div>
         <div class="row"><div class="ic"><svg class="i"><use href="#drop"/></svg></div><div class="tx"><b>Antes do almoço</b><span>1 limão espremido em 200 ml de água.</span></div></div>
-        <div class="row"><div class="ic"><svg class="i"><use href="#leaf"/></svg></div><div class="tx"><b>Almoço</b><span>Folhas verdes à vontade e legumes cozidos (escolha no máximo 3 a 4), no vapor ou refogados.</span></div></div>
+        <div class="row"><div class="ic"><svg class="i"><use href="#leaf"/></svg></div><div class="tx"><b>Almoço</b><span>3 a 4 legumes do quadro "Monte o seu prato", no vapor ou refogados.</span></div></div>
+        <div class="row"><div class="ic"><svg class="i"><use href="#cup"/></svg></div><div class="tx"><b>Depois do almoço</b><span>Chá de erva-doce + hortelã + camomila.</span></div></div>
         <div class="row"><div class="ic"><svg class="i"><use href="#cup"/></svg></div><div class="tx"><b>Lanche da tarde <em>(opcional)</em></b><span>Repita o SUCO NATURAL, mesma receita do café da manhã, ou uma opção do lanche da manhã.</span></div></div>
-        <div class="row"><div class="ic"><svg class="i"><use href="#fork"/></svg></div><div class="tx"><b>Jantar</b><span>Igual ao almoço.</span></div></div>
+        <div class="row"><div class="ic"><svg class="i"><use href="#fork"/></svg></div><div class="tx"><b>Jantar</b><span>Igual ao almoço, com o chá depois.</span></div></div>
       </div>
       <div>
         <div class="recipe">
@@ -317,7 +436,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
       </div>
     </div>
   </div>
-  <div class="foot"><span>Conteúdo educativo. Não substitui avaliação profissional.</span><b>6</b></div>
+  <div class="foot"><span>Conteúdo educativo. Não substitui avaliação profissional.</span><b>10</b></div>
 </section>
 
 <!-- 7. DIA 2 -->
@@ -329,13 +448,14 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
     <p class="lead">O Dia 2 é igual ao Dia 1. Repita tudo, inclusive o SUCO NATURAL.</p>
     <div class="split">
       <div class="tl">
-        <div class="row"><div class="ic"><svg class="i"><use href="#sun"/></svg></div><div class="tx"><b>Ao acordar</b><span>1 limão espremido em 200 ml de água.</span></div></div>
+        <div class="row"><div class="ic"><svg class="i"><use href="#sun"/></svg></div><div class="tx"><b>Ao acordar</b><span>1 limão espremido em 200 ml de água. Depois, o chá de cardo-mariano + dente-de-leão.</span></div></div>
         <div class="row"><div class="ic"><svg class="i"><use href="#cup"/></svg></div><div class="tx"><b>Café da manhã</b><span>SUCO NATURAL, mesma receita do Dia 1.</span></div></div>
-        <div class="row"><div class="ic"><svg class="i"><use href="#apple"/></svg></div><div class="tx"><b>Lanche da manhã <em>(opcional)</em></b><span>Escolha um: 50 g de abacate, 50 g de coco seco, 5 cenouras baby ou 1 fruta: maçã, kiwi ou pera.</span></div></div>
+        <div class="row"><div class="ic"><svg class="i"><use href="#apple"/></svg></div><div class="tx"><b>Lanche da manhã <em>(opcional)</em></b><span>Escolha um: 50 g de abacate, 5 cenouras baby, 50 g de coco seco ou 1 fruta (kiwi, maçã ou pera).</span></div></div>
         <div class="row"><div class="ic"><svg class="i"><use href="#drop"/></svg></div><div class="tx"><b>Antes do almoço</b><span>1 limão espremido em 200 ml de água.</span></div></div>
-        <div class="row"><div class="ic"><svg class="i"><use href="#leaf"/></svg></div><div class="tx"><b>Almoço</b><span>Folhas verdes à vontade e legumes cozidos no vapor ou refogados.</span></div></div>
+        <div class="row"><div class="ic"><svg class="i"><use href="#leaf"/></svg></div><div class="tx"><b>Almoço</b><span>3 a 4 legumes do quadro "Monte o seu prato", no vapor ou refogados.</span></div></div>
+        <div class="row"><div class="ic"><svg class="i"><use href="#cup"/></svg></div><div class="tx"><b>Depois do almoço</b><span>Chá de erva-doce + hortelã + camomila.</span></div></div>
         <div class="row"><div class="ic"><svg class="i"><use href="#cup"/></svg></div><div class="tx"><b>Lanche da tarde <em>(opcional)</em></b><span>Repita o SUCO NATURAL ou uma opção do lanche da manhã.</span></div></div>
-        <div class="row"><div class="ic"><svg class="i"><use href="#fork"/></svg></div><div class="tx"><b>Jantar</b><span>Igual ao almoço.</span></div></div>
+        <div class="row"><div class="ic"><svg class="i"><use href="#fork"/></svg></div><div class="tx"><b>Jantar</b><span>Igual ao almoço, com o chá depois.</span></div></div>
       </div>
       <div>
         <div class="recipe">
@@ -350,7 +470,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
       </div>
     </div>
   </div>
-  <div class="foot"><span>Conteúdo educativo. Não substitui avaliação profissional.</span><b>7</b></div>
+  <div class="foot"><span>Conteúdo educativo. Não substitui avaliação profissional.</span><b>11</b></div>
 </section>
 
 <!-- 8. DIA 3 -->
@@ -361,19 +481,17 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
     <h2>O dia da <b>limpeza</b></h2>
     <div class="alert" style="margin:4px 0 14px;padding:14px 20px;font-size:17px"><svg class="i"><use href="#home"/></svg><div>Faça em um <b>dia livre</b> e fique em casa, perto do banheiro.</div></div>
     <div class="tl">
-      <div class="row"><div class="ic"><svg class="i"><use href="#sun"/></svg></div><div class="tx"><b>Ao acordar</b><span>1 limão espremido em 200 ml de água, com canudo.</span></div></div>
+      <div class="row"><div class="ic"><svg class="i"><use href="#sun"/></svg></div><div class="tx"><b>Ao acordar</b><span>1 limão espremido em 200 ml de água, com canudo. Depois, o chá de cardo-mariano + dente-de-leão.</span></div></div>
       <div class="row"><div class="ic"><svg class="i"><use href="#cup"/></svg></div><div class="tx"><b>Café da manhã</b><span>SUCO NATURAL, mesma receita do Dia 1.</span></div></div>
-      <div class="row"><div class="ic"><svg class="i"><use href="#apple"/></svg></div><div class="tx"><b>Lanche da manhã <em>(opcional)</em></b><span>Escolha um: 50 g de abacate, 50 g de coco seco, 5 cenouras baby ou 1 fruta: maçã, kiwi ou pera.</span></div></div>
+      <div class="row"><div class="ic"><svg class="i"><use href="#apple"/></svg></div><div class="tx"><b>Lanche da manhã <em>(opcional)</em></b><span>Escolha um: 50 g de abacate, 5 cenouras baby, 50 g de coco seco ou 1 fruta (kiwi, maçã ou pera).</span></div></div>
       <div class="row"><div class="ic"><svg class="i"><use href="#drop"/></svg></div><div class="tx"><b>Antes do almoço</b><span>1 limão espremido em 200 ml de água.</span></div></div>
-      <div class="row"><div class="ic"><svg class="i"><use href="#leaf"/></svg></div><div class="tx"><b>Almoço · até as 12h</b><span>Folhas verdes à vontade e legumes cozidos no vapor ou refogados. O almoço do Dia 3 é, no máximo, até as 12 horas.</span></div></div>
-      <div class="row hl"><div class="ic"><svg class="i"><use href="#flask"/></svg></div><div class="tx"><b>Tarde · limpeza do intestino · 14h</b><span>Às 14h, tome <strong>30 g de sal amargo</strong> com 1 limão espremido em 150 ml de água. Se após 2 horas não tiver evacuado, tome a <strong>segunda dose</strong> de sal amargo.</span></div></div>
+      <div class="row"><div class="ic"><svg class="i"><use href="#leaf"/></svg></div><div class="tx"><b>Almoço · até as 12h</b><span>3 a 4 legumes do quadro "Monte o seu prato", no vapor ou refogados. O almoço do Dia 3 é, no máximo, até as 12 horas.</span></div></div>
+      <div class="row"><div class="ic"><svg class="i"><use href="#cup"/></svg></div><div class="tx"><b>Depois do almoço</b><span>Chá de erva-doce + hortelã + camomila.</span></div></div>
+      <div class="row hl"><div class="ic"><svg class="i"><use href="#flask"/></svg></div><div class="tx"><b>Tarde · limpeza do intestino · 14h</b><span><strong>Às 14h:</strong> tome <strong>30 g de sal amargo</strong> com 1 limão espremido em 150 ml de água.<br><strong>Às 16h:</strong> se ainda não evacuou, tome a <strong>segunda dose</strong>, do mesmo jeito (30 g de sal amargo com 1 limão espremido em 150 ml de água).</span></div></div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:6px;align-items:stretch">
-      <div class="card" style="background:#eef8f0;border-color:#cde8d3"><span class="eyebrow" style="color:var(--green)">Hidratação</span><p style="margin:8px 0 0;font-size:15.5px">O procedimento servirá para limpar o intestino e poderá causar diarreia. Neste caso, mantenha a hidratação com água e/ou água de coco natural.</p></div>
-      <div class="photo" style="height:170px"><img src="img/descanso.jpg" alt=""></div>
-    </div>
+    <div class="card" style="background:#eef8f0;border-color:#cde8d3;margin-top:6px;padding:16px 22px"><span class="eyebrow" style="color:var(--green)">Hidratação</span><p style="margin:6px 0 0;font-size:15.5px">O procedimento servirá para limpar o intestino e poderá causar diarreia. Neste caso, mantenha a hidratação com água e/ou água de coco natural.</p></div>
   </div>
-  <div class="foot"><span>Conteúdo educativo. Não substitui avaliação profissional.</span><b>8</b></div>
+  <div class="foot"><span>Conteúdo educativo. Não substitui avaliação profissional.</span><b>12</b></div>
 </section>
 
 <!-- 9. DEPOIS -->
@@ -387,7 +505,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
       <div class="chips" style="margin:0 0 12px;gap:8px">
         <span class="chip mini">Tonturas</span><span class="chip mini">Palpitação</span><span class="chip mini">Fraqueza</span><span class="chip mini">Vômitos</span><span class="chip mini">Dor abdominal ou diarreia</span><span class="chip mini">Indisposição</span><span class="chip mini">Sonolência</span><span class="chip mini">Dores de cabeça</span>
       </div>
-      <div class="note" style="background:#fff3cf">Se algum sintoma for intenso ou não passar, interrompa e procure um profissional de saúde.</div>
+      <div class="note" style="background:#fff3cf">Se os sintomas forem fortes ou não passarem, procure atendimento.</div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
       <div class="card"><div style="display:flex;gap:12px;align-items:center;margin-bottom:8px"><span style="width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:22px"><svg class="i"><use href="#bed"/></svg></span><b style="font-size:20px">Descanso do intestino</b></div><p style="margin:0;font-size:15.5px">O ideal é ficar até o dia seguinte sem comer, para o sistema digestivo descansar. Se não conseguir, pode comer uma sopa de legumes permitidos, com os temperos permitidos e o sal integral.</p></div>
@@ -399,26 +517,9 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
       <p style="margin:12px 0 0;font-size:15.5px">Dê preferência a alimentos naturais.</p>
     </div>
   </div>
-  <div class="foot"><span>Conteúdo educativo. Não substitui avaliação profissional.</span><b>9</b></div>
+  <div class="foot"><span>Conteúdo educativo. Não substitui avaliação profissional.</span><b>13</b></div>
 </section>
 
-<!-- 10. COMPRAS -->
-<section class="page grid">
-  <div class="top"><span class="lg" style="--ih:34px;--th:29px"><img src="img/icone-laranja.svg" alt=""><img src="img/texto-laranja.svg" alt="Desparasitação Descomplicada"></span><span>Limpeza Intestinal em 3 dias</span></div>
-  <div class="pad">
-    <span class="eyebrow">Antes de começar</span>
-    <h2>Lista de <b>compras</b></h2>
-    <p class="lead">Tudo o que aparece no roteiro, reunido em um só lugar. Marque o que já tem em casa.</p>
-    <div class="buy">
-      <div class="bl"><h3><svg class="i"><use href="#leaf"/></svg>Folhas e legumes</h3><ul><li>Folhas verdes</li><li>Brócolis, cenoura, pepino</li><li>Berinjela, tomate, couve-flor</li><li>Abobrinha, vagem, beterraba</li><li>Couve (para o suco)</li></ul></div>
-      <div class="bl"><h3><svg class="i"><use href="#apple"/></svg>Frutas e lanches</h3><ul><li>Limão (água e suco)</li><li>Abacaxi e mamão (suco)</li><li>Abacate, maçã, pera ou kiwi</li><li>Coco seco</li><li>Cenouras baby</li></ul></div>
-      <div class="bl"><h3><svg class="i"><use href="#drop"/></svg>Suco e hidratação</h3><ul><li>Gengibre e hortelã</li><li>Chia</li><li>Água de coco natural</li><li>Sal amargo (Dia 3)</li></ul></div>
-      <div class="bl"><h3><svg class="i"><use href="#fork"/></svg>Temperos</h3><ul><li>Açafrão, manjericão, orégano</li><li>Salsinha, coentro, cebolinha</li><li>Alho e colorau (urucum)</li><li>Azeite de oliva extravirgem</li><li>Sal integral</li></ul></div>
-    </div>
-    <div class="photo" style="height:250px;margin-top:22px"><img src="img/vegetais.jpg" alt="" style="object-position:center 55%"></div>
-  </div>
-  <div class="foot"><span>Conteúdo educativo. Não substitui avaliação profissional.</span><b>10</b></div>
-</section>
 
 <!-- 11. RESUMO -->
 <section class="page grid">
@@ -427,21 +528,22 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
     <span class="eyebrow">Resumo</span>
     <h2>O roteiro <b>em um olhar</b></h2>
     <div class="road">
-      <div class="rd"><div class="nn">1</div><b>Dia 1</b><p>Dieta + suco natural</p></div>
+      <div class="rd"><div class="nn">1</div><b>Dia 1</b><p>Alimentação permitida + suco natural</p></div>
       <div class="rd"><div class="nn">2</div><b>Dia 2</b><p>Repetir o Dia 1</p></div>
-      <div class="rd"><div class="nn">3</div><b>Dia 3</b><p>Dieta até o almoço; sal amargo às 14h</p></div>
-      <div class="rd"><div class="nn"><svg class="i" style="font-size:26px"><use href="#bed"/></svg></div><b>Depois</b><p>Manter até o dia seguinte sem comer, para descansar o sistema digestivo</p></div>
+      <div class="rd"><div class="nn">3</div><b>Dia 3</b><p>Almoço até as 12h; sal amargo às 14h (segunda dose às 16h, se precisar)</p></div>
+      <div class="rd"><div class="nn"><svg class="i" style="font-size:26px"><use href="#bed"/></svg></div><b>Depois</b><p>Ficar sem comer até o dia seguinte ou tomar uma sopa de legumes permitidos</p></div>
     </div>
-    <div class="note" style="margin-bottom:22px">Depois: seguir uma alimentação com restrição de glúten, leite e derivados, açúcar e alimentos ultraprocessados. Prefira uma alimentação mais saudável.</div>
+    <div class="note" style="margin-bottom:12px"><b>Todos os dias:</b> chá de cardo-mariano + dente-de-leão ao levantar e chá de erva-doce + hortelã + camomila depois do almoço e do jantar.</div>
+    <div class="note" style="margin-bottom:22px"><b>Depois:</b> evite glúten, leite e derivados, açúcar e ultraprocessados, e prefira alimentos naturais.</div>
     <div class="cta">
       <img src="img/equilibrio.jpg" alt="">
-      <div><span class="eyebrow" style="color:#fff;opacity:.9">Próximo passo</span><h3>Devolva ao intestino o equilíbrio que faz o resultado durar</h3><p>Depois de eliminar, é hora de seguir o método Desparasitação Descomplicada, com o Luís Manoel.</p></div>
+      <div><span class="eyebrow" style="color:#fff;opacity:.9">Próximo passo</span><h3>Com o intestino limpo, o terreno está pronto para começar o método</h3><p>Próxima aula: O Método em 3 Fases, com o Luís Manoel.</p></div>
     </div>
     <div style="display:flex;align-items:center;gap:16px;margin-top:26px">
       <span class="lg" style="--ih:46px;--th:39px"><img src="img/icone-laranja.svg" alt=""><img src="img/texto-laranja.svg" alt="Desparasitação Descomplicada"></span><span style="color:var(--muted);font-size:14px">Luís Manoel · Terapeuta naturopata integrativo<br>Conteúdo educativo. Não faz diagnóstico nem substitui avaliação profissional.</span>
     </div>
   </div>
-  <div class="foot"><span>© 2026 Desparasitação Descomplicada. Todos os direitos reservados.</span><b>11</b></div>
+  <div class="foot"><span>© 2026 Desparasitação Descomplicada. Todos os direitos reservados.</span><b>14</b></div>
 </section>
 </body>
 </html>
