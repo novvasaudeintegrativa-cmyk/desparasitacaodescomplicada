@@ -12,6 +12,7 @@ CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
 sys.path.insert(0, AQUI)
 import conteudo_meses as M
 import tecnicas as T
+import feeds_novos as FN
 import marca as MK
 
 # reaproveita os dados do mes 1 sem rodar o outro gerador
@@ -545,10 +546,49 @@ def render(pecas):
 CANAL = {'IG Reels': 'Reels', 'IG Stories': 'Story', 'IG Feed': 'Feed', 'TikTok': 'TikTok', 'TikTok (fotos)': 'TikTok', 'YouTube Shorts': 'Shorts'}
 
 
+# Reagendado em 15/12/2026: a grade comeca na terca 05/01/2027 (antes 08/12/2026), 28 dias depois.
+# d['iso'] continua sendo a data original (chave das tabelas de conteudo); so os rotulos e a pagina usam a nova.
+DESLOC = datetime.timedelta(days=28)
+
+
+def nova_data(d):
+    return datetime.date.fromisoformat(d['iso']) + DESLOC
+
+
 def rotulo(d):
-    """'Ter 08/12': so nos materiais da equipe (os do Luis nao levam data)"""
-    x = datetime.date.fromisoformat(d['iso'])
+    """'Ter 05/01': so nos materiais da equipe (os do Luis nao levam data)"""
+    x = nova_data(d)
     return '%s %s' % (SEM[x.weekday()], x.strftime('%d/%m'))
+
+
+def feeds_novos(dias):
+    """acrescenta o feed de imagem nos dias de Reels e Story; ainda sem arte, so para revisao"""
+    falta = dict(FN.FEEDS)
+    for d in dias:
+        x = falta.pop(nova_data(d).strftime('%d/%m'), None)
+        if not x:
+            continue
+        tema, tec, titulo, apoio, legenda, ideia, frase = x
+        d['itens'].append({'tipo': 'feed', 'novo': True, 'nome': 'Feed novo', 'formato': '1080×1440', 'hora': '12:00', 'redes': ['IG Feed'],
+                           'titulo': titulo, 'apoio': apoio, 'legenda': legenda + '\n\n' + AVISO, 'ideia': ideia, 'prompt': FN.ESTILO + ' ' + ideia,
+                           'funil': T.FUNIL[d['fase']], 'tecnica': tec, 'etapas': [], 'origem': tema.split()[0], 'ref': tema, 'frase': frase, 'artes': []})
+    assert not falta, sorted(falta)
+
+
+def dados_feeds(dias):
+    """textos de todos os feeds, para abrir no calendario de videos"""
+    obj = {}
+    for d in dias:
+        data = nova_data(d).strftime('%d/%m')
+        for it in d['itens']:
+            if it['tipo'] not in ('feed', 'carrossel'):
+                continue
+            novo = bool(it.get('novo'))
+            x = {k: it[k] for k in ('titulo', 'apoio', 'laminas', 'legenda') if k in it}
+            x.update({'novo': novo, 'ideia': it['ideia'] if novo else FN.IDEIAS[data], 'artes': it['artes'], 'estilo': FN.ESTILO})
+            obj.setdefault(data, {})['novo' if novo else it['tipo']] = x
+    js = 'var FEEDS=%s;\n' % json.dumps(obj, ensure_ascii=False).replace('</', '<\\/')
+    io.open(os.path.join(ROOT, 'calendario', 'dados-feeds.js'), 'w', encoding='utf-8', newline='\n').write(js)
 
 
 def planilhas(dias):
@@ -619,7 +659,7 @@ def dados_meses(dias):
 
 def pagina(dias):
     modelo = io.open(os.path.join(AQUI, 'programacao_modelo.html'), encoding='utf-8').read()
-    publico = [dict({k: v for k, v in d.items() if k != 'iso'}, data=rotulo(d), iso=d['iso']) for d in dias]
+    publico = [dict({k: v for k, v in d.items() if k != 'iso'}, data=rotulo(d), iso=nova_data(d).isoformat()) for d in dias]
     js = json.dumps({'dias': publico, 'fases': {str(k): v for k, v in FASES.items()},
                      'funil': {str(k): [T.FUNIL[k], T.OBJETIVO[k]] for k in FASES}}, ensure_ascii=False).replace('</', '<\\/')
     io.open(os.path.join(ROOT, 'calendario', 'programacao.html'), 'w', encoding='utf-8', newline='\n').write(modelo.replace('__DATA__', js))
@@ -669,8 +709,10 @@ def main():
             render([p for p in pecas if any(x in p[0] for x in alvo)])
         else:
             render(pecas)
-    planilhas(dias)
     dados_meses(dias)
+    feeds_novos(dias)
+    planilhas(dias)
+    dados_feeds(dias)
     for fase in (2, 3):
         print('roteiros mes', fase, roteiros_luis(dias, fase), 'videos')
     pagina(dias)

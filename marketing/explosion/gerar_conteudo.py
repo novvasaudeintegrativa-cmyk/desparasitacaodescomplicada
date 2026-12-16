@@ -312,7 +312,7 @@ D.semanas.forEach(function(w,i){var box=el('div');box.style.marginTop='30px';
  box.appendChild(el('span','tag',w[0]+' · '+w[1]));var h=el('h3',null,w[2]);h.style.marginTop='8px';box.appendChild(h);box.appendChild(el('p','mu',w[3]));
  var g=el('div','grid');g.style.gridTemplateColumns='repeat(auto-fill,minmax(240px,1fr))';
  D.dias.forEach(function(x,n){if(x[2]!==i+1)return;var c=el('div','card');c.style.padding='16px';
-  c.appendChild(el('span','tag'+'',x[1]+' '+x[0]+' · Dia '+(n+1)));var f=el('h4',null,x[3]==='Carrossel'?'Feed · carrossel':x[3]==='Stories'?'Story':x[3]);c.appendChild(f);
+  c.appendChild(el('span','tag'+'',x[1]+' '+(D.dt[x[0]]||x[0])+' · Dia '+(n+1)));var f=el('h4',null,x[3]==='Carrossel'?'Feed · carrossel':x[3]==='Stories'?'Story':x[3]);c.appendChild(f);
   if(x[3]==='Reels')c.appendChild(botao(x[4]));
   else if(x[3]==='Carrossel'){var b=el('button','rbtn',D.carros[x[4]][0]);b.type='button';b.onclick=function(){abrirC(x[4])};c.appendChild(b)}
   if(D.feeds[x[0]]){if(x[3]==='Stories')f.textContent='Feed';c.appendChild(el('p',null,D.feeds[x[0]]))}
@@ -536,10 +536,23 @@ def documento_luis(por):
         print('Chrome nao encontrado: PDF nao atualizado')
 
 
+# Reagendado em 15/12/2026: a grade comeca na terca 05/01/2027 (antes 08/12/2026), 28 dias depois.
+# As datas originais continuam como chave interna; so o que aparece para a equipe e para o Luis muda.
+import datetime as _dt
+DESLOC_DIAS = 28
+
+
+def desloca(data):
+    """'08/12' -> '05/01'"""
+    d, m = data.split('/')
+    x = _dt.date(2026 if m == '12' else 2027, int(m), int(d)) + _dt.timedelta(days=DESLOC_DIAS)
+    return x.strftime('%d/%m')
+
+
 def calendario(por):
     dias, k = [], 0
     for n, (data, dia, sem, fmt, ref, obs) in enumerate(DIAS, 1):
-        d = {'n': n, 'data': dia + ' ' + data, 'carrossel': CARROS[ref][0] if fmt == C else '', 'feed': M.FEEDS1.get(data, ('',))[0]}
+        d = {'n': n, 'data': dia + ' ' + desloca(data), 'carrossel': CARROS[ref][0] if fmt == C else '', 'feed': M.FEEDS1.get(data, ('',))[0]}
         if tem_video(DIAS[n - 1]):
             k += 1
             if fmt == R:
@@ -584,7 +597,7 @@ def main():
                       'falas': [[a, b] for a, b in zip(TEMPOS, f)], 'legenda': 'Conteúdo educativo. Não substitui avaliação profissional.', 'live': False})
     documento_luis(por)
     calendario(por)
-    data = {'r': r, 'semanas': SEMANAS, 'dias': DIAS, 'carros': CARROS, 'feeds': {k: v[0] for k, v in M.FEEDS1.items()}}
+    data = {'r': r, 'semanas': SEMANAS, 'dias': DIAS, 'dt': {d[0]: desloca(d[0]) for d in DIAS}, 'carros': CARROS, 'feeds': {k: v[0] for k, v in M.FEEDS1.items()}}
     print('reels no calendario:', len(reels))
     js = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
     io.open(os.path.join(ROOT, 'calendario', 'conteudo.html'), 'w', encoding='utf-8', newline='\n').write(PAGE.replace('__MARCA__', MK.FAIXA).replace('</head>', MK.FAVICON + '</head>', 1).replace('__DATA__', js))

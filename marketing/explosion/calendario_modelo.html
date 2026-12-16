@@ -35,6 +35,8 @@ button.on,button:hover,a.b:hover{background:#c4441b;border-color:#c4441b;color:#
 .ev.r{background:linear-gradient(150deg,#ee7a4e,#c4441b)}
 .ev.s{background:linear-gradient(150deg,#8b6fd6,#5f45ad)}
 .ev.c{background:#e3f1f0;color:#14605a;border:1px dashed #57a8a0;cursor:default}
+.ev.c.abre{cursor:pointer}.ev.c.novo{background:#fdf1e9;color:#8a3310;border:2px dashed #c4441b}
+.mh.c{background:linear-gradient(150deg,#1f8a7c,#14605a)}#fd .mb h4{margin:14px 0 4px;font-size:13px;text-transform:uppercase;color:#a0877c}#fd .mb p{white-space:pre-line;font-size:16px}#fd .thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:12px}#fd .thumbs img{height:170px;border-radius:8px}
 .ev.g{background:#fff3d4;color:#7a5200;border:1px solid #e9c46a;font-weight:700;cursor:default}
 .ev b{display:block;font-size:11px;font-weight:800;opacity:.9;text-transform:uppercase;letter-spacing:.03em}
 .nets{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
@@ -79,8 +81,10 @@ dialog::backdrop{background:rgba(43,29,23,.55)}
 <div class="leg"><span><i style="background:#c4441b"></i>Reels (até 50 s)</span><span><i style="background:#5f45ad"></i>Story (até 30 s)</span><span><i style="background:#fff3d4;border:1px solid #e9c46a"></i>Início de um lote de gravação</span><span><i style="background:#e3f1f0;border:1px dashed #57a8a0"></i>Feed: carrossel ou post (a equipe faz)</span></div>
 <div class="cal" id="cal"></div>
 </main>
+<dialog id="fd" onclick="if(event.target===this)this.close()"><div class="mh c"><span id="ft"></span><h2 id="fn"></h2></div><div class="mb" id="fb"></div></dialog>
 <dialog id="dlg"><div class="mh" id="mh"><span id="mt"></span><h2 id="mn"></h2><div class="nets" id="mr"></div></div><div class="mb"><div id="mf"></div><div class="x" id="mx"></div><div class="acts"><button type="button" id="ms"></button><button type="button" id="mc">Copiar roteiro</button><span class="sep"></span><button type="button" id="mz">Fechar</button></div></div></dialog>
 <script src="dados-luis.js"></script>
+<script src="dados-feeds.js"></script>
 <script>
 var D=__DATA__;
 var M1=D.dias,mes=1;
@@ -106,13 +110,22 @@ function desenhar(){
    b.appendChild(el('b',null,'Vídeo '+v.v));b.appendChild(document.createTextNode(v.titulo));b.appendChild(redes(v));
    if(s)b.appendChild(el('span','ok',NOMES[s]));b.onclick=function(){abrir(v)};c.appendChild(b)}
   var apaga=filtro&&filtro!=='F'&&filtro!=='TT'?' dim':'';
-  if(v.carrossel)c.appendChild(chip('c'+apaga,'Feed · carrossel',v.carrossel));
-  if(v.feed)c.appendChild(chip('c'+(filtro&&filtro!=='F'?' dim':''),'Feed',v.feed));
+  var fx=(typeof FEEDS!=='undefined'&&FEEDS[v.data.slice(-5)])||{};
+  if(v.carrossel)c.appendChild(liga(chip('c'+apaga,'Feed · carrossel',v.carrossel),fx.carrossel,v.data));
+  if(v.feed)c.appendChild(liga(chip('c'+(filtro&&filtro!=='F'?' dim':''),'Feed',v.feed),fx.feed,v.data));
+  if(fx.novo)c.appendChild(liga(chip('c novo'+(filtro&&filtro!=='F'?' dim':''),'Feed novo',fx.novo.titulo),fx.novo,v.data));
   cal.appendChild(c)});
  for(var j=D.dias.length;j%7;j++)cal.appendChild(el('div','day out'));
  ['R','S','TT','YT'].forEach(function(r){$('c'+r).textContent=videos().filter(function(v){return canais(v).indexOf(r)>-1}).length});
  var t=videos().length,gr=videos().filter(function(v){return st[ch(v)]>0}).length;$('cV').textContent=t;$('cG').textContent=gr+' de '+t;$('bG').style.width=(gr/t*100)+'%';
 }
+function liga(c,x,data){if(!x)return c;c.className+=' abre';c.tabIndex=0;c.setAttribute('role','button');c.onclick=function(){verFeed(x,data)};c.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.onclick()}};return c}
+function verFeed(x,data){$('ft').textContent=(x.novo?'Feed novo · sem arte':x.laminas?'Carrossel':'Feed')+' · posta '+data;$('fn').textContent=x.titulo;
+ var b=$('fb');b.textContent='';function parte(t,v){if(!v)return;b.appendChild(el('h4',null,t));b.appendChild(el('p',null,v))}
+ if(x.artes.length){var th=el('div','thumbs');x.artes.forEach(function(a){var l=el('a');l.href='artes/'+a;l.target='_blank';var im=el('img');im.src='artes/'+a;im.alt=x.titulo;l.appendChild(im);th.appendChild(l)});b.appendChild(th)}
+ parte('Texto de apoio',x.apoio);if(x.laminas)parte('Lâminas',x.laminas.map(function(t,i){return(i+1)+'. '+t}).join('\n'));parte('Legenda',x.legenda);parte('Ideia de imagem',x.ideia);
+ var ac=el('div','acts');[['Copiar legenda',x.legenda],['Copiar pedido da imagem',x.estilo+' '+x.ideia]].forEach(function(k){var bt=el('button',null,k[0]);bt.type='button';bt.onclick=function(){navigator.clipboard.writeText(k[1]).then(function(){bt.textContent='Copiado'},function(){bt.textContent='Não foi possível copiar'})};ac.appendChild(bt)});
+ var fe=el('button',null,'Fechar');fe.type='button';fe.onclick=function(){$('fd').close()};ac.appendChild(fe);b.appendChild(ac);$('fd').showModal();$('fd').scrollTop=0}
 function bate(v){if(filtro.charAt(0)==='l')return v.quando==='Lote '+filtro.charAt(1);return canais(v).indexOf(filtro)>-1}
 [['','Tudo'],['l1','Lote 1'],['l2','Lote 2'],['R','Reels'],['S','Story'],['F','Feed'],['TT','TikTok'],['YT','Shorts']].forEach(function(x,i){var b=el('button',i?'':'on',x[1]);b.type='button';b.onclick=function(){filtro=x[0];[].forEach.call($('filtros').querySelectorAll('button[type=button]'),function(o){o.className=''});b.className='on';desenhar()};$('filtros').appendChild(b)});
 $('filtros').appendChild(el('span','sep'));
