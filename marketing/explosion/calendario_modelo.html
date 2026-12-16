@@ -120,7 +120,7 @@ function desenhar(){
  var t=videos().length,gr=videos().filter(function(v){return st[ch(v)]>0}).length;$('cV').textContent=t;$('cG').textContent=gr+' de '+t;$('bG').style.width=(gr/t*100)+'%';
 }
 function liga(c,x,data){if(!x)return c;c.className+=' abre';c.tabIndex=0;c.setAttribute('role','button');c.onclick=function(){verFeed(x,data)};c.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.onclick()}};return c}
-function verFeed(x,data){$('ft').textContent=(x.novo?'Feed novo · sem arte':x.laminas?'Carrossel':'Feed')+' · posta '+data;$('fn').textContent=x.titulo;
+function verFeed(x,data){$('ft').textContent=(x.novo?(x.artes.length?'Feed novo':'Feed novo · sem arte'):x.laminas?'Carrossel':'Feed')+' · posta '+data;$('fn').textContent=x.titulo;
  var b=$('fb');b.textContent='';function parte(t,v){if(!v)return;b.appendChild(el('h4',null,t));b.appendChild(el('p',null,v))}
  if(x.artes.length){var th=el('div','thumbs');x.artes.forEach(function(a){var l=el('a');l.href='artes/'+a;l.target='_blank';var im=el('img');im.src='artes/'+a;im.alt=x.titulo;l.appendChild(im);th.appendChild(l)});b.appendChild(th)}
  parte('Texto de apoio',x.apoio);if(x.laminas)parte('Lâminas',x.laminas.map(function(t,i){return(i+1)+'. '+t}).join('\n'));parte('Legenda',x.legenda);parte('Ideia de imagem',x.ideia);

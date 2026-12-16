@@ -569,9 +569,10 @@ def feeds_novos(dias):
         if not x:
             continue
         tema, tec, titulo, apoio, legenda, ideia, frase = x
+        arte = 'feed-novo-%s.jpg' % nova_data(d).strftime('%d-%m')
         d['itens'].append({'tipo': 'feed', 'novo': True, 'nome': 'Feed novo', 'formato': '1080×1440', 'hora': '12:00', 'redes': ['IG Feed'],
                            'titulo': titulo, 'apoio': apoio, 'legenda': legenda + '\n\n' + AVISO, 'ideia': ideia, 'prompt': FN.ESTILO + ' ' + ideia,
-                           'funil': T.FUNIL[d['fase']], 'tecnica': tec, 'etapas': [], 'origem': tema.split()[0], 'ref': tema, 'frase': frase, 'artes': []})
+                           'funil': T.FUNIL[d['fase']], 'tecnica': tec, 'etapas': [], 'origem': tema.split()[0], 'ref': tema, 'frase': frase, 'artes': [arte] if os.path.exists(os.path.join(ARTES, arte)) else []})
     assert not falta, sorted(falta)
 
 
