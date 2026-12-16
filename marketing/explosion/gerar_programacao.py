@@ -697,6 +697,12 @@ def main():
     for it in achados:
         it['foto'] = JALECO
     pecas = [p for d in dias for p in artes_do_dia(d)]
+    # capa nova no padrao dos feeds: calendario/artes/feed-novo-dd-mm.jpg substitui a lamina 1 do carrossel do dia
+    for d in dias:
+        capa_nova = 'feed-novo-%s.jpg' % nova_data(d).strftime('%d-%m')
+        for it in d['itens']:
+            if it['tipo'] == 'carrossel' and os.path.exists(os.path.join(ARTES, capa_nova)):
+                it['artes'] = [capa_nova] + it['artes'][1:]
     conta = {}
     for d in dias:
         for it in d['itens']:
