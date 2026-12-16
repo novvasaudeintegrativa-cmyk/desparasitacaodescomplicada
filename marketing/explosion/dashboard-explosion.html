@@ -128,7 +128,7 @@ td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
   <p class="lead">Uma escada de valor em cinco degraus: a <b>Imersão de R$ 47</b> abre a porta, o <b>Método Desparasitação Descomplicada</b> (curso da Kiwify) entra como order bump, o WhatsApp privado cria a conversa e a <b>mentoria Ressurgir (valor em aberto)</b> é o high ticket, vendido por aplicação e conversa, nunca no anúncio.</p>
   <div class="stairs">
     <div class="step"><div class="n">1</div><b>Conteúdo no Instagram</b><span>Pautas quentes, carrosséis e cortes. Atrai e educa.</span></div>
-    <div class="step"><div class="n">2</div><b>Entrada: Imersão · R$ 47</b><span>Ao vivo no Zoom, 10/12 às 20h. Bônus de ação imediata na hora da inscrição.</span></div>
+    <div class="step"><div class="n">2</div><b>Entrada: Imersão · R$ 47</b><span>Ao vivo no Zoom, data a confirmar. Bônus de ação imediata na hora da inscrição.</span></div>
     <div class="step"><div class="n">3</div><b>Order bump: o Método</b><span>Desparasitação Descomplicada (curso completo na Kiwify), oferecido no checkout.</span></div>
     <div class="step"><div class="n">4</div><b>WhatsApp privado</b><span>Página de obrigado leva ao contato direto, com áudio de boas-vindas.</span></div>
     <div class="step"><div class="n">5</div><b>High ticket: Ressurgir</b><span>Mentoria "Os 12 Pilares do Terreno Biológico" · valor em aberto, por aplicação e conversa.</span></div>
@@ -190,9 +190,9 @@ td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
     <div class="card"><b>No ar, nesta ordem</b>
       <ol class="sm" style="display:grid;gap:5px;margin-top:8px;list-style:decimal;padding-left:20px">
         <li><b>Topo:</b> logo "IMERSÃO Desparasitação" centralizada, sem botão.</li>
-        <li><b>Hero:</b> selo "Imersão ao vivo no Zoom", headline da Opção B, chips (10 de dezembro, 20h, Zoom), contagem regressiva, espaço do vídeo da imersão (a gravar), dois cards (Zoom e WhatsApp privado) e botão "Quero minha vaga por R$ 47".</li>
+        <li><b>Hero:</b> selo "Imersão ao vivo no Zoom", headline da Opção B, chips (data a confirmar, Zoom), contagem regressiva, espaço do vídeo da imersão (a gravar), dois cards (Zoom e WhatsApp privado) e botão "Quero minha vaga por R$ 47".</li>
         <li><b>E-books liberados na hora:</b> mockups do Guia preparatório e do Chás do Método, com uma linha cada, e a lista do Mapa dos sinais e do Checklist inicial.</li>
-        <li><b>Faixa de números:</b> 10/12, 4 bônus, 20 anos.</li>
+        <li><b>Faixa de números:</b> Zoom, 4 bônus, 20 anos.</li>
         <li><b>Cartão da vaga:</b> quando, onde, link da sala e botão "Adicionar ao Google Agenda" (com .ics para Outlook/Apple).</li>
         <li><b>Na imersão:</b> "Uma noite para entender por onde começar" + Quem conduz (Luís Manoel).</li>
         <li><b>Vaga de R$ 47:</b> card laranja com tudo o que está incluso.</li>
@@ -234,11 +234,11 @@ Sub: educação em saúde integrativa com o terapeuta Luís Manoel, no seu ritmo
   <h3>Caminho do participante <span class="tag warn">fora da página, usar no vídeo e no WhatsApp</span></h3>
   <div class="copy" style="margin:8px 0 22px"><button class="btn sm" data-c>Copiar</button><h4>Roteiro "Como funciona" (para o vídeo, a mensagem de boas-vindas e o áudio)</h4><strong>1.</strong> Você garante sua vaga e recebe os e-books, o mapa dos sinais e o checklist na hora.
 <strong>2.</strong> Você entra no WhatsApp privado da equipe do Luís para liberar os acessos e tirar dúvidas.
-<strong>3.</strong> No dia 10 de dezembro, às 20h, você entra ao vivo pelo Zoom na imersão.
+<strong>3.</strong> No dia e na hora marcados, você entra ao vivo pelo Zoom na imersão.
 <strong>4.</strong> No final, o Luís apresenta a mentoria Ressurgir, para quem quiser um acompanhamento mais próximo. Sem pressão: é opcional.</div>
 
   <h3>Cartão da vaga e Google Agenda</h3>
-  <div class="card" style="margin:8px 0 22px"><p class="sm">O botão cria o evento no Google Agenda já preenchido: título "Imersão Desparasitação", <b>10/12, 20h às 22h (Brasília)</b>, link da sala na descrição e no local. O link menor baixa um arquivo .ics para Outlook e Apple. A duração de 2 horas e o link do Zoom (<code>zoom.us/j/00000000000</code>) são provisórios.</p></div>
+  <div class="card" style="margin:8px 0 22px"><p class="sm">O botão cria o evento no Google Agenda já preenchido: título "Imersão Desparasitação", <b>data e hora a confirmar</b>, link da sala na descrição e no local. O link menor baixa um arquivo .ics para Outlook e Apple. A duração de 2 horas e o link do Zoom (<code>zoom.us/j/00000000000</code>) são provisórios.</p></div>
 
   <h3>Order bump no checkout <span class="tag ok">o Método · R$ 197</span></h3>
   <p class="mu sm" style="margin:6px 0 8px">O quadro do bump foi tirado da página: ele aparece só na tela de pagamento da Kiwify, onde a decisão acontece.</p>
@@ -357,7 +357,7 @@ Dia D: Começamos hoje às [horário]. Entre por aqui: [link]. Te espero!</div>
 var KEY='explosion.v1', st;
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
 st.c=st.c||{}; st.f=st.f||{};
-if(!st.f.duracao)st.f.duracao='2 (provisório)';if(!st.f.data)st.f.data='10 de dezembro, às 20h (Brasília)';if(!st.f.formato)st.f.formato='Ao vivo pelo Zoom (link fictício: https://zoom.us/j/00000000000)';if(!st.f.preco)st.f.preco='47';if(!st.f.nome)st.f.nome='Imersão Desparasitação';if(!st.f.bumpPreco||st.f.bumpPreco==='147')st.f.bumpPreco='197';if(!st.f.bumpNome)st.f.bumpNome='Método Desparasitação Descomplicada (curso completo)';if(!st.f.ressurgir)st.f.ressurgir='https://ressurgir-one.vercel.app/';if(!st.f.ressurgirPreco||st.f.ressurgirPreco==='4997')st.f.ressurgirPreco='em aberto';
+if(!st.f.duracao)st.f.duracao='2 (provisório)';if(!st.f.data)st.f.data='a confirmar';if(!st.f.formato)st.f.formato='Ao vivo pelo Zoom (link fictício: https://zoom.us/j/00000000000)';if(!st.f.preco)st.f.preco='47';if(!st.f.nome)st.f.nome='Imersão Desparasitação';if(!st.f.bumpPreco||st.f.bumpPreco==='147')st.f.bumpPreco='197';if(!st.f.bumpNome)st.f.bumpNome='Método Desparasitação Descomplicada (curso completo)';if(!st.f.ressurgir)st.f.ressurgir='https://ressurgir-one.vercel.app/';if(!st.f.ressurgirPreco)st.f.ressurgirPreco='em aberto';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 
 var WEEKS=[
