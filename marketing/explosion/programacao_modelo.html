@@ -25,7 +25,7 @@ button.on,button:hover,a.b:hover{background:#c4441b;border-color:#c4441b;color:#
 .ev{all:unset;box-sizing:border-box;display:block;cursor:pointer;border-radius:9px;padding:6px 8px;font-size:12px;line-height:1.25;color:#fff;overflow-wrap:break-word}
 .ev:hover,.ev:focus-visible{outline:2px solid #2b1d17}
 .ev b{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;opacity:.92}
-.reels{background:#c4441b}.curto{background:#6a50b8}.carrossel,.feed{background:#17756a}
+.reels{background:#c4441b}.curto{background:#6a50b8}.feed{background:#17756a}.carrossel{background:#2456a6}
 .ev.ok{opacity:.45}.ev.ok b:after{content:" ✓"}
 dialog{border:0;border-radius:22px;padding:0;width:min(1000px,96vw);max-height:92vh;margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.3);color:inherit;background:#fffaf6}
 dialog::backdrop{background:rgba(43,29,23,.55)}
@@ -82,6 +82,7 @@ label{font-size:14px;font-weight:600;display:flex;gap:6px;align-items:center}
 <div class="tools" id="meses"></div>
 <div class="tools" id="canais"></div>
 <div class="leg-cn">Onde cada publicação sai:<span class="cn cR">Reels</span><span class="cn cS">Story</span><span class="cn cF">Feed</span> (Instagram)<span class="cn cT">TikTok</span><span class="cn cY">Shorts</span></div>
+<div class="leg-cn">Formatos:<span class="cn feed">Feed (imagem única)</span><span class="cn carrossel">Carrossel</span></div>
 <div class="tools"><label>Técnica <select id="tec"></select></label><label>Origem <select id="ori"></select></label></div>
 <div id="cals"></div>
 </main>
@@ -102,12 +103,12 @@ function botoes(box,lista,sel,fn){box.textContent='';lista.forEach(function(x){v
 function barras(){
  botoes($('meses'),[['1','Mês 1'],['2','Mês 2'],['3','Mês 3'],['','Todos']],mesSel,function(m){mesSel=m;barras();desenhar()});
  if(mesSel){$('meses').appendChild(el('span','sep'));var a=el('a','b','Baixar planilha do mês (CSV)');a.href='artes/programacao-mes-'+mesSel+'.csv';a.setAttribute('download','');$('meses').appendChild(a)}
- botoes($('canais'),[['','Tudo'],['IG Reels','Reels'],['IG Stories','Story'],['IG Feed','Feed'],['novo','Feeds novos'],['TikTok','TikTok'],['YouTube Shorts','Shorts']],canSel,function(c){canSel=c;barras();desenhar()})}
+ botoes($('canais'),[['','Tudo'],['IG Reels','Reels'],['IG Stories','Story'],['tipo:feed','Só feeds'],['tipo:carrossel','Carrosséis'],['novo','Feeds novos'],['TikTok','TikTok'],['YouTube Shorts','Shorts']],canSel,function(c){canSel=c;barras();desenhar()})}
 function desenhar(){var box=$('cals');box.textContent='';
  ['1','2','3'].filter(function(m){return!mesSel||m===mesSel}).forEach(function(m){
   var s=el('section','mes');s.appendChild(el('h2',null,'Mês '+m+' · '+D.fases[m]+' · '+D.funil[m][0]+' de funil'));s.appendChild(el('p','obj',D.funil[m][1]));var c=el('div','cal'),q0=0;
   D.dias.forEach(function(d,idx){if(String(d.fase)!==m)return;q0++;var q=el('div','day'),h=el('div','dn');h.appendChild(el('span',null,d.data));h.appendChild(el('small',null,'Dia '+d.n+' · Sem. '+Math.min(4,Math.ceil(q0/7))));var ag=new Date(),hj=ag.getFullYear()+'-'+('0'+(ag.getMonth()+1)).slice(-2)+'-'+('0'+ag.getDate()).slice(-2);if(d.iso===hj)q.className='day today';q.appendChild(h);
-   d.itens.forEach(function(it,k){if(tecSel&&it.tecnica!==tecSel)return;if(oriSel&&it.origem!==oriSel)return;if(canSel==='novo'&&!it.novo)return;if(canSel&&canSel!=='novo'&&!it.redes.some(function(r){return r.indexOf(canSel)===0}))return;var b=el('button','ev '+it.tipo+(it.novo?' novo':'')+(st[chave(d,it,'p')]?' ok':''));b.type='button';b.appendChild(el('b',null,it.hora+' · '+it.nome));b.appendChild(document.createTextNode(it.titulo));b.appendChild(canais(it));var tg=el('span');tg.appendChild(el('span','tg',it.funil));tg.appendChild(el('span','tg',it.tecnica));tg.appendChild(el('span','tg '+({Dor:'oDo',Desejo:'oDe'}[it.origem]||'oO'),it.ref||it.origem));b.appendChild(tg);b.onclick=function(){abrir(idx,k)};q.appendChild(b)});
+   d.itens.forEach(function(it,k){if(tecSel&&it.tecnica!==tecSel)return;if(oriSel&&it.origem!==oriSel)return;if(canSel==='novo'&&!it.novo)return;if(canSel.indexOf('tipo:')===0){if(it.tipo!==canSel.slice(5))return}else if(canSel&&canSel!=='novo'&&!it.redes.some(function(r){return r.indexOf(canSel)===0}))return;var b=el('button','ev '+it.tipo+(it.novo?' novo':'')+(st[chave(d,it,'p')]?' ok':''));b.type='button';b.appendChild(el('b',null,it.hora+' · '+it.nome));b.appendChild(document.createTextNode(it.titulo));b.appendChild(canais(it));var tg=el('span');tg.appendChild(el('span','tg',it.funil));tg.appendChild(el('span','tg',it.tecnica));tg.appendChild(el('span','tg '+({Dor:'oDo',Desejo:'oDe'}[it.origem]||'oO'),it.ref||it.origem));b.appendChild(tg);b.onclick=function(){abrir(idx,k)};q.appendChild(b)});
    c.appendChild(q)});
   for(var j=q0;j%7;j++)c.appendChild(el('div','day out'));
   s.appendChild(c);box.appendChild(s)})}
