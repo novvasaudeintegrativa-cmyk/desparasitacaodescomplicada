@@ -406,6 +406,13 @@ def logo_tema(tema):
     return MK.lockup('#17432f' if tema == 'verde' else '#ffffff')
 
 
+def sem_marca(arte):
+    """carrossel nao leva o logo no topo (o nome do Luis fica embaixo) (decisao de 18/12/2026)"""
+    for trecho in (MK.lockup('#17432f'), MK.lockup('#ffffff')):
+        arte = arte.replace(trecho, '')
+    return arte
+
+
 def slide_recorte(tema, i, total, arquivo, topo, ini, fim, corpo):
     """Luis recortado, por inteiro, sobre o fundo do slide de texto, com a sombra do tema embaixo"""
     uri, w, h = preparar('recorte', arquivo)
@@ -492,7 +499,7 @@ def artes_do_dia(d):
                     else:
                         corpo = '<div class="kick">%s</div><div class="t" style="font-size:%dpx">%s</div>' % (e(it['titulo']), 62 if len(texto) <= 60 else 54, e(texto))
                     arte = slide_ilustrado(it['tema'], d['n'], i, total, corpo)
-                out.append((nome, 1440, arte))
+                out.append((nome, 1440, sem_marca(arte)))
         elif it['tipo'] == 'feed':
             nome = '%s/%s_feed.jpg' % (pasta, iso)
             it['artes'] = [nome]
