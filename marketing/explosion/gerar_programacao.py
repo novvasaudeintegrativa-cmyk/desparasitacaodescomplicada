@@ -22,7 +22,7 @@ G1 = {'__file__': os.path.join(AQUI, 'gerar_conteudo.py'), '__name__': 'mes1'}
 exec(compile(_src, 'gerar_conteudo.py', 'exec'), G1)
 
 # as legendas nao levam aviso (decisao de 18/12/2026); este padrao limpa o que ainda vem das fontes
-AVISO = re.compile(r'[ \t]*\bConteúdo educativo(, sem promessa de cura|[.,] [Nn]ão substitui avaliação profissional)?\.')
+AVISO = re.compile(r'[ \t]*\bConteúdo educativo(, sem promessa (de cura|milagrosa)|[.,] [Nn]ão substitui avaliação profissional)?\.')
 
 
 def sem_aviso(texto):
@@ -625,7 +625,7 @@ def roteiros_luis(dias, fase):
                 n, 'Reels · até 50 s' if it['tipo'] == 'reels' else 'Story · até 30 s', e(it['titulo']),
                 ''.join('<div class="f"><span>%s</span><div>%s</div></div>' % (t, e(x)) for t, x in it['falas']), redes))
     corpo = ('<h1>Luís, seus vídeos<br>do mês %d</h1><p>Os vídeos vão para Reels, Story, TikTok e Shorts, conforme indicado em cada um. '
-             'São <b>2 lotes de gravação, até 7 vídeos por dia</b>. Nos dias de carrossel ou de Feed não há vídeo. Grave direto na câmera do celular, na vertical (1080×1920). Pode falar com as suas palavras, sem prometer cura, resultado ou prazo. '
+             'São <b>2 lotes de gravação, até 7 vídeos por dia</b>. Nos dias de carrossel ou de Feed não há vídeo. Grave direto na câmera do celular, na vertical (1080×1920). Pode falar com as suas palavras, sem prometer resultado ou prazo. '
              '</p><button class="btn" onclick="window.print()">Gerar PDF</button><p style="font-size:14px">Na janela de impressão, escolha <b>Salvar como PDF</b>. O PDF sai completo.</p><p class="acoes dica">Toque no lote para abrir os roteiros e toque de novo para fechar.</p>%s</details>%s'
              % (fase, ''.join(blocos), G1['LOTE_JS']))
     pagina = ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">'

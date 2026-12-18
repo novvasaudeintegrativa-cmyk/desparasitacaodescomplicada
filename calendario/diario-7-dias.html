@@ -28,7 +28,7 @@ button{font:inherit;font-weight:600;cursor:pointer;border:0;background:#c4441b;c
 </main>
 <script>
 function linha(t){return '<div class="l"><span>'+t+'</span><i></i></div>'}
-var campos=['O que comi e em que horário','Quanta água bebi','Sono (horas e como acordei)','Intestino (vezes e como foi)','O que senti e quando','Remédios, chás e suplementos'];
+var campos=['O que comi e em que horário','Quanta água bebi','Sono (horas e como acordei)','Intestino (vezes e como foi)','O que senti e quando','Medicamentos, chás e suplementos'];
 var h='';for(var i=1;i<=7;i++)h+='<div class="dia"><h3>Dia '+i+'<span>Data: ____/____</span></h3>'+campos.map(linha).join('')+'</div>';
 document.getElementById('dias').innerHTML=h;
 document.getElementById('fim').innerHTML=['O que mais se repetiu','O que mais me incomodou','Minhas perguntas','','Condições de saúde e alergias'].map(linha).join('');
