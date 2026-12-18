@@ -703,6 +703,8 @@ def main():
         for it in d['itens']:
             if it['tipo'] == 'carrossel' and os.path.exists(os.path.join(ARTES, capa_nova)):
                 it['artes'] = [capa_nova] + it['artes'][1:]
+            if it['tipo'] == 'feed' and os.path.exists(os.path.join(ARTES, capa_nova)):     # feed de imagem unica (domingo)
+                it['artes'] = [capa_nova]
             # carrossel refeito inteiro: calendario/artes/carrossel-dd-mm-N.jpg substitui todas as laminas
             if it['tipo'] == 'carrossel':
                 base = 'carrossel-%s-' % nova_data(d).strftime('%d-%m')
