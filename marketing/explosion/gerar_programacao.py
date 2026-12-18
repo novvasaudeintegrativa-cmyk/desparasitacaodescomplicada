@@ -406,6 +406,41 @@ def logo_tema(tema):
     return MK.lockup('#17432f' if tema == 'verde' else '#ffffff')
 
 
+# capas de video no layout dos feeds: textura, headline em Anton, Luis recortado e grande, faixa com o nome.
+# (x do rosto, topo da cabeca, largura do recorte na tela); o 8 fica de fora porque tem garrafas ao fundo
+CAPA_LUIS = [(9, .51, .167, 1060), (10, .545, .144, 1180), (7, .51, .115, 1130), (4, .533, .14, 1375)]
+_capas_feitas = []
+
+
+def capa_feed(titulo):
+    from PIL import Image
+    k = len(_capas_feitas)
+    _capas_feitas.append(titulo)
+    escuro = k % 2 == 0
+    n, cx, ty, larg = CAPA_LUIS[k % len(CAPA_LUIS)]
+    recorte = os.path.join(ROOT, 'imgs', 'luis-manoel', 'recortes', 'LuisManoel_%d.png' % n)
+    w, h = Image.open(recorte).size
+    fontes = os.path.join(ROOT, 'marketing', 'Instagram', 'feeds', 'Finalizados', '_fontes')
+    textura = pathlib.Path(fontes, 'textura-ambar.png' if escuro else 'textura-laranja.png').as_uri()
+    antes, destaque = partir(titulo)
+    cor1 = '#fff' if escuro else '#2e0e03'
+    cor2 = ('background:linear-gradient(#fff3d6 10%,#ffb45e 45%,#ff6a1f);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))'
+            if escuro else 'color:#fff;text-shadow:0 9px 0 #6a2204,0 16px 30px rgba(90,30,0,.55)')
+    faixa = 'linear-gradient(120deg,#ff8a3d,#e0603a 55%,#c4441b)' if escuro else '#3a1204'
+    luz = 'rgba(255,150,60,.65)' if escuro else 'rgba(255,230,180,.85)'
+    return ('<div class="art" style="height:1920px;padding:0;position:relative;overflow:hidden;color:#fff;background:url(%s) center/cover">' % textura
+            + '<div style="position:absolute;left:140px;top:720px;width:800px;height:800px;border-radius:50%%;background:radial-gradient(circle,%s,transparent 68%%)"></div>' % luz
+            + '<img src="%s" style="position:absolute;left:%dpx;top:%dpx;width:%dpx;max-width:none;filter:drop-shadow(0 14px 34px rgba(40,8,0,.6))">'
+            % (pathlib.Path(recorte).as_uri(), 540 - cx * larg, 790 - ty * larg * h / w, larg)
+            + '<div class="cf-t" style="position:absolute;left:50px;width:980px;top:270px;height:490px;display:flex;flex-direction:column;justify-content:center;'
+              'text-align:center;font-family:Anton,sans-serif;text-transform:uppercase;line-height:1.12">'
+            + '<div data-s="108" style="color:%s;text-shadow:%s">%s</div>' % (cor1, '0 6px 18px rgba(0,0,0,.7)' if escuro else '0 0 18px rgba(255,205,140,.95)', html.escape(antes, quote=False))
+            + '<div data-s="150" style="%s">%s</div></div>' % (cor2, html.escape(destaque, quote=False))
+            + '<div style="position:absolute;left:30px;right:30px;top:1470px;transform:rotate(-1.4deg);border-radius:14px;text-align:center;padding:24px;'
+              'background:%s;box-shadow:0 14px 34px rgba(0,0,0,.5);font-family:Outfit,sans-serif"><div style="font-size:52px;font-weight:900">Luís Manoel</div>'
+              '<div style="font-size:32px;font-weight:600;color:#ffe3c2">Terapeuta naturopata integrativo</div></div></div>' % faixa)
+
+
 def sem_logo(arte):
     """nenhuma arte (feed, carrossel ou capa de video) leva o logo (decisao de 18/12/2026)"""
     arte = re.sub(r'<div style="position:absolute;top:276px;left:70px;display:flex;[^>]*>.*?</span></div>', '', arte)
@@ -528,10 +563,7 @@ def artes_do_dia(d):
                 foto, (antes, destaque) = it['foto'], partir(limpo)
             if it['tipo'] in ('reels', 'curto') and d['n'] in CAPAS_GRANDES:
                 foto = ('grande', CAPAS_GRANDES[d['n']], '50% 0')
-            arte = capa(foto, it['tema'], antes, destaque)
-            if d['fase'] == 1:  # topo de funil: sempre sem logo
-                arte = re.sub(r'<div style="position:absolute;top:276px;left:70px;display:flex;[^>]*>.*?</span></div>', '', sem_marca(arte))
-            out.append((nome, 1920, arte))
+            out.append((nome, 1920, capa_feed(limpo)))
     return out
 
 
@@ -545,9 +577,9 @@ def render(pecas):
             with tempfile.TemporaryDirectory() as tmp:
                 pagina = os.path.join(tmp, 'p.html')
                 io.open(pagina, 'w', encoding='utf-8').write(
-                    '<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=block"><style>'
+                    '<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;600;700;900&display=block"><style>'
                     + CSS + '</style><body>' + ''.join(sem_logo(p[2]) for p in parte) +
-                    '<script>document.fonts.ready.then(function(){document.querySelectorAll(".mid").forEach(function(m){var n=0;while(m.scrollHeight>m.clientHeight+1&&n++<40){m.querySelectorAll(".t,.sub").forEach(function(t){t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)*.95)+"px"})}})})</script>')
+                    '<script>document.fonts.ready.then(function(){document.querySelectorAll(".cf-t").forEach(function(b){var f=1,l=b.children,a=function(){for(var i=0;i<l.length;i++)l[i].style.fontSize=(l[i].dataset.s*f)+"px"};a();while((b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1)&&f>.35){f-=.03;a()}});document.querySelectorAll(".mid").forEach(function(m){var n=0;while(m.scrollHeight>m.clientHeight+1&&n++<40){m.querySelectorAll(".t,.sub").forEach(function(t){t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)*.95)+"px"})}})})</script>')
                 png = os.path.join(tmp, 's.png')
                 subprocess.run([CHROME, '--headless', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
                                 '--user-data-dir=' + os.path.join(tmp, 'perfil'), '--window-size=1080,%d' % (h * len(parte)),
