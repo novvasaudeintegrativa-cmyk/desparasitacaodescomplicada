@@ -42,7 +42,7 @@ def video(titulo, falas, legenda, redes, curto):
 
 
 def carrossel(titulo, laminas, legenda):
-    return {'tipo': 'carrossel', 'nome': 'Feed · carrossel', 'formato': '1080×1440', 'hora': '12:00', 'redes': ['IG Feed', 'TikTok (fotos)'],
+    return {'tipo': 'carrossel', 'nome': 'Carrossel', 'formato': '1080×1440', 'hora': '12:00', 'redes': ['IG Feed', 'TikTok (fotos)'],
             'titulo': titulo, 'laminas': laminas, 'legenda': legenda}
 
 

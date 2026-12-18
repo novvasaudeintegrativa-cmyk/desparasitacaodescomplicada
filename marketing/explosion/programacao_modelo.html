@@ -95,7 +95,7 @@ var st={};try{st=JSON.parse(localStorage.getItem('programacao')||'{}')}catch(e){
 function save(){try{localStorage.setItem('programacao',JSON.stringify(st))}catch(e){}}
 var mesSel='1',canSel='',tecSel='',oriSel='',atual=0,foco=0;
 var CANAIS={'IG Reels':['cR','Reels'],'IG Stories':['cS','Story'],'IG Feed':['cF','Feed'],'TikTok':['cT','TikTok'],'TikTok (fotos)':['cT','TikTok'],'YouTube Shorts':['cY','Shorts']};
-function canais(it){var s=el('span');it.redes.forEach(function(r){var c=CANAIS[r];s.appendChild(el('span','cn '+c[0],c[1]))});return s}
+function canais(it){var s=el('span');it.redes.forEach(function(r){var c=it.tipo==='carrossel'&&r==='IG Feed'?['cF','Instagram']:CANAIS[r];s.appendChild(el('span','cn '+c[0],c[1]))});return s}
 function chave(d,it,s){return 'd'+d.n+'|'+it.tipo+'|'+s}
 function stats(){var s=$('stats');s.textContent='';var t=0,p=0,v=0,va=0,a=0,ap=0;D.dias.forEach(function(d){d.itens.forEach(function(it){t++;if(st[chave(d,it,'r')])ap++;if(st[chave(d,it,'p')])p++;if(it.falas){v++;if(st[chave(d,it,'v')])va++}a+=it.artes.length})});
  [[D.dias.length,'dias programados'],[t,'publicações'],[v,'vídeos a gravar'],[a,'artes prontas'],[p+' de '+t,'programadas na mLabs'],[va+' de '+v,'vídeos anexados'],[ap+' de '+t,'aprovadas na revisão']].forEach(function(x){var c=el('div','stat');c.appendChild(el('b',null,x[0]));c.appendChild(el('span',null,x[1]));s.appendChild(c)})}
