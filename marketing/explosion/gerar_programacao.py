@@ -406,9 +406,13 @@ def logo_tema(tema):
     return MK.lockup('#17432f' if tema == 'verde' else '#ffffff')
 
 
-# capas de video no layout dos feeds: textura, headline em Anton, Luis recortado e grande, faixa com o nome.
-# (x do rosto, topo da cabeca, largura do recorte na tela); o 8 fica de fora porque tem garrafas ao fundo
-CAPA_LUIS = [(9, .51, .167, 1060), (10, .545, .144, 1180), (7, .51, .115, 1130), (4, .533, .14, 1375)]
+# capas de video no layout dos feeds: textura, headline em Anton, Luis grande, faixa com o nome.
+# Fotos variadas em rodizio: ('r', numero, x do rosto, topo da cabeca, largura) = recorte sobre a textura
+# (2 e 12 de paleto azul); ('f', arquivo, topo, largura) = foto no consultorio, esmaecendo no topo.
+# Ficam de fora as fotos com frascos ou garrafas ao fundo (5.jpeg e 8).
+CAPA_LUIS = [('r', 2, .50, .027, 1070), ('f', '10.jpeg', 520, 1080), ('r', 3, .565, .022, 915), ('f', '4.jpeg', 520, 1080),
+             ('r', 12, .50, .033, 1070), ('r', 7, .51, .115, 1130), ('f', '9.jpeg', 470, 1080), ('r', 6, .577, .093, 1070),
+             ('f', '7.jpeg', 540, 1150), ('r', 10, .545, .144, 1180), ('r', 9, .51, .167, 1060)]
 _capas_feitas = []
 
 
@@ -417,9 +421,19 @@ def capa_feed(titulo):
     k = len(_capas_feitas)
     _capas_feitas.append(titulo)
     escuro = k % 2 == 0
-    n, cx, ty, larg = CAPA_LUIS[k % len(CAPA_LUIS)]
-    recorte = os.path.join(ROOT, 'imgs', 'luis-manoel', 'recortes', 'LuisManoel_%d.png' % n)
-    w, h = Image.open(recorte).size
+    v = CAPA_LUIS[k % len(CAPA_LUIS)]
+    pasta = os.path.join(ROOT, 'imgs', 'luis-manoel')
+    if v[0] == 'r':
+        _, n, cx, ty, larg = v
+        arq = os.path.join(pasta, 'recortes', 'LuisManoel_%d.png' % n)
+        if n in (3, 6):  # ja vem sem fundo
+            arq = os.path.join(pasta, 'LuisManoel_%d.%s' % (n, 'webp' if n == 3 else 'png'))
+        w, h = Image.open(arq).size
+        estilo = 'left:%dpx;top:%dpx;width:%dpx;filter:drop-shadow(0 14px 34px rgba(40,8,0,.6))' % (540 - cx * larg, 790 - ty * larg * h / w, larg)
+    else:
+        _, nome, topo, larg = v
+        arq = os.path.join(pasta, 'LuisManoel_' + nome)
+        estilo = ('left:%dpx;top:%dpx;width:%dpx;-webkit-mask-image:linear-gradient(transparent 0,#000 260px)' % ((1080 - larg) / 2, topo, larg))
     fontes = os.path.join(ROOT, 'marketing', 'Instagram', 'feeds', 'Finalizados', '_fontes')
     textura = pathlib.Path(fontes, 'textura-ambar.png' if escuro else 'textura-laranja.png').as_uri()
     antes, destaque = partir(titulo)
@@ -430,8 +444,7 @@ def capa_feed(titulo):
     luz = 'rgba(255,150,60,.65)' if escuro else 'rgba(255,230,180,.85)'
     return ('<div class="art" style="height:1920px;padding:0;position:relative;overflow:hidden;color:#fff;background:url(%s) center/cover">' % textura
             + '<div style="position:absolute;left:140px;top:720px;width:800px;height:800px;border-radius:50%%;background:radial-gradient(circle,%s,transparent 68%%)"></div>' % luz
-            + '<img src="%s" style="position:absolute;left:%dpx;top:%dpx;width:%dpx;max-width:none;filter:drop-shadow(0 14px 34px rgba(40,8,0,.6))">'
-            % (pathlib.Path(recorte).as_uri(), 540 - cx * larg, 790 - ty * larg * h / w, larg)
+            + '<img src="%s" style="position:absolute;max-width:none;%s">' % (pathlib.Path(arq).as_uri(), estilo)
             + '<div class="cf-t" style="position:absolute;left:50px;width:980px;top:270px;height:490px;display:flex;flex-direction:column;justify-content:center;'
               'text-align:center;font-family:Anton,sans-serif;text-transform:uppercase;line-height:1.12">'
             + '<div data-s="108" style="color:%s;text-shadow:%s">%s</div>' % (cor1, '0 6px 18px rgba(0,0,0,.7)' if escuro else '0 0 18px rgba(255,205,140,.95)', html.escape(antes, quote=False))
