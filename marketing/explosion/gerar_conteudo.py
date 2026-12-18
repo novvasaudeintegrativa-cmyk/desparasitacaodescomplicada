@@ -64,7 +64,7 @@ ABERTURA = {'id': 'Abertura', 'tipo': 'Abertura', 'tec': 'Apresentação', 'titu
                       ['5–22s · Quem sou', 'Meu nome é Luís Manoel, sou terapeuta naturopata integrativo.'],
                       ['22–40s · O que tem aqui', 'Neste perfil eu explico em linguagem simples o que observar, quais cuidados ter e quando procurar um profissional. Sem promessa e sem susto.'],
                       ['40–50s · Chamada', 'Segue o perfil e me conta nos comentários qual é a sua maior dúvida.']],
-            'legenda': 'Prazer, eu sou o Luís. Qual é a sua dúvida? Conteúdo educativo. Não substitui avaliação profissional.'}
+            'legenda': 'Prazer, eu sou o Luís. Qual é a sua dúvida?'}
 
 # final de crescimento por tipo de roteiro (substitui o convite da Live)
 CTA = {'Dor': ('Se você se reconheceu, segue o perfil: vou explicar mais sobre isso.', 'Segue para acompanhar.'),
@@ -229,7 +229,7 @@ body.m2 .so1,body.m3 .so1{display:none}body.m1 #painel{display:none}
 <div class="grid">
 <div class="card"><span class="num">1</span><h3>Preparar</h3><span class="tag">Marketing · 20 min</span><ul><li>Abrir os roteiros do lote e o Luís ler em voz alta uma vez.</li><li>Celular na vertical, lente limpa, apoiado na altura dos olhos.</li><li>Luz de janela de frente. Ambiente silencioso, consultório.</li></ul></div>
 <div class="card"><span class="num">2</span><h3>Gravar</h3><span class="tag">Luís · 10 min por vídeo</span><ul><li>Enquadrar do peito para cima, olhando para a lente.</li><li>Um bloco de fala por vez; errou, repete só o bloco.</li><li>Microfone de lapela ou celular a menos de 1 metro.</li><li>Deixar 2 segundos de silêncio no começo e no fim.</li></ul></div>
-<div class="card"><span class="num">3</span><h3>Editar</h3><span class="tag">Edição · 20 min por vídeo</span><ul><li>CapCut, 1080×1920, cortar pausas.</li><li>Legenda automática, corrigida à mão.</li><li>Título na tela nos 3 primeiros segundos.</li><li>Fixo: "Conteúdo educativo. Não substitui avaliação profissional."</li></ul></div>
+<div class="card"><span class="num">3</span><h3>Editar</h3><span class="tag">Edição · 20 min por vídeo</span><ul><li>CapCut, 1080×1920, cortar pausas.</li><li>Legenda automática, corrigida à mão.</li><li>Título na tela nos 3 primeiros segundos.</li></ul></div>
 <div class="card"><span class="num">4</span><h3>Revisar</h3><span class="tag">Marketing e Luís</span><ul><li>Sem promessa de cura, resultado ou prazo.</li><li>Nada dizendo que a pessoa "tem" uma condição, sem nome de doença.</li><li>Um convite só no final: seguir, salvar, enviar ou comentar.</li><li>Casos do consultório só com autorização.</li></ul></div>
 <div class="card"><span class="num">5</span><h3>Publicar</h3><span class="tag">Marketing · 15 min por dia</span><ul><li>Agendar pela mLabs para Instagram, TikTok e Shorts, com a legenda do roteiro. Sem marca d'água de outro app. No TikTok, o carrossel vai no modo foto.</li><li>Sugestão de horário: entre 18h e 20h; ajustar pelos Insights.</li><li>Responder comentários e directs no mesmo dia.</li><li>Anotar envios, salvamentos e seguidores que o post trouxe.</li></ul></div>
 </div></div></section>
@@ -323,7 +323,7 @@ D.semanas.forEach(function(w,i){var box=el('div');box.style.marginTop='30px';
  D.dias.forEach(function(x){if(x[2]!==i+1||x[3]!=='Carrossel')return;var car=D.carros[x[4]],d=el('details');d.id='c-'+x[4];
   var sm=el('summary');sm.appendChild(el('span','tag','Carrossel · dia '+(D.dias.indexOf(x)+1)));sm.appendChild(el('b',null,car[0]));d.appendChild(sm);
   var bd=el('div','body');car[1].forEach(function(t,n){var l=el('div','fala');l.appendChild(el('span',null,'Lâmina '+(n+1)));l.appendChild(el('div',null,t));bd.appendChild(l)});
-  var a=el('div','acts'),cp=el('button',null,'Copiar carrossel');cp.type='button';cp.onclick=function(){copiar(car[0]+'\n\n'+car[1].map(function(t,n){return 'Lâmina '+(n+1)+': '+t}).join('\n')+'\n\nLegenda: '+car[0]+'. Conteúdo educativo. Não substitui avaliação profissional.',cp)};a.appendChild(cp);bd.appendChild(a);d.appendChild(bd);box.appendChild(d)});
+  var a=el('div','acts'),cp=el('button',null,'Copiar carrossel');cp.type='button';cp.onclick=function(){copiar(car[0]+'\n\n'+car[1].map(function(t,n){return 'Lâmina '+(n+1)+': '+t}).join('\n')+'\n\nLegenda: '+car[0]+'.',cp)};a.appendChild(cp);bd.appendChild(a);d.appendChild(bd);box.appendChild(d)});
  $('semanas').appendChild(box)});
 progresso();
 </script>
@@ -504,7 +504,7 @@ def documento_luis(por):
 <ul><li>Sem promessa de cura, de resultado ou de prazo.</li>
 <li>Não dizer que a pessoa "tem" uma condição, nem avaliar caso individual.</li>
 <li>Frases como "muita gente me conta" ou "no consultório" só ficam se forem verdade para você. Se não forem, ajuste.</li>
-<li>Aviso na tela em todos os vídeos: "Conteúdo educativo. Não substitui avaliação profissional."</li></ul>
+</ul>
 <h2 class="pb">Sua lista de controle</h2><p>Reels e Story são do Instagram. Shorts é do YouTube.</p>
 <table><tr><th>Vídeo nº</th><th>Tipo</th><th>Vídeo</th><th>Redes</th><th>Feito</th></tr>''' + ''.join(linhas) + '''</table>
 <h2 class="pb">Os roteiros</h2><p class="acoes dica">Toque no lote para abrir os roteiros e toque de novo para fechar.</p>''' + ''.join(blocos) + '</details>' + LOTE_JS)
@@ -579,7 +579,7 @@ def main():
             fala, leg = CTA[x['tipo']]
             base = re.sub(r'\s*(Link na bio\.|Live Desparasitação[^.]*\.)', '', x['legenda']).strip()
             x['g'] = {'falas': x['falas'][:-1] + [[x['falas'][-1][0].split('·')[0].strip() + ' · Chamada', fala]],
-                      'legenda': base + ' ' + leg + ' Conteúdo educativo.'}
+                      'legenda': base + ' ' + leg}
     por = {x['id']: x for x in r}
     reels = [d[4] for d in DIAS if d[3] == R]
     assert len(DIAS) == 30 and len(set(reels)) == len(reels), (len(DIAS), reels)
@@ -594,7 +594,7 @@ def main():
         if d[0] in COM_STORY:
             titulo, f, tela = STORIES[d[0]]
             r.append({'id': 'Stories ' + d[0], 'tipo': 'Stories', 'tec': 'Story', 'titulo': titulo, 'tema': 'Texto na tela: ' + tela,
-                      'falas': [[a, b] for a, b in zip(TEMPOS, f)], 'legenda': 'Conteúdo educativo. Não substitui avaliação profissional.', 'live': False})
+                      'falas': [[a, b] for a, b in zip(TEMPOS, f)], 'legenda': '', 'live': False})
     documento_luis(por)
     calendario(por)
     data = {'r': r, 'semanas': SEMANAS, 'dias': DIAS, 'dt': {d[0]: desloca(d[0]) for d in DIAS}, 'carros': CARROS, 'feeds': {k: v[0] for k, v in M.FEEDS1.items()}}

@@ -21,7 +21,12 @@ _src = io.open(os.path.join(AQUI, 'gerar_conteudo.py'), encoding='utf-8').read()
 G1 = {'__file__': os.path.join(AQUI, 'gerar_conteudo.py'), '__name__': 'mes1'}
 exec(compile(_src, 'gerar_conteudo.py', 'exec'), G1)
 
-AVISO = 'Conteúdo educativo. Não substitui avaliação profissional.'
+# as legendas nao levam aviso (decisao de 18/12/2026); este padrao limpa o que ainda vem das fontes
+AVISO = re.compile(r'[ \t]*\bConteúdo educativo(, sem promessa de cura|[.,] [Nn]ão substitui avaliação profissional)?\.')
+
+
+def sem_aviso(texto):
+    return re.sub(r'\n{3,}', '\n\n', AVISO.sub('', texto)).strip()
 TAGS = '#saudeintestinal #intestino #educacaoemsaude #habitossaudaveis #terapeutaluismanoel'
 T50 = ['0–5s', '5–20s', '20–38s', '38–50s']
 T30 = ['0–7s', '7–20s', '20–30s']
@@ -32,7 +37,7 @@ FASES = {1: 'Descobrir', 2: 'Mudar a consciência', 3: 'Convidar'}
 
 
 def leg(*partes):
-    return '\n\n'.join([p.strip() for p in partes if p.strip()] + [AVISO, TAGS])
+    return '\n\n'.join([p.strip() for p in partes if p.strip()] + [TAGS])
 
 
 def video(titulo, falas, legenda, redes, curto):
@@ -69,7 +74,7 @@ def mes1():
                 base = re.sub(r'\s*(Link na bio\.|Live Desparasitação[^.]*\.)', '', x['legenda']).strip()
                 falas = x['falas'][:-1] + [['', fala]]
                 legenda = base + ' ' + extra
-            legenda = legenda.replace(AVISO, '').replace('Conteúdo educativo.', '')
+            legenda = sem_aviso(legenda)
             v = video(x['titulo'], [f[1] for f in falas], leg(legenda), ['TikTok', 'YouTube Shorts'], False)
             v['falas'] = [[f[0].split('·')[0].strip() or T50[-1], g[1]] for f, g in zip(x['falas'], falas)]
             itens.append(v)
@@ -571,7 +576,7 @@ def feeds_novos(dias):
         tema, tec, titulo, apoio, legenda, ideia, frase = x
         arte = 'feed-novo-%s.jpg' % nova_data(d).strftime('%d-%m')
         d['itens'].append({'tipo': 'feed', 'novo': True, 'nome': 'Feed novo', 'formato': '1080×1440', 'hora': '12:00', 'redes': ['IG Feed'],
-                           'titulo': titulo, 'apoio': apoio, 'legenda': legenda + '\n\n' + AVISO, 'ideia': ideia, 'prompt': FN.ESTILO + ' ' + ideia,
+                           'titulo': titulo, 'apoio': apoio, 'legenda': sem_aviso(legenda), 'ideia': ideia, 'prompt': FN.ESTILO + ' ' + ideia,
                            'funil': T.FUNIL[d['fase']], 'tecnica': tec, 'etapas': [], 'origem': tema.split()[0], 'ref': tema, 'frase': frase, 'artes': [arte] if os.path.exists(os.path.join(ARTES, arte)) else []})
     assert not falta, sorted(falta)
 
@@ -621,8 +626,8 @@ def roteiros_luis(dias, fase):
                 ''.join('<div class="f"><span>%s</span><div>%s</div></div>' % (t, e(x)) for t, x in it['falas']), redes))
     corpo = ('<h1>Luís, seus vídeos<br>do mês %d</h1><p>Os vídeos vão para Reels, Story, TikTok e Shorts, conforme indicado em cada um. '
              'São <b>2 lotes de gravação, até 7 vídeos por dia</b>. Nos dias de carrossel ou de Feed não há vídeo. Grave direto na câmera do celular, na vertical (1080×1920). Pode falar com as suas palavras, sem prometer cura, resultado ou prazo. '
-             'Aviso na tela: "%s"</p><button class="btn" onclick="window.print()">Gerar PDF</button><p style="font-size:14px">Na janela de impressão, escolha <b>Salvar como PDF</b>. O PDF sai completo.</p><p class="acoes dica">Toque no lote para abrir os roteiros e toque de novo para fechar.</p>%s</details>%s'
-             % (fase, AVISO, ''.join(blocos), G1['LOTE_JS']))
+             '</p><button class="btn" onclick="window.print()">Gerar PDF</button><p style="font-size:14px">Na janela de impressão, escolha <b>Salvar como PDF</b>. O PDF sai completo.</p><p class="acoes dica">Toque no lote para abrir os roteiros e toque de novo para fechar.</p>%s</details>%s'
+             % (fase, ''.join(blocos), G1['LOTE_JS']))
     pagina = ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">'
               '<title>Desparasitação Descomplicada · Roteiros do mês %d</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet"><style>'
               % fase + G1['DOC_CSS'] + G1['LOTE_CSS'] + '</style>' + MK.FAVICON + '</head><body><main>' + MK.FAIXA + G1['menu_meses'](fase) + corpo + '</main></body></html>\n')
@@ -712,6 +717,10 @@ def main():
     for it in achados:
         it['foto'] = JALECO
     reels_do_documento(dias)
+    for d in dias:
+        for it in d['itens']:
+            if 'legenda' in it:
+                it['legenda'] = sem_aviso(it['legenda'])
     pecas = [p for d in dias for p in artes_do_dia(d)]
     # capa nova no padrao dos feeds: calendario/artes/feed-novo-dd-mm.jpg substitui a lamina 1 do carrossel do dia
     for d in dias:
