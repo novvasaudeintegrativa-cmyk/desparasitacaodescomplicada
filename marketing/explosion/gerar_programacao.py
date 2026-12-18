@@ -703,6 +703,12 @@ def main():
         for it in d['itens']:
             if it['tipo'] == 'carrossel' and os.path.exists(os.path.join(ARTES, capa_nova)):
                 it['artes'] = [capa_nova] + it['artes'][1:]
+            # carrossel refeito inteiro: calendario/artes/carrossel-dd-mm-N.jpg substitui todas as laminas
+            if it['tipo'] == 'carrossel':
+                base = 'carrossel-%s-' % nova_data(d).strftime('%d-%m')
+                novas = [base + '%d.jpg' % n for n in range(1, len(it['laminas']) + 1)]
+                if all(os.path.exists(os.path.join(ARTES, x)) for x in novas):
+                    it['artes'] = novas
     conta = {}
     for d in dias:
         for it in d['itens']:
