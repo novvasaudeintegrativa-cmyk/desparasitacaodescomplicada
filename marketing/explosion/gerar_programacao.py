@@ -407,7 +407,7 @@ def logo_tema(tema):
 
 
 def sem_marca(arte):
-    """carrossel nao leva o logo no topo (o nome do Luis fica embaixo) (decisao de 18/12/2026)"""
+    """feed e carrossel nao levam o logo no topo (o nome do Luis fica embaixo) (decisao de 18/12/2026)"""
     for trecho in (MK.lockup('#17432f'), MK.lockup('#ffffff')):
         arte = arte.replace(trecho, '')
     return arte
@@ -511,7 +511,7 @@ def artes_do_dia(d):
                 arte = feed_ilustrado(it['tema'], arquivo, titulo, it['apoio'])
             else:
                 arte = peca(it['tema'], 1440, 'Saúde intestinal', '', '%s<div class="sub">%s</div>' % (tit(it['titulo'], 112), e(it['apoio'])))
-            out.append((nome, 1440, arte))
+            out.append((nome, 1440, sem_marca(arte)))
         else:
             nome = '%s/%s_capa_%s.jpg' % (pasta, iso, it['tipo'])
             it['artes'] = [nome]
@@ -522,7 +522,10 @@ def artes_do_dia(d):
                 foto, (antes, destaque) = it['foto'], partir(limpo)
             if it['tipo'] in ('reels', 'curto') and d['n'] in CAPAS_GRANDES:
                 foto = ('grande', CAPAS_GRANDES[d['n']], '50% 0')
-            out.append((nome, 1920, capa(foto, it['tema'], antes, destaque)))
+            arte = capa(foto, it['tema'], antes, destaque)
+            if d['fase'] == 1:  # topo de funil: sempre sem logo
+                arte = re.sub(r'<div style="position:absolute;top:276px;left:70px;display:flex;[^>]*>.*?</span></div>', '', sem_marca(arte))
+            out.append((nome, 1920, arte))
     return out
 
 
