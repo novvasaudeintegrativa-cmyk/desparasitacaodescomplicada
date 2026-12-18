@@ -210,8 +210,8 @@ def peca(tema, h, topo, num, corpo):
     return ('<div class="art %s%s" style="height:%dpx;--a:%s;--k:%s;background:radial-gradient(900px 700px at 100%% 0,rgba(255,255,255,.28),transparent 60%%),linear-gradient(165deg,%s,%s 55%%,%s)">'
             '<div class="ring" style="width:820px;height:820px;right:-300px;top:-260px"></div><div class="ring" style="width:520px;height:520px;left:-220px;bottom:120px"></div>'
             '<div class="wrap"><div class="top">%s<span class="num">%s</span></div><div class="mid">%s</div>'
-            '<div class="foot"><div class="who">Luís Manoel<span>Terapeuta naturopata integrativo</span></div><div class="aviso">%s</div></div></div></div>'
-            % (tema, ' tall' if h > 1500 else '', h, ac, esc, a, b, c, MK.lockup('#17432f' if tema == 'verde' else '#ffffff'), num, corpo, AVISO))
+            '<div class="foot"><div class="who">Luís Manoel<span>Terapeuta naturopata integrativo</span></div></div></div></div>'
+            % (tema, ' tall' if h > 1500 else '', h, ac, esc, a, b, c, MK.lockup('#17432f' if tema == 'verde' else '#ffffff'), num, corpo))
 
 
 def tit(t, base):
@@ -329,7 +329,7 @@ def capa(foto, tema, antes, destaque):
              % (corpo_titulo(titulo), t['sombra'], html.escape(antes, quote=False), t['destaque'], html.escape(destaque, quote=False)))
     nome = ('<div style="border-top:3px solid %s;padding-top:24px"><div style="font-weight:700;font-size:40px">Luís Manoel</div>'
             '<div style="font-weight:400;font-size:30px">Terapeuta naturopata integrativo</div>'
-            '<div style="font-weight:400;font-size:23px;margin-top:8px">%s</div></div>' % (t['linha'], AVISO))
+            '</div>' % t['linha'])
     # texto dentro da area central 1080x1440, que e o recorte mostrado na grade do perfil
     if tipo in ('fundo', 'grande'):
         return ('<div class="art" style="height:1920px;background:%s;color:%s">'
@@ -378,8 +378,7 @@ MASCARA_FOTO = _SOMBRA_TOPO + 'transparent 55%,rgba(0,0,0,.8) 65%,#000 76%)'
 ILUSTRACOES = {20: ('saiu-da-rotina.jpg', 'Saiu da rotina?<br>Volte com calma')}
 # a sombra e o proprio fundo do slide de texto (mesmo tom, claro e forte), revelado em cima e embaixo
 MASCARA_ILUSTRA = 'linear-gradient(180deg,#000 0,#000 10%,rgba(0,0,0,.45) 14%,transparent 19%,transparent 56%,rgba(0,0,0,.8) 67%,#000 77%)'
-RODAPE = ('<div class="foot"><div class="who">Luís Manoel<span>Terapeuta naturopata integrativo</span></div>'
-          '<div class="aviso">%s</div></div>' % AVISO)
+RODAPE = ('<div class="foot"><div class="who">Luís Manoel<span>Terapeuta naturopata integrativo</span></div></div>')
 
 
 def fundo_tema(tema):
