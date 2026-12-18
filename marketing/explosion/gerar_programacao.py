@@ -14,6 +14,7 @@ import conteudo_meses as M
 import tecnicas as T
 import feeds_novos as FN
 import marca as MK
+import reels_mes1 as RM
 
 # reaproveita os dados do mes 1 sem rodar o outro gerador
 _src = io.open(os.path.join(AQUI, 'gerar_conteudo.py'), encoding='utf-8').read().split('\nmain()\n')[0]
@@ -666,6 +667,21 @@ def pagina(dias):
     io.open(os.path.join(ROOT, 'calendario', 'programacao.html'), 'w', encoding='utf-8', newline='\n').write(modelo.replace('__DATA__', js))
 
 
+def reels_do_documento(dias):
+    """troca headline, roteiro e legenda dos Reels do mes 1 pelos do documento do Luis (reels_mes1.py)"""
+    falta = dict(RM.REELS)
+    for d in [x for x in dias if x['fase'] == 1]:
+        for it in d['itens']:
+            x = falta.pop(nova_data(d).strftime('%d/%m'), None) if it['tipo'] == 'reels' else None
+            if not x:
+                continue
+            titulo, falas = x
+            etapas = ['Gancho'] + ['Conteúdo'] * (len(falas) - 2) + ['Convite']
+            it.update({'titulo': titulo, 'falas': [['Fala %d' % n, f] for n, f in enumerate(falas, 1)], 'etapas': etapas,
+                       'legenda': leg(titulo, falas[-1]), 'formato': '1080×1920 · 1m30', 'tecnica': 'Pergunta-Resposta', 'ref': '', 'frase': ''})
+    assert not falta, sorted(falta)
+
+
 def main():
     dias = mes1() + meses23()
     datas = [datetime.date.fromisoformat(d['iso']) for d in dias]
@@ -696,6 +712,7 @@ def main():
     assert len(achados) == len(PRIMEIRA_PESSOA), [it['titulo'] for it in achados]
     for it in achados:
         it['foto'] = JALECO
+    reels_do_documento(dias)
     pecas = [p for d in dias for p in artes_do_dia(d)]
     # capa nova no padrao dos feeds: calendario/artes/feed-novo-dd-mm.jpg substitui a lamina 1 do carrossel do dia
     for d in dias:
