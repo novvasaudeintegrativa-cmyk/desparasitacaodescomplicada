@@ -406,6 +406,12 @@ def logo_tema(tema):
     return MK.lockup('#17432f' if tema == 'verde' else '#ffffff')
 
 
+def sem_logo(arte):
+    """nenhuma arte (feed, carrossel ou capa de video) leva o logo (decisao de 18/12/2026)"""
+    arte = re.sub(r'<div style="position:absolute;top:276px;left:70px;display:flex;[^>]*>.*?</span></div>', '', arte)
+    return re.sub(r'<span style="display:inline-flex;align-items:center;gap:18px"><img[^>]*><img[^>]*></span>', '', arte)
+
+
 def sem_marca(arte):
     """feed e carrossel nao levam o logo no topo (o nome do Luis fica embaixo) (decisao de 18/12/2026)"""
     for trecho in (MK.lockup('#17432f'), MK.lockup('#ffffff')):
@@ -540,7 +546,7 @@ def render(pecas):
                 pagina = os.path.join(tmp, 'p.html')
                 io.open(pagina, 'w', encoding='utf-8').write(
                     '<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=block"><style>'
-                    + CSS + '</style><body>' + ''.join(p[2] for p in parte) +
+                    + CSS + '</style><body>' + ''.join(sem_logo(p[2]) for p in parte) +
                     '<script>document.fonts.ready.then(function(){document.querySelectorAll(".mid").forEach(function(m){var n=0;while(m.scrollHeight>m.clientHeight+1&&n++<40){m.querySelectorAll(".t,.sub").forEach(function(t){t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)*.95)+"px"})}})})</script>')
                 png = os.path.join(tmp, 's.png')
                 subprocess.run([CHROME, '--headless', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
