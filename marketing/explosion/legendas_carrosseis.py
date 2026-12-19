@@ -193,9 +193,9 @@ feed('24/01', '📤 Envie para quem precisa ouvir isso hoje.', '#recomecar #semc
 feed('25/01', '📤 Envie para outro pai ou mãe.', '#familia #higiene #prevencao',
     '👨‍👩‍👧 Cuidar da família pede informação em que dá para confiar.',
     '🧼 Mãos lavadas, água segura e alimentos bem higienizados são o começo. Com criança, fale sempre com o pediatra antes de qualquer protocolo.')
-feed('27/01', '📌 Salve a lista e conte: qual desses você precisa reforçar?', '#higiene #prevencao #cozinhasegura',
-    '🧼 A prevenção começa nos pequenos hábitos do dia a dia, na cozinha e no banheiro.',
-    '✅ Mãos lavadas\n✅ Água tratada\n✅ Verduras bem higienizadas\n✅ Carnes bem cozidas\n✅ Unhas curtas')
+feed('27/01', '📌 Salve este post e envie para quem anda se sentindo assim.', '#desparasitacao #parasitas #sinaisdocorpo',
+    '🤔 Cansaço constante, digestão difícil, inchaço abdominal, baixa imunidade… Você se identifica com algum desses sinais?',
+    '🦠 Parasitas podem estar entre as causas, mas esses sinais também têm outras explicações. Observe há quanto tempo acontecem e converse com um profissional, que pode pedir exames antes de qualquer desparasitação.')
 feed('29/01', '📤 Envie para quem anda em dúvida.', '#informacaodequalidade #semmodismo #higiene',
     '🤨 “É só mais uma moda?” Moda promete atalho, e atalho merece desconfiança.',
     '🌿 Cuidar do intestino é outra coisa: higiene, observação e orientação quando precisa. Sem pressa e sem exagero.')
