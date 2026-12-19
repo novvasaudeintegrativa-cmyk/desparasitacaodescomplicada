@@ -15,6 +15,7 @@ import tecnicas as T
 import feeds_novos as FN
 import marca as MK
 import reels_mes1 as RM
+import legendas_carrosseis as LG
 
 # reaproveita os dados do mes 1 sem rodar o outro gerador
 _src = io.open(os.path.join(AQUI, 'gerar_conteudo.py'), encoding='utf-8').read().split('\nmain()\n')[0]
@@ -782,6 +783,13 @@ def main():
         for it in d['itens']:
             if 'legenda' in it:
                 it['legenda'] = sem_aviso(it['legenda'])
+    # carrosseis levam a legenda desenvolvida (legendas_carrosseis.py)
+    usadas = [nova_data(d).strftime('%d/%m') for d in dias for it in d['itens'] if it['tipo'] == 'carrossel']
+    assert sorted(usadas) == sorted(LG.L), sorted(set(usadas) ^ set(LG.L))
+    for d in dias:
+        for it in d['itens']:
+            if it['tipo'] == 'carrossel':
+                it['legenda'] = LG.L[nova_data(d).strftime('%d/%m')]
     pecas = [p for d in dias for p in artes_do_dia(d)]
     # capa nova no padrao dos feeds: calendario/artes/feed-novo-dd-mm.jpg substitui a lamina 1 do carrossel do dia
     for d in dias:
