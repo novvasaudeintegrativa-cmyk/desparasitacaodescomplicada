@@ -790,6 +790,10 @@ def main():
         for it in d['itens']:
             if it['tipo'] == 'carrossel':
                 it['legenda'] = LG.L[nova_data(d).strftime('%d/%m')]
+    feeds = [(nova_data(d).strftime('%d/%m'), it) for d in dias for it in d['itens'] if it['tipo'] == 'feed']
+    assert sorted(k for k, _ in feeds) == sorted(LG.F), sorted(set(k for k, _ in feeds) ^ set(LG.F))
+    for k, it in feeds:
+        it['legenda'] = LG.F[k]
     pecas = [p for d in dias for p in artes_do_dia(d)]
     # capa nova no padrao dos feeds: calendario/artes/feed-novo-dd-mm.jpg substitui a lamina 1 do carrossel do dia
     for d in dias:

@@ -147,3 +147,172 @@ add('01/04', BIO, '#comoentrar #treinamentoonline #passoapasso',
 add('03/04', BIO, '#decisaoconsciente #autocuidado #semPressa',
     '⏳ Decida com calma. Cada pessoa é diferente, e cuidado sério não combina com pressa.',
     '✅ Confira as contraindicações e mantenha o seu acompanhamento profissional. Se fizer sentido para você, o link está na bio.')
+
+# ---------------- feeds de imagem unica (51) ----------------
+F = {}
+
+
+def feed(data, cta, tags, *paragrafos):
+    F[data] = '\n\n'.join(list(paragrafos) + [cta, BASE + ' ' + tags])
+
+
+# mes 1
+feed('06/01', '📤 Envie para quem também se deixa por último.', '#autocuidado #saudedamulher #bemestar',
+    '🙋‍♀️ Você lembra a consulta de todo mundo, o lanche de todo mundo, o horário de todo mundo. E o seu corpo, quando entra na lista?',
+    '⏱️ Hoje, reserve um minuto para notar como você está: como o intestino funcionou, o que comeu, quanta água bebeu. Cuidar de si começa por se observar.')
+feed('08/01', '📌 Salve para lembrar na próxima vez que acontecer.', '#gases #estufamento #autoobservacao',
+    '🎈 Gases são um assunto que muita gente esconde, e guardar só aumenta a dúvida. Falar sobre isso é falar de saúde.',
+    '📝 Antes de cortar alimentos por conta própria, anote quando acontece e o que você comeu. Se persistir ou vier com dor, procure um profissional.')
+feed('10/01', '💬 Escreva nos comentários: a sua dúvida pode virar o próximo vídeo.', '#duvidas #perguntaseresposta #bemestar',
+    '👂 Quero ouvir você. Qual é a sua maior dúvida sobre saúde intestinal?',
+    '🤫 Pode ser aquela que você nunca teve coragem de perguntar. Aqui o assunto é tratado com respeito e em linguagem simples.')
+feed('11/01', '💬 Qual sinal você mais percebe? Conte nos comentários.', '#sinaisdocorpo #autoobservacao #rotina',
+    '🧍‍♀️ O corpo dá sinais, mas um sinal sozinho não conta a história inteira. Por isso ninguém responde por um sintoma só.',
+    '🗓️ Anote horário, refeição e frequência por alguns dias. Com isso em mãos, a conversa com o profissional fica muito melhor.')
+feed('13/01', '📌 Salve esta lista.', '#intestinopreso #autoobservacao #saudedamulher',
+    '🔀 Um dia preso, outro solto? Intestino que muda o tempo todo merece observação.',
+    '✍️ Anote a frequência, o formato das fezes, a água do dia e o que saiu da rotina. Mudança que persiste pede avaliação.')
+feed('15/01', '📌 Salve e comece hoje.', '#rotina #habitos #intestinosaudavel',
+    '🕗 O intestino gosta de rotina, e ela não precisa ser complicada.',
+    '1️⃣ Horários parecidos para comer\n2️⃣ Água ao longo do dia\n3️⃣ Tempo para ir ao banheiro sem pressa\n\n🌱 Um passo de cada vez.')
+feed('17/01', '📌 Salve este lembrete.', '#autoobservacao #diario #bemestar',
+    '🔎 Observar vem antes de concluir. A pressa em achar uma explicação costuma confundir mais do que ajudar.',
+    '📝 Anote horário, alimentação, água e sono por alguns dias. Quem observa conversa melhor com o profissional.')
+feed('18/01', '➕ Siga o perfil para acompanhar.', '#semvergonha #parasitas #bemestar',
+    '🙈 “Tenho vergonha de perguntar isso.” Essa frase é mais comum do que parece.',
+    '🤝 Se você já pensou em perguntar e desistiu, este perfil é para você. Intestino e parasitas são assunto de saúde, sem piada e sem julgamento.')
+feed('20/01', '📌 Salve para lembrar antes da próxima dica.', '#metodo #organizacao #autocuidado',
+    '🧩 Uma dica aqui, outra ali, e no fim você não sabe o que ajudou.',
+    '🧭 O outro caminho tem ordem: observar, perguntar e só então agir. Fica mais fácil entender o que faz sentido para você.')
+feed('22/01', '📌 Salve para ler com calma.', '#fibras #hidratacao #linguagemsimples',
+    '🤯 “Não entendo nada do assunto.” Calma: você não precisa saber termos difíceis para começar.',
+    '📖 Comece por três palavras. Intestino: onde a digestão termina de acontecer. Fibra: parte das plantas que ajuda o trânsito. Hidratação: água ao longo do dia.')
+feed('24/01', '📤 Envie para quem precisa ouvir isso hoje.', '#recomecar #semculpa #rotina',
+    '🔄 Saiu da rotina? Acontece com todo mundo: viagem, festa, semana corrida.',
+    '💛 Voltar com calma vale mais que radicalismo. Retome a água, o sono e as refeições simples, sem castigo.')
+feed('25/01', '📤 Envie para outro pai ou mãe.', '#familia #higiene #prevencao',
+    '👨‍👩‍👧 Cuidar da família pede informação em que dá para confiar.',
+    '🧼 Mãos lavadas, água segura e alimentos bem higienizados são o começo. Com criança, fale sempre com o pediatra antes de qualquer protocolo.')
+feed('27/01', '📌 Salve a lista e conte: qual desses você precisa reforçar?', '#higiene #prevencao #cozinhasegura',
+    '🧼 A prevenção começa nos pequenos hábitos do dia a dia, na cozinha e no banheiro.',
+    '✅ Mãos lavadas\n✅ Água tratada\n✅ Verduras bem higienizadas\n✅ Carnes bem cozidas\n✅ Unhas curtas')
+feed('29/01', '📤 Envie para quem anda em dúvida.', '#informacaodequalidade #semmodismo #higiene',
+    '🤨 “É só mais uma moda?” Moda promete atalho, e atalho merece desconfiança.',
+    '🌿 Cuidar do intestino é outra coisa: higiene, observação e orientação quando precisa. Sem pressa e sem exagero.')
+feed('31/01', '💬 Qual hábito você escolhe para esta semana? Conte nos comentários.', '#constancia #novoshabitos #rotina',
+    '🌱 Um hábito pequeno de cada vez. Parece pouco, mas é o que cabe na rotina.',
+    '🔁 E o que cabe na rotina permanece. Vale mais constância do que uma mudança radical que dura três dias.')
+feed('01/02', '📌 Salve para acompanhar o seu padrão.', '#vontadededoce #autoconhecimento #alimentacao',
+    '🍫 Vontade de doce toda hora? Pode ter vários motivos, como sono ruim, rotina apertada ou refeição pulada.',
+    '📝 Em vez de culpa, anote quando ela aparece. O padrão ajuda a conversa com o profissional.')
+feed('03/02', '💬 Qual vai ser o seu hábito? Conte nos comentários.', '#rotina #constancia #autocuidado',
+    '🗓️ Rotina boa é a que cabe na sua vida, não a mais perfeita.',
+    '✅ Escolha um hábito, marque um horário e repita por sete dias. Só depois acrescente outro.')
+
+# mes 2
+M2 = '💬 Comente GUIA que a equipe te envia o diário de 7 dias.'
+feed('05/02', M2, '#passoapasso #prevencao #autocuidado',
+    '🛡️ A ordem protege. Antes de agir, vale seguir um passo a passo.',
+    '1️⃣ Observar\n2️⃣ Perguntar\n3️⃣ Preparar\n4️⃣ Agir com orientação')
+feed('07/02', M2, '#autoobservacao #autocuidado #rotina',
+    '👀 Observar é um ato de cuidado.',
+    '🗓️ Antes de qualquer dica, olhe para o seu dia: o que comeu, como dormiu, como o corpo respondeu. Aí a informação começa a fazer sentido.')
+feed('08/02', M2, '#informacaodequalidade #cha #organizacao',
+    '🗣️ A vizinha indica um chá, o vídeo indica outro, o grupo da família indica um terceiro.',
+    '🧭 Quanto mais palpites, mais difícil saber o que fez diferença. Escolha um critério e uma fonte com nome e responsabilidade.')
+feed('10/02', '📌 Salve e envie para a sua família.', '#sinaisdealerta #atendimento #familia',
+    '🩺 Quando procurar um profissional? Alguns sinais não esperam.',
+    '🚨 Sangue nas fezes, perda de peso sem explicação, febre ou dor forte: procure atendimento sem adiar.')
+feed('12/02', M2, '#comcalma #passoapasso #cuidado',
+    '😟 Medo de errar e piorar? Esse é um bom aviso para ir com calma.',
+    '🐢 Fazer tudo de uma vez aumenta o risco. Vá uma etapa por vez, e conte a quem acompanha você o que está fazendo.')
+feed('14/02', M2, '#clareza #organizacao #autocuidado',
+    '💡 Clareza antes de pressa.',
+    '🗂️ Organizar o que você já sabe, o que já tentou e o que sentiu evita a próxima confusão.')
+feed('15/02', '📌 Salve para conferir antes do próximo chá.', '#plantasmedicinais #cha #contraindicacoes',
+    '☕ “É só um chá” não basta.',
+    '✅ Confira a planta certa, a quantidade, quem não pode usar e a interação com os medicamentos que você já toma. Na dúvida, pergunte antes.')
+feed('17/02', M2, '#semtempo #diario #rotina',
+    '⏰ “Não tenho tempo.” Ninguém precisa de uma hora por dia para começar.',
+    '📝 O diário leva poucos minutos e mostra padrões que passam batido na correria.')
+feed('19/02', '📌 Salve para consultar quando aparecer um desses nomes.', '#fodmaps #parasitas #biofilme',
+    '📚 Três nomes que confundem muita gente, explicados em uma frase cada.',
+    '🧅 FODMAPs: carboidratos que em algumas pessoas fermentam mais.\n🪱 Parasitas: organismos que vivem às custas de outro.\n🦠 Biofilme: camada formada por microrganismos grudados.')
+feed('21/02', M2, '#plantasmedicinais #usoconsciente #contraindicacoes',
+    '🌿 Natural também tem contraindicação.',
+    '✋ Planta merece respeito: tem quantidade, tempo de uso e gente que não deve usar. Informe-se antes.')
+feed('22/02', '📌 Salve para levar na próxima consulta.', '#medicamentos #consulta #responsabilidade',
+    '💊 “Tomei um medicamento. Bastou?” Essa dúvida é muito comum, e quem responde é quem prescreveu.',
+    '📝 Anote o nome do medicamento, a data e o que você sentiu, e leve na consulta. Não repita a dose por conta própria.')
+feed('24/02', M2, '#ansiedade #emocoes #autoobservacao',
+    '🧠 Ansiedade e intestino: os dois se comunicam, mas um não explica sozinho o outro.',
+    '📓 Anote os dois no diário. Ansiedade que atrapalha a vida pede cuidado profissional.')
+feed('26/02', '📌 Salve para a próxima refeição.', '#alimentacao #semmedodecomer #orientacao',
+    '🍽️ Com medo de comer? Cortar alimentos por conta própria pode empobrecer o prato.',
+    '🔎 Troque o medo pela atenção: anote, entenda o padrão e ajuste com orientação.')
+feed('28/02', M2, '#dezminutos #constancia #habitos',
+    '⏱️ Dez minutos hoje.',
+    '🔁 O pequeno que se repete é o que fica. Separe um momento para anotar como foi o seu dia.')
+feed('01/03', M2, '#recomecar #diario #organizacao',
+    '😮‍💨 “Já tentei de tudo.” Dá para entender o cansaço de quem já tentou muito.',
+    '📝 Tentar muita coisa sem ordem não mostra o que ajuda. Antes da próxima tentativa, observe e registre por sete dias.')
+feed('03/03', '📌 Salve e escolha uma ideia para começar hoje.', '#autocuidado #rotinacorrida #familia',
+    '💛 Cuidar de si não precisa tirar você da família nem do trabalho.',
+    '💧 Deixe água à vista\n🍲 Cozinhe para todos o mesmo prato simples\n📱 Anote no celular\n🕗 Combine um horário só seu')
+feed('05/03', '💬 Deixe a sua pergunta nos comentários ou na caixinha.', '#duvidas #semjulgamento #comunidade',
+    '🤗 Aqui pergunta nenhuma é boba, sem vergonha e sem julgamento.',
+    '📣 As dúvidas mais repetidas viram conteúdo, sem citar nomes.')
+
+# mes 3
+M3 = '🔗 O link na bio leva para a página do Desparasitação Descomplicada.'
+feed('07/03', M3, '#comidaderua #higienedasmaos #prevencao',
+    '🚶‍♀️ Cuidado fora de casa também conta.',
+    '💧 Água por perto, mãos limpas e atenção ao que você come na rua. Três hábitos simples para levar na bolsa e na cabeça.')
+feed('08/03', M3, '#transparencia #metodo #expectativareal',
+    '🤔 “Vai funcionar comigo?” Resposta sincera: ninguém honesto garante resultado em saúde.',
+    '📚 O que o método entrega é conteúdo organizado, em etapas, com os cuidados de cada uma.')
+feed('10/03', M3, '#seguranca #contraindicacoes #cuidado',
+    '🛑 É seguro para mim? Segurança vem primeiro.',
+    '🤝 Gestantes, quem amamenta, crianças e quem tem doença ou usa medicamento contínuo precisam conversar com um profissional antes.')
+feed('12/03', M3, '#organizacao #metodo #informacao',
+    '🆓 “Isso eu acho de graça.” Tem muita coisa boa de graça, sim.',
+    '🧩 De graça vêm peças soltas. No método, a ordem, os materiais e os cuidados ficam em um só lugar.')
+feed('14/03', M3, '#aprendercomordem #treinamentoonline #bemestar',
+    '📖 Aprender com ordem faz diferença.',
+    '🌿 O Desparasitação Descomplicada reúne o conteúdo em um só lugar, do básico aos cuidados, no seu ritmo.')
+feed('15/03', M3, '#passoapasso #seguranca #acompanhamento',
+    '😌 “Tenho medo de fazer sozinha.” Ter receio é normal.',
+    '🧭 O método explica cada etapa e também quando parar e procurar atendimento. Quem acompanha você continua sendo essencial.')
+feed('17/03', M3, '#medicamentos #acompanhamento #responsabilidade',
+    '💊 “Uso medicamento contínuo. Posso?” A primeira conversa é com quem prescreveu.',
+    '✋ Não interrompa nem troque nada por conta própria. Só depois decida.')
+feed('19/03', M3, '#listadecompras #organizacao #materialdeapoio',
+    '🛒 Começar sem improviso faz diferença.',
+    '📋 Os materiais mostram o que separar antes de cada etapa, com a lista de compras pronta.')
+feed('21/03', M3, '#duvidas #transparencia #decisaoconsciente',
+    '❓ Sua dúvida tem resposta.',
+    '💬 Pergunte antes de decidir. Chame no WhatsApp e tire o que ficou em aberto.')
+feed('22/03', '📤 Salve e envie para quem precisa saber.', '#gestantes #amamentacao #prevencao',
+    '🤰 “Grávida ou amamentando pode?” Gestação e amamentação pedem cuidado redobrado.',
+    '🛑 Não faça protocolo de desparasitação sem liberação médica. Higiene e prevenção continuam valendo.')
+feed('24/03', M3, '#golpesonline #consumoconsciente #transparencia',
+    '🕵️‍♀️ Como saber se não é golpe? Confira antes de pagar qualquer curso.',
+    '✅ Quem ensina\n✅ Como falar com a equipe\n✅ Pagamento em plataforma conhecida\n✅ Nenhuma promessa milagrosa')
+feed('26/03', M3, '#semmilagre #limitesclaros #metodo',
+    '👏 Desconfia de quem promete resultado? Ótimo, desconfiar faz bem.',
+    '📚 Aqui não há promessa milagrosa: há explicação, etapas e limites claros.')
+feed('28/03', M3, '#iniciantes #linguagemsimples #aprendizado',
+    '🙂 Não entende nada do assunto? Tudo bem.',
+    '📖 O conteúdo começa do básico e usa palavras simples. Você aprende no seu ritmo.')
+feed('29/03', M3, '#cursoonline #transparencia #decisaoconsciente',
+    '💻 “Não confio em curso online.” Dúvida justa.',
+    '🔍 Pergunte antes: quem ensina, o que vem dentro e como tirar dúvidas. Depois responda para si com calma.')
+feed('31/03', M3, '#cadacorpo #autoobservacao #consulta',
+    '🧍‍♀️ “Meu caso é diferente.” É mesmo, cada corpo tem a sua história.',
+    '📝 O curso não faz avaliação individual. Ele ajuda você a observar e levar informação organizada ao profissional.')
+feed('02/04', M3, '#proximopasso #acompanhamento #metodo',
+    '🚀 Quando quiser ir mais fundo, o caminho é em passos.',
+    '1️⃣ Faça o método\n2️⃣ Registre a sua experiência\n3️⃣ Converse com a gente sobre acompanhamento')
+feed('04/04', M3, '#semPressa #decisaoconsciente #autocuidado',
+    '🕊️ Quando fizer sentido para você.',
+    '💛 Sem pressa e sem pressão. Enquanto isso, continue se observando e cuidando dos pequenos hábitos.')
