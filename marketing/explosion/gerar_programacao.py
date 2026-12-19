@@ -748,6 +748,18 @@ def reels_do_documento(dias):
     assert not falta, sorted(falta)
 
 
+def legendas_feeds(dias):
+    """feeds levam a legenda desenvolvida (legendas_carrosseis.F); devolve as datas atendidas"""
+    usadas = []
+    for d in dias:
+        for it in d['itens']:
+            if it['tipo'] == 'feed':
+                k = nova_data(d).strftime('%d/%m')
+                it['legenda'] = LG.F[k]
+                usadas.append(k)
+    return usadas
+
+
 def main():
     dias = mes1() + meses23()
     datas = [datetime.date.fromisoformat(d['iso']) for d in dias]
@@ -783,17 +795,14 @@ def main():
         for it in d['itens']:
             if 'legenda' in it:
                 it['legenda'] = sem_aviso(it['legenda'])
-    # carrosseis levam a legenda desenvolvida (legendas_carrosseis.py)
+    # carrosseis: texto curto + hashtags do tema (ultima linha de legendas_carrosseis.L)
     usadas = [nova_data(d).strftime('%d/%m') for d in dias for it in d['itens'] if it['tipo'] == 'carrossel']
     assert sorted(usadas) == sorted(LG.L), sorted(set(usadas) ^ set(LG.L))
     for d in dias:
         for it in d['itens']:
             if it['tipo'] == 'carrossel':
-                it['legenda'] = LG.L[nova_data(d).strftime('%d/%m')]
-    feeds = [(nova_data(d).strftime('%d/%m'), it) for d in dias for it in d['itens'] if it['tipo'] == 'feed']
-    assert sorted(k for k, _ in feeds) == sorted(LG.F), sorted(set(k for k, _ in feeds) ^ set(LG.F))
-    for k, it in feeds:
-        it['legenda'] = LG.F[k]
+                it['legenda'] += ' ' + LG.L[nova_data(d).strftime('%d/%m')].split(LG.BASE)[-1].strip()
+    legendas_feeds(dias)
     pecas = [p for d in dias for p in artes_do_dia(d)]
     # capa nova no padrao dos feeds: calendario/artes/feed-novo-dd-mm.jpg substitui a lamina 1 do carrossel do dia
     for d in dias:
@@ -824,6 +833,8 @@ def main():
             render(pecas)
     dados_meses(dias)
     feeds_novos(dias)
+    usadas = legendas_feeds(dias)
+    assert sorted(usadas) == sorted(LG.F), sorted(set(usadas) ^ set(LG.F))
     planilhas(dias)
     dados_feeds(dias)
     for fase in (2, 3):
